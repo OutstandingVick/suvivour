@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@suvivour/core": "workspace:*"
+    "@suvivour/core": "workspace:*",
+    "dotenv": "^16"
   },
   "devDependencies": {
     "@types/node": "^20",
