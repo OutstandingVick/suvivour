@@ -101,7 +101,13 @@ export class CoinGeckoClient {
       });
       const body = await response.text();
       if (response.ok) {
-        const raw = objectJson(JSON.parse(body) as unknown);
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(body) as unknown;
+        } catch {
+          throw new Error(`CoinGecko returned invalid JSON for ${endpoint}`);
+        }
+        const raw = objectJson(parsed);
         return {
           data: raw.data as T,
           raw,
