@@ -20,3 +20,29 @@ cd program && anchor build
 ```
 
 Run the app with `pnpm dev`; run a worker with `pnpm ingest` / `score` / `resolve` / `backtest`.
+
+## Phase 1 data layer
+
+Set the blank server-side values in `.env`; never expose the CoinGecko or Supabase service-role keys to browser code.
+
+Apply `supabase/migrations/0001_init.sql` with the Supabase CLI:
+
+```bash
+supabase link --project-ref <project-ref>
+supabase db push
+```
+
+Check all six CoinGecko endpoints against a current Solana pool and save the unmodified JSON responses under the ignored `workers/probe-output/` directory:
+
+```bash
+pnpm probe
+```
+
+Run ingestion once, or continuously every ten minutes:
+
+```bash
+pnpm ingest
+pnpm ingest --loop
+```
+
+The ingestor uses the service-role key and is server-only. It stores every API payload in a `jsonb` raw column together with the SHA-256 of the exact `JSON.stringify` representation supplied to Supabase, then stores extracted query columns alongside it.
