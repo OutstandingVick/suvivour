@@ -1,4 +1,4 @@
-# Survivor
+# Suvivour
 
 A Solana pool survival prediction market — bet on which long-tail pools survive. Built for the CoinGecko x Superteam "Long Tail" hackathon.
 
@@ -7,9 +7,9 @@ A Solana pool survival prediction market — bet on which long-tail pools surviv
 | Path             | What                                                          |
 | ---------------- | ------------------------------------------------------------- |
 | `app/`           | Next.js 15 frontend (App Router, TypeScript, Tailwind)        |
-| `program/`       | Anchor workspace with the `survivor` program                  |
+| `program/`       | Anchor workspace with the `suvivour` program                  |
 | `workers/`       | Background jobs: ingestor, scorer, resolver, backtest         |
-| `packages/core/` | `@survivor/core` — shared CoinGecko client, types, DB helpers |
+| `packages/core/` | `@suvivour/core` — shared CoinGecko client, types, DB helpers |
 
 ## Setup
 

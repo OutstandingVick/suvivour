@@ -1,5 +1,5 @@
 {
-  "name": "@survivor/workers",
+  "name": "@suvivour/workers",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@survivor/core": "workspace:*"
+    "@suvivour/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^20",

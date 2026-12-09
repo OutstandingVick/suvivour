@@ -6,7 +6,7 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-survivor = "HBSt6GpboXBhf5cWy98oqYrYQ4Bxbi35aYQ4tQQj6RwD"
+suvivour = "HBSt6GpboXBhf5cWy98oqYrYQ4Bxbi35aYQ4tQQj6RwD"
 
 [registry]
 url = "https://api.apr.dev"

@@ -1,12 +1,12 @@
 import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";
-import { Survivor } from "../target/types/survivor";
+import { Suvivour } from "../target/types/suvivour";
 
-describe("survivor", () => {
+describe("suvivour", () => {
   // Configure the client to use the local cluster.
   anchor.setProvider(anchor.AnchorProvider.env());
 
-  const program = anchor.workspace.survivor as Program<Survivor>;
+  const program = anchor.workspace.suvivour as Program<Suvivour>;
 
   it("Is initialized!", async () => {
     // Add your test here.

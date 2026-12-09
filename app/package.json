@@ -1,5 +1,5 @@
 {
-  "name": "@survivor/app",
+  "name": "@suvivour/app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,7 +13,7 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "next": "15.5.29",
-    "@survivor/core": "workspace:*"
+    "@suvivour/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5",

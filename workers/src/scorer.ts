@@ -1,4 +1,4 @@
-import "@survivor/core";
+import "@suvivour/core";
 
 export async function main(): Promise<void> {
   // TODO: scorer

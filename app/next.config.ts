@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@survivor/core"],
+  transpilePackages: ["@suvivour/core"],
   /* config options here */
 };
 

@@ -190,7 +190,7 @@ importers:
 
   app:
     dependencies:
-      '@survivor/core':
+      '@suvivour/core':
         specifier: workspace:*
         version: link:../packages/core
       next:
@@ -239,7 +239,7 @@ importers:
 
   workers:
     dependencies:
-      '@survivor/core':
+      '@suvivour/core':
         specifier: workspace:*
         version: link:../packages/core
     devDependencies:
