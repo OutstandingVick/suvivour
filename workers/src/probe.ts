@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   CoinGeckoClient,
+  CoinGeckoHttpError,
   type CoinGeckoResult,
   extractPool,
   type JsonObject,
@@ -65,7 +66,8 @@ async function main(): Promise<void> {
       results.set(name, result);
       await save(name, result);
     } catch (error) {
-      console.error(`${name}: FAILED: ${error instanceof Error ? error.message : String(error)}`);
+      const status = error instanceof CoinGeckoHttpError ? `HTTP ${error.status}` : "no HTTP status";
+      console.error(`${name}: FAILED (${status}): ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 
