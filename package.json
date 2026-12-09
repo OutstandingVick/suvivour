@@ -8,6 +8,8 @@
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
+    "test": "vitest run",
+    "probe": "tsx workers/src/probe.ts",
     "ingest": "tsx workers/src/ingestor.ts",
     "score": "tsx workers/src/scorer.ts",
     "resolve": "tsx workers/src/resolver.ts",
@@ -20,6 +22,7 @@
     "prettier": "^3",
     "tsx": "^4",
     "typescript": "^5",
-    "typescript-eslint": "^8"
+    "typescript-eslint": "^8",
+    "vitest": "^3"
   }
 }
