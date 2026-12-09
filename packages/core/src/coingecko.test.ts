@@ -41,4 +41,15 @@ describe("CoinGeckoClient retries", () => {
     expect(sleep).toHaveBeenNthCalledWith(1, 500);
     expect(sleep).toHaveBeenNthCalledWith(2, 1_000);
   });
+
+  it("stops after three retryable failures", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("down", { status: 500 }));
+    const client = new CoinGeckoClient({
+      apiKey: "test-only",
+      fetch: fetchMock,
+      sleep: async () => undefined,
+    });
+    await expect(client.getPool("pool-address")).rejects.toMatchObject({ status: 500 });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
 });
