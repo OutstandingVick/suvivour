@@ -12,6 +12,9 @@
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@supabase/supabase-js": "^2"
+  },
   "devDependencies": {
     "typescript": "^5"
   }
