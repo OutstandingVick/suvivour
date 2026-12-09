@@ -136,6 +136,7 @@ export async function main(): Promise<void> {
       await runOnce();
     } catch (error) {
       console.error(error instanceof Error ? error.message : error);
+      console.log("pools new=0 pools snapshotted=0 API calls=0 errors=1");
       if (!loop) throw error;
     }
     if (loop) await new Promise((resolve) => setTimeout(resolve, 10 * 60_000));
