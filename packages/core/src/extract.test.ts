@@ -10,6 +10,10 @@ describe("sha256", () => {
       "8fe32e407a1038ee38753b70e5374b3a46d6ae9d5f16cd5b73c53abaca8f5ed0",
     );
   });
+
+  it("preserves object insertion order when serializing raw JSON", () => {
+    expect(sha256({ b: 1, a: 2 })).not.toBe(sha256({ a: 2, b: 1 }));
+  });
 });
 
 const probeFixture = resolve(import.meta.dirname, "../../../workers/probe-output/pool.json");
