@@ -1,4 +1,3 @@
-const DEFAULT_BASE_URL = "https://pro-api.coingecko.com/api/v3";
 const REQUESTS_PER_MINUTE = 400;
 const WINDOW_MS = 60_000;
 const MAX_ATTEMPTS = 3;
@@ -79,10 +78,10 @@ export class CoinGeckoClient {
   private readonly limiter: SlidingWindowRateLimiter;
   constructor(options: CoinGeckoClientOptions = {}) {
     this.apiKey = required(options.apiKey ?? process.env.COINGECKO_API_KEY, "COINGECKO_API_KEY");
-    this.baseUrl = (options.baseUrl ?? process.env.COINGECKO_BASE_URL ?? DEFAULT_BASE_URL).replace(
-      /\/$/,
-      "",
-    );
+    this.baseUrl = required(
+      options.baseUrl ?? process.env.COINGECKO_BASE_URL,
+      "COINGECKO_BASE_URL",
+    ).replace(/\/$/, "");
     this.fetchImpl = options.fetch ?? globalThis.fetch;
     this.sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.limiter = new SlidingWindowRateLimiter(

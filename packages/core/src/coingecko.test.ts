@@ -29,7 +29,12 @@ describe("CoinGeckoClient retries", () => {
       .mockResolvedValueOnce(new Response("down", { status: 503 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ data: [] }), { status: 200 }));
     const sleep = vi.fn(async () => undefined);
-    const client = new CoinGeckoClient({ apiKey: "test-only", fetch: fetchMock, sleep });
+    const client = new CoinGeckoClient({
+      apiKey: "test-only",
+      baseUrl: "https://pro-api.coingecko.com/api/v3",
+      fetch: fetchMock,
+      sleep,
+    });
     await expect(client.getNewPools(1)).resolves.toMatchObject({ status: 200, data: [] });
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
@@ -43,9 +48,10 @@ describe("CoinGeckoClient retries", () => {
   });
 
   it("stops after three retryable failures", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response("down", { status: 500 }));
+    const fetchMock = vi.fn().mockImplementation(async () => new Response("down", { status: 500 }));
     const client = new CoinGeckoClient({
       apiKey: "test-only",
+      baseUrl: "https://pro-api.coingecko.com/api/v3",
       fetch: fetchMock,
       sleep: async () => undefined,
     });
@@ -55,7 +61,11 @@ describe("CoinGeckoClient retries", () => {
 
   it("does not retry ordinary client errors", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response("missing", { status: 404 }));
-    const client = new CoinGeckoClient({ apiKey: "test-only", fetch: fetchMock });
+    const client = new CoinGeckoClient({
+      apiKey: "test-only",
+      baseUrl: "https://pro-api.coingecko.com/api/v3",
+      fetch: fetchMock,
+    });
     await expect(client.getTokenInfo("missing")).rejects.toMatchObject({ status: 404 });
     expect(fetchMock).toHaveBeenCalledOnce();
   });
