@@ -36,7 +36,17 @@ export async function runOnce(): Promise<RunStats> {
         const prior = existingByAddress.get(parsed.address);
         discovered.set(
           parsed.address,
-          prior ? { ...parsed, first_seen_at: prior.first_seen_at } : parsed,
+          prior
+            ? {
+                ...parsed,
+                name: parsed.name ?? prior.name,
+                base_token_address: parsed.base_token_address ?? prior.base_token_address,
+                quote_token_address: parsed.quote_token_address ?? prior.quote_token_address,
+                dex: parsed.dex ?? prior.dex,
+                pool_created_at: parsed.pool_created_at ?? prior.pool_created_at,
+                first_seen_at: prior.first_seen_at,
+              }
+            : parsed,
         );
       }
     } catch (error) {
