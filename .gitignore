@@ -5,6 +5,7 @@ target/
 dist/
 .env
 .env.local
+workers/probe-output/
 *.keypair.json
 program/keys/
 .DS_Store
