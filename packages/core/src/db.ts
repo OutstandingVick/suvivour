@@ -44,6 +44,9 @@ export async function getTrackedPools(
   maxAgeDays: number,
   db = getSupabaseClient(),
 ): Promise<PoolRecord[]> {
+  if (!Number.isFinite(maxAgeDays) || maxAgeDays < 0) {
+    throw new Error("maxAgeDays must be a non-negative number");
+  }
   const cutoff = new Date(Date.now() - maxAgeDays * 86_400_000).toISOString();
   const { data, error } = await db
     .from("pools")
