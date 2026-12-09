@@ -32,6 +32,14 @@ const findMatchingKeys = (value: unknown, pattern: RegExp, path = ""): string[] 
     return [...(pattern.test(key) ? [next] : []), ...findMatchingKeys(child, pattern, next)];
   });
 };
+const collectTimestamps = (value: unknown): number[] => {
+  if (typeof value !== "object" || value === null) return [];
+  const entries = Array.isArray(value) ? value.map((item) => ["", item] as const) : Object.entries(value);
+  return entries.flatMap(([key, child]) => {
+    const candidate = /timestamp|created_at|block_time|time$/i.test(key) && typeof child === "string" ? Date.parse(child) : Number.NaN;
+    return [...(Number.isFinite(candidate) ? [candidate] : []), ...collectTimestamps(child)];
+  });
+};
 
 async function save(name: string, result: CoinGeckoResult): Promise<void> {
   await writeFile(
@@ -96,11 +104,12 @@ async function main(): Promise<void> {
   const timeKeys = eventsResult
     ? findMatchingKeys(eventsResult.raw, /timestamp|created_at|block_time|time$/i)
     : [];
+  const eventTimes = eventsResult ? collectTimestamps(eventsResult.raw).sort((a, b) => a - b) : [];
   console.log(
     `Liquidity event attribute fields: ${eventFields.join(", ") || "not found / endpoint failed"}`,
   );
   console.log(
-    `Liquidity event time field(s) / available history: ${timeKeys.join(", ") || "not found / endpoint failed"}; events returned: ${eventData.length}`,
+    `Liquidity event time field(s): ${timeKeys.join(", ") || "not found / endpoint failed"}; events returned: ${eventData.length}; oldest: ${eventTimes[0] === undefined ? "unknown" : new Date(eventTimes[0]).toISOString()}; newest: ${eventTimes.at(-1) === undefined ? "unknown" : new Date(eventTimes.at(-1)!).toISOString()}`,
   );
 }
 
