@@ -38,6 +38,8 @@ Check all six CoinGecko endpoints against a current Solana pool and save the unm
 pnpm probe
 ```
 
+The probe requires `COINGECKO_API_KEY`. It prints failures plainly and never substitutes sample values; successful raw responses also activate the live probe-fixture extraction test.
+
 Run ingestion once, or continuously every ten minutes:
 
 ```bash
