@@ -114,6 +114,7 @@ export class CoinGeckoClient {
     throw new Error("Unreachable CoinGecko retry state");
   }
   getNewPools(page: number): Promise<CoinGeckoResult> {
+    if (!Number.isInteger(page) || page < 1) throw new Error("page must be a positive integer");
     return this.request(
       "/onchain/networks/solana/new_pools",
       new URLSearchParams({ page: String(page) }),
