@@ -28,6 +28,7 @@ describe.runIf(existsSync(probeFixture))(
       const attributes = data.attributes as JsonObject;
       expect(snapshot.liquidity_usd).toBe(Number(attributes.reserve_in_usd));
       expect(snapshot.raw).toEqual(raw);
+      expect(snapshot.raw_sha256).toBe(sha256(JSON.stringify(raw)));
     });
   },
 );
