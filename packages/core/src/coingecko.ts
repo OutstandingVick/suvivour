@@ -65,7 +65,10 @@ function objectJson(value: unknown): JsonObject {
 }
 function retryDelay(attempt: number, retryAfter: string | null): number {
   const seconds = retryAfter === null ? Number.NaN : Number(retryAfter);
-  return Number.isFinite(seconds) ? Math.max(0, seconds * 1_000) : 500 * 2 ** (attempt - 1);
+  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1_000);
+  const date = retryAfter === null ? Number.NaN : Date.parse(retryAfter);
+  if (Number.isFinite(date)) return Math.max(0, date - Date.now());
+  return 500 * 2 ** (attempt - 1);
 }
 
 export class CoinGeckoClient {
