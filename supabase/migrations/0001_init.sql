@@ -40,6 +40,8 @@ create table public.token_snapshots (
   holder_count integer,
   unique (token_address, endpoint)
 );
+create index token_snapshots_token_fetched_at_idx
+  on public.token_snapshots (token_address, fetched_at desc);
 
 create table public.scores (
   id uuid primary key default gen_random_uuid(),
