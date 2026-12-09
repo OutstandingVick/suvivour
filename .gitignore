@@ -1,0 +1,12 @@
+node_modules/
+.next/
+target/
+.anchor/
+dist/
+.env
+.env.local
+*.keypair.json
+program/keys/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

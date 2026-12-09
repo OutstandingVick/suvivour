@@ -1,0 +1,25 @@
+{
+  "name": "survivor",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "dev": "pnpm --filter @survivor/app dev",
+    "build": "pnpm -r build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write .",
+    "ingest": "tsx workers/src/ingestor.ts",
+    "score": "tsx workers/src/scorer.ts",
+    "resolve": "tsx workers/src/resolver.ts",
+    "backtest": "tsx workers/src/backtest.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "eslint": "^9",
+    "eslint-config-prettier": "^10",
+    "prettier": "^3",
+    "tsx": "^4",
+    "typescript": "^5",
+    "typescript-eslint": "^8"
+  }
+}
