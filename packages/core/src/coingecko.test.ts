@@ -1,0 +1,38 @@
+import { describe, expect, it, vi } from "vitest";
+import { CoinGeckoClient, SlidingWindowRateLimiter } from "./coingecko";
+
+describe("SlidingWindowRateLimiter", () => {
+  it("waits when the configured request window is full", async () => {
+    let now = 0;
+    const sleeps: number[] = [];
+    const limiter = new SlidingWindowRateLimiter(
+      2,
+      1_000,
+      () => now,
+      async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      },
+    );
+    await limiter.acquire();
+    await limiter.acquire();
+    await limiter.acquire();
+    expect(sleeps).toEqual([1_000]);
+  });
+});
+
+describe("CoinGeckoClient retries", () => {
+  it("backs off for 429 and 5xx responses, at most three attempts", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("busy", { status: 429 }))
+      .mockResolvedValueOnce(new Response("down", { status: 503 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ data: [] }), { status: 200 }));
+    const sleep = vi.fn(async () => undefined);
+    const client = new CoinGeckoClient({ apiKey: "test-only", fetch: fetchMock, sleep });
+    await expect(client.getNewPools(1)).resolves.toMatchObject({ status: 200, data: [] });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(sleep).toHaveBeenNthCalledWith(1, 500);
+    expect(sleep).toHaveBeenNthCalledWith(2, 1_000);
+  });
+});
