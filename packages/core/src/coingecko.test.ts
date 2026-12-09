@@ -32,6 +32,12 @@ describe("CoinGeckoClient retries", () => {
     const client = new CoinGeckoClient({ apiKey: "test-only", fetch: fetchMock, sleep });
     await expect(client.getNewPools(1)).resolves.toMatchObject({ status: 200, data: [] });
     expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/new_pools?page=1",
+    );
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({
+      headers: { "x-cg-pro-api-key": "test-only" },
+    });
     expect(sleep).toHaveBeenNthCalledWith(1, 500);
     expect(sleep).toHaveBeenNthCalledWith(2, 1_000);
   });
