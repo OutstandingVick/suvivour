@@ -52,4 +52,11 @@ describe("CoinGeckoClient retries", () => {
     await expect(client.getPool("pool-address")).rejects.toMatchObject({ status: 500 });
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
+
+  it("does not retry ordinary client errors", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("missing", { status: 404 }));
+    const client = new CoinGeckoClient({ apiKey: "test-only", fetch: fetchMock });
+    await expect(client.getTokenInfo("missing")).rejects.toMatchObject({ status: 404 });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
 });
