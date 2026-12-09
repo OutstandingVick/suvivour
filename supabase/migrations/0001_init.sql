@@ -13,7 +13,7 @@ create table public.pools (
 create table public.snapshots (
   id uuid primary key default gen_random_uuid(),
   pool_address text not null references public.pools(address) on delete cascade,
-  endpoint text not null,
+  endpoint text not null check (endpoint <> ''),
   fetched_at timestamptz not null,
   raw jsonb not null,
   raw_sha256 text not null check (raw_sha256 ~ '^[0-9a-f]{64}$'),
@@ -29,7 +29,7 @@ create index snapshots_pool_fetched_at_idx on public.snapshots (pool_address, fe
 create table public.token_snapshots (
   id uuid primary key default gen_random_uuid(),
   token_address text not null,
-  endpoint text not null,
+  endpoint text not null check (endpoint <> ''),
   fetched_at timestamptz not null,
   raw jsonb not null,
   raw_sha256 text not null check (raw_sha256 ~ '^[0-9a-f]{64}$'),
