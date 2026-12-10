@@ -77,3 +77,22 @@ Under `rules-v3`, measured liquidity below $100 sets survival to the 2% floor. M
 The trades feed is cursor-paginated. The scorer uses the pool detail's rolling totals for 24-hour measures and tracks the latest trade snapshot when checking for fresh evidence. A holder list missing any of ranks 1–10 leaves concentration unknown. Trend records both source snapshot IDs.
 
 For an optional LLM memo, set `LLM_PROVIDER=openai` and `OPENAI_API_KEY` in the local `.env`. Set `LLM_MODEL` to override the default. The model receives only factors, and the verifier renders numbers from factor tokens. A second invalid response or provider failure falls back to a deterministic template with an LP risk line.
+
+## Devnet market automation
+
+Apply Supabase migrations through `0005_markets.sql` before starting the agent or resolver. Use the local `.env` to set the devnet RPC, Supabase service role, CoinGecko credentials, and the existing `AGENT_KEYPAIR_PATH` and `RESOLVER_KEYPAIR_PATH`. Both role wallets need devnet SOL and the agent needs sUSDC in its associated token account.
+
+```bash
+pnpm agent                  # one run
+pnpm agent --loop           # every 15 minutes
+pnpm agent --include-7d     # opt in to the seven-day horizon
+pnpm resolve --loop         # every two minutes
+pnpm verify <market-pubkey>
+pnpm workers                # ingest, score and agent every 15 minutes, resolver every two
+```
+
+The agent requires a score younger than 30 minutes that cites the latest stored liquidity snapshot, with more than $1,000 in that snapshot. It sets the threshold at **half of that liquidity, rounded to the nearest USD cent**. Each market asks whether the pool will keep at least half its liquidity. By default it creates one-hour and 24-hour markets. Supabase reserves capacity before submission so a pool has at most one active market per horizon and at most 15 markets are active overall. An agent run opens up to three. Creation and both seed bets are atomic. The agent uses 20 sUSDC total, split by the score's survival odds, subject to its on-chain stake cap.
+
+The resolver uses the first successful observation it stores at or after expiry. A reading equal to the threshold resolves to SURVIVES. If the feed still cannot supply liquidity 48 hours after expiry, the resolver can void the market. Exhausting the shared 25,000-request UTC budget defers the fetch. It does not trigger a void. Delayed observations carry their actual fetch time.
+
+Supabase stores the parsed JSON for queries and the exact response text for hashing, since JSONB can reorder keys and normalize whitespace. The hash is SHA-256 of the response text bytes. The verifier compares the recomputed hash, observed liquidity, and outcome with the on-chain receipt. It cannot prove when CoinGecko itself measured the pool. The resolver remains a trusted signer.
