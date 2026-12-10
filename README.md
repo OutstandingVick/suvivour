@@ -48,3 +48,26 @@ pnpm ingest --loop
 ```
 
 The ingestor uses the service-role key and is server-only. It stores every API payload in a `jsonb` raw column together with the SHA-256 of the exact `JSON.stringify` representation supplied to Supabase, then stores extracted query columns alongside it.
+
+## How the score works
+
+Apply `supabase/migrations/0002_scores.sql` to the same Supabase project before persisting scores. Run `pnpm score` to score pools first seen in the past eight days when their stored evidence or weights version changes. Use `pnpm score --pool <address>` for a single pool, or add `--preview` to calculate from stored snapshots without writing a score.
+
+The rules start at 55% and add the adjustments below in percentage points. An unknown factor costs 1.5 points, and the result is clamped to 2–98%. Known values outside the listed conditions have zero impact. This is an uncalibrated screening estimate independent of a specific liquidity threshold or settlement horizon.
+
+| Factor                       | Adjustment                                 | CoinGecko field                                                                                                 |
+| ---------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Liquidity USD                | −14 below $5,000                           | Pool `data.attributes.reserve_in_usd`                                                                           |
+| Locked liquidity             | −14 below 20%, +12 at 70% or above         | Pool `data.attributes.locked_liquidity_percentage`                                                              |
+| Mint authority               | −20 if active                              | Token info `data.attributes.mint_authority`                                                                     |
+| Freeze authority             | −16 if active                              | Token info `data.attributes.freeze_authority`                                                                   |
+| Top-ten holder concentration | −16 above 60%                              | Top holders `data.attributes.holders[]` ranks 1–10, summed by `percentage`                                      |
+| GeckoTerminal score          | +8 at 75 or above                          | Token info `data.attributes.gt_score`                                                                           |
+| Buy/sell ratio               | −8 below 0.7                               | Pool `data.attributes.transactions.h24.buys` and `sells`, using `(buys + 1) / (sells + 1)` when activity exists |
+| 24h volume                   | 0                                          | Pool `data.attributes.volume_usd.h24`                                                                           |
+| Pool age                     | 0                                          | Pool `data.attributes.pool_created_at` compared with the snapshot fetch time                                    |
+| Liquidity trend              | −13 at −20% or below, +10 at +20% or above | Earliest and latest pool `data.attributes.reserve_in_usd`                                                       |
+
+The trades feed is cursor-paginated. The scorer uses the pool detail's rolling totals for 24-hour measures and tracks the latest trade snapshot when checking for fresh evidence. A holder list missing any of ranks 1–10 leaves concentration unknown. Trend records both source snapshot IDs.
+
+For an optional LLM memo, set `LLM_PROVIDER=openai` and `OPENAI_API_KEY` in the local `.env`. Set `LLM_MODEL` to override the default. The model receives only factors, and the verifier renders numbers from factor tokens. A second invalid response or provider failure falls back to a deterministic template with an LP risk line.
