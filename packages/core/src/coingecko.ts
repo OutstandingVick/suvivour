@@ -134,6 +134,12 @@ export class CoinGeckoClient {
   getPoolTrades(address: string): Promise<CoinGeckoResult> {
     return this.request(`/onchain/networks/solana/pools/${encodeURIComponent(address)}/trades`);
   }
+  getPoolDailyOhlcv(address: string): Promise<CoinGeckoResult> {
+    return this.request(
+      `/onchain/networks/solana/pools/${encodeURIComponent(address)}/ohlcv/day`,
+      new URLSearchParams({ limit: "60", include_empty_intervals: "true" }),
+    );
+  }
   getTokenInfo(address: string): Promise<CoinGeckoResult> {
     return this.request(`/onchain/networks/solana/tokens/${encodeURIComponent(address)}/info`);
   }
