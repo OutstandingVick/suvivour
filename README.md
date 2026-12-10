@@ -40,7 +40,7 @@ pnpm probe
 
 The probe requires `COINGECKO_API_KEY`. It prints failures plainly and never substitutes sample values; successful raw responses also activate the live probe-fixture extraction test.
 
-Run ingestion once, or continuously every ten minutes:
+Run ingestion once, or continuously every fifteen minutes:
 
 ```bash
 pnpm ingest
@@ -49,7 +49,9 @@ pnpm ingest --loop
 
 The ingestor uses the service-role key and is server-only. It stores every API payload in a `jsonb` raw column together with the SHA-256 of the exact `JSON.stringify` representation supplied to Supabase, then stores extracted query columns alongside it.
 
-Apply `0003_token_snapshot_history.sql` before running the token refresh worker. It retains token observations at discovery and around one, six, and 24 hours after discovery. An empty response becomes eligible for retry after one hour or at the next milestone. The worker makes at most 599 CoinGecko requests per run, including retries, prioritizing open-market pools when market status is available, then higher-liquidity pools.
+Apply `0003_token_snapshot_history.sql` before running the token refresh worker. It retains token observations at discovery and around one, six, and 24 hours after discovery. An empty response becomes eligible for retry after one hour or at the next milestone. The worker makes at most 200 CoinGecko requests per run, including retries, prioritizing open-market pools when market status is available, then higher-liquidity pools.
+
+Apply `0004_ingestor_api_budget.sql` before running ingestion. Supabase tracks request attempts across ingestor processes and restarts, including retries. Each run logs the UTC date and daily count. At 25,000 attempts, loop mode pauses until the next UTC day.
 
 ## How the score works
 

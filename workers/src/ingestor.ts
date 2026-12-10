@@ -15,8 +15,30 @@ import {
 } from "@suvivour/core";
 import { tokenRefreshDue } from "./token-refresh";
 
-const requestBudget = 599;
+const requestBudget = 200;
+const dailyBudget = 25_000;
+const loopIntervalMs = 15 * 60_000;
 class BudgetExhausted extends Error {}
+
+interface DailyCounter {
+  utc_day: string;
+  calls: number;
+  allowed: boolean;
+}
+
+async function readDailyCounter(reserve: boolean): Promise<DailyCounter> {
+  const { data, error } = await getSupabaseClient()
+    .rpc("ingestor_api_budget_status", { reserve_call: reserve })
+    .single<DailyCounter>();
+  if (error) {
+    throw new Error(`CoinGecko budget counter (requires migration 0004): ${formatError(error)}`);
+  }
+  return data;
+}
+
+function nextUtcDay(day: string): number {
+  return Date.parse(`${day}T00:00:00Z`) + 86_400_000;
+}
 
 async function readPlanningData(cutoff: string) {
   const db = getSupabaseClient();
@@ -88,13 +110,50 @@ interface RunStats {
   poolsSnapshotted: number;
   apiCalls: number;
   errors: number;
+  dailyCounter: DailyCounter;
 }
 
 export async function runOnce(): Promise<RunStats> {
-  const stats: RunStats = { poolsNew: 0, poolsSnapshotted: 0, apiCalls: 0, errors: 0 };
+  const counter = await readDailyCounter(false);
+  const stats: RunStats = {
+    poolsNew: 0,
+    poolsSnapshotted: 0,
+    apiCalls: 0,
+    errors: 0,
+    dailyCounter: counter,
+  };
+  let tokenRefreshes = 0;
+  const logSummary = () =>
+    console.log(
+      `pools new=${stats.poolsNew} pools snapshotted=${stats.poolsSnapshotted} API calls=${stats.apiCalls} errors=${stats.errors} token refreshes=${tokenRefreshes} budget exhausted=${stats.apiCalls === requestBudget} UTC day=${stats.dailyCounter.utc_day} daily API calls=${stats.dailyCounter.calls}/${dailyBudget} daily budget exhausted=${stats.dailyCounter.calls >= dailyBudget}`,
+    );
+  if (!counter.allowed) {
+    logSummary();
+    return stats;
+  }
+  let runSlots = 0;
+  let counterFailed = false;
+  const canFetch = () =>
+    runSlots < requestBudget && stats.dailyCounter.calls < dailyBudget && !counterFailed;
   const client = new CoinGeckoClient({
-    fetch: (input, init) => {
-      if (stats.apiCalls >= requestBudget) throw new BudgetExhausted();
+    fetch: async (input, init) => {
+      if (!canFetch()) throw new BudgetExhausted();
+      runSlots++;
+      let reservation: DailyCounter;
+      try {
+        reservation = await readDailyCounter(true);
+      } catch (error) {
+        counterFailed = true;
+        throw error;
+      }
+      const previous = stats.dailyCounter;
+      if (
+        reservation.utc_day > previous.utc_day ||
+        (reservation.utc_day === previous.utc_day && reservation.calls >= previous.calls)
+      ) {
+        stats.dailyCounter = reservation;
+      }
+      if (!reservation.allowed) throw new BudgetExhausted();
       stats.apiCalls++;
       return fetch(input, init);
     },
@@ -136,6 +195,7 @@ export async function runOnce(): Promise<RunStats> {
         );
       }
     } catch (error) {
+      if (error instanceof BudgetExhausted) break;
       stats.errors += 1;
       console.error(`new_pools page ${page}: ${formatError(error)}`);
     }
@@ -177,7 +237,6 @@ export async function runOnce(): Promise<RunStats> {
   );
   const plannedTokens = new Set<string>();
   const now = Date.now();
-  let tokenRefreshes = 0;
   const ingestPool = async (pool: PoolRecord) => {
     let wrote = false;
     for (const request of [
@@ -201,7 +260,7 @@ export async function runOnce(): Promise<RunStats> {
     if (
       !token ||
       plannedTokens.has(token) ||
-      stats.apiCalls >= requestBudget ||
+      !canFetch() ||
       !tokenRefreshDue(
         Date.parse(pool.first_seen_at),
         now,
@@ -228,27 +287,33 @@ export async function runOnce(): Promise<RunStats> {
     if (stored === 2) tokenRefreshes++;
   };
   const concurrency = 8;
-  for (let i = 0; i < ordered.length && stats.apiCalls < requestBudget; i += concurrency) {
+  for (let i = 0; i < ordered.length && canFetch(); i += concurrency) {
     await Promise.all(ordered.slice(i, i + concurrency).map(ingestPool));
   }
-  console.log(
-    `pools new=${stats.poolsNew} pools snapshotted=${stats.poolsSnapshotted} API calls=${stats.apiCalls} errors=${stats.errors} token refreshes=${tokenRefreshes} budget exhausted=${stats.apiCalls === requestBudget}`,
-  );
+  logSummary();
   return stats;
 }
 
 export async function main(): Promise<void> {
   const loop = process.argv.includes("--loop");
   do {
+    let delay = loopIntervalMs;
     try {
-      const { errors } = await runOnce();
+      const { errors, dailyCounter } = await runOnce();
       if (errors) process.exitCode = 1;
+      if (loop && dailyCounter.calls >= dailyBudget) {
+        const resumeAt = nextUtcDay(dailyCounter.utc_day);
+        delay = Math.max(0, resumeAt - Date.now());
+        console.log(
+          `CoinGecko daily budget exhausted. Ingestion paused until ${new Date(resumeAt).toISOString()}`,
+        );
+      }
     } catch (error) {
       console.error(formatError(error));
       console.log("pools new=0 pools snapshotted=0 API calls=0 errors=1");
       if (!loop) throw error;
     }
-    if (loop) await new Promise((resolve) => setTimeout(resolve, 10 * 60_000));
+    if (loop) await new Promise((resolve) => setTimeout(resolve, delay));
   } while (loop);
 }
 
