@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { parseArgs } from "node:util";
+import { isEntryPoint } from "./worker-loop";
 import {
   extractFeatures,
   firstHolderPath,
@@ -126,6 +127,10 @@ async function main(): Promise<void> {
     return;
   }
   if (preview) throw new Error("--preview requires --pool");
+  await scoreTrackedPools();
+}
+
+export async function scoreTrackedPools() {
   const pools = await getTrackedPools(8);
   let scored = 0;
   let errors = 0;
@@ -141,7 +146,8 @@ async function main(): Promise<void> {
   if (errors) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(formatError(err));
-  process.exit(1);
-});
+if (isEntryPoint(import.meta.url))
+  void main().catch((err) => {
+    console.error(formatError(err));
+    process.exit(1);
+  });
