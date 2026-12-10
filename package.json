@@ -13,6 +13,9 @@
     "ingest": "tsx workers/src/ingestor.ts",
     "score": "tsx workers/src/scorer.ts",
     "resolve": "tsx workers/src/resolver.ts",
+    "agent": "tsx workers/src/agent.ts",
+    "verify": "tsx workers/src/verify.ts",
+    "workers": "tsx workers/src/run-workers.ts",
     "backtest": "tsx workers/src/backtest.ts"
   },
   "devDependencies": {
