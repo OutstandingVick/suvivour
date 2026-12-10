@@ -5,3 +5,4 @@ export * from "./extract";
 export * from "./features";
 export * from "./score";
 export * from "./memo";
+export * from "./idl/index";
