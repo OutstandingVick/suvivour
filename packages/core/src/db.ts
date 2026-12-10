@@ -67,7 +67,7 @@ export async function insertTokenSnapshot(
 ): Promise<void> {
   const { error } = await db
     .from("token_snapshots")
-    .upsert(snapshot, { onConflict: "token_address,endpoint", ignoreDuplicates: true });
+    .upsert(snapshot, { onConflict: "token_address,endpoint,fetched_at", ignoreDuplicates: true });
   if (error) throw new Error(`insert token_snapshots: ${formatError(error)}`);
 }
 
@@ -79,11 +79,18 @@ export async function getTrackedPools(
     throw new Error("maxAgeDays must be a non-negative number");
   }
   const cutoff = new Date(Date.now() - maxAgeDays * 86_400_000).toISOString();
-  const { data, error } = await db
-    .from("pools")
-    .select("*")
-    .gte("first_seen_at", cutoff)
-    .order("first_seen_at", { ascending: false });
-  if (error) throw new Error(`select pools: ${formatError(error)}`);
-  return (data ?? []) as PoolRecord[];
+  const pools: PoolRecord[] = [];
+  const pageSize = 500;
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await db
+      .from("pools")
+      .select("*")
+      .gte("first_seen_at", cutoff)
+      .order("first_seen_at", { ascending: false })
+      .order("address")
+      .range(offset, offset + pageSize - 1);
+    if (error) throw new Error(`select pools: ${formatError(error)}`);
+    pools.push(...(data as PoolRecord[]));
+    if (data.length < pageSize) return pools;
+  }
 }

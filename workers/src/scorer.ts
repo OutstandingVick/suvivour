@@ -2,6 +2,7 @@ import "dotenv/config";
 import { parseArgs } from "node:util";
 import {
   extractFeatures,
+  firstHolderPath,
   formatError,
   getSupabaseClient,
   getTrackedPools,
@@ -28,19 +29,21 @@ async function scoreOne(pool: PoolRecord, preview: boolean, force: boolean) {
       .limit(1)
       .abortSignal(AbortSignal.timeout(1800))
       .maybeSingle();
-  const tokenObservation = (endpoint: string) =>
-    pool.base_token_address
-      ? db
-          .from("token_snapshots")
-          .select("id,endpoint,fetched_at,raw")
-          .eq("token_address", pool.base_token_address)
-          .eq("endpoint", `${path}/tokens/${pool.base_token_address}/${endpoint}`)
-          .order("fetched_at", { ascending: false })
-          .order("id", { ascending: false })
-          .limit(1)
-          .abortSignal(AbortSignal.timeout(1800))
-          .maybeSingle()
-      : Promise.resolve({ data: null, error: null });
+  const tokenObservation = (endpoint: string, nonEmpty = false) => {
+    if (!pool.base_token_address) return Promise.resolve({ data: null, error: null });
+    const query = db
+      .from("token_snapshots")
+      .select("id,endpoint,fetched_at,raw")
+      .eq("token_address", pool.base_token_address)
+      .eq("endpoint", `${path}/tokens/${pool.base_token_address}/${endpoint}`);
+    if (nonEmpty) query.not(firstHolderPath, "is", null);
+    return query
+      .order("fetched_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(1)
+      .abortSignal(AbortSignal.timeout(1800))
+      .maybeSingle();
+  };
   const latestScore =
     preview || force
       ? Promise.resolve({ data: null, error: null })
@@ -60,6 +63,7 @@ async function scoreOne(pool: PoolRecord, preview: boolean, force: boolean) {
     poolObservation(`${detailEndpoint}/trades`, false),
     tokenObservation("info"),
     tokenObservation("top_holders"),
+    tokenObservation("top_holders", true),
   ] as const);
   if (prior.error) throw prior.error;
   const evidence = new Map<string, FeatureSnapshot>();

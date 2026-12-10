@@ -143,6 +143,48 @@ it("scores synthetic rug and healthy cases deterministically", () => {
   expect(scorePool(healthy).survivalProbability).toBeGreaterThan(0.6);
 });
 
+it("uses the latest non-empty holder response even if a later fetch is empty", () => {
+  const result = extractFeatures([
+    top,
+    snapshot("empty", "/tokens/t/top_holders", { holders: [] }, "2026-12-10T10:00:00Z"),
+  ]);
+  expect(result.top10HolderPct.sourceSnapshotId).toBe("holders");
+  expect(result.top10HolderPct.value).toBeCloseTo(61.2156);
+});
+
+it("caps survival after an 88% drop with $197 remaining", () => {
+  const result = scorePool(
+    extractFeatures([
+      snapshot("early", "/pools/p", { reserve_in_usd: 197 / 0.12 }, "2026-12-09T09:00:00Z"),
+      snapshot("late", "/pools/p", {
+        ...pool,
+        reserve_in_usd: 197,
+        locked_liquidity_percentage: 100,
+      }),
+      snapshot("safe", "/tokens/t/info", {
+        mint_authority: "no",
+        freeze_authority: "no",
+        gt_score: 85,
+      }),
+    ]),
+  );
+  expect(result.survivalProbability).toBeLessThanOrEqual(0.1);
+  expect(result.factors.find((factor) => factor.name === "liquidityTrend")?.probabilityCap).toBe(
+    0.1,
+  );
+});
+
+it("scores stable liquidity of $90,000 with inactive authorities at least fifty percent", () => {
+  const result = scorePool(
+    extractFeatures([
+      snapshot("early", "/pools/p", { reserve_in_usd: 90000 }, "2026-12-09T09:00:00Z"),
+      snapshot("late", "/pools/p", { ...pool, reserve_in_usd: 90000 }),
+      snapshot("safe", "/tokens/t/info", { mint_authority: "no", freeze_authority: "no" }),
+    ]),
+  );
+  expect(result.survivalProbability).toBeGreaterThanOrEqual(0.5);
+});
+
 it("rejects literal digits and unknown factors and replaces valid tokens", () => {
   const { factors } = scorePool(extractFeatures([detail]));
   expect(verifyMemo("Liquidity is 42.", factors)).toBeNull();

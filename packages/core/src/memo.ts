@@ -78,7 +78,9 @@ export async function writeMemo(
     (f) =>
       `${labels[f.name]} ({{factor:${f.name}}}) ${f.impact < 0 ? "weighs against" : "supports"} survival`,
   );
-  const drained = factors.some((factor) => factor.probabilityCap !== undefined);
+  const drained = factors.some(
+    (factor) => factor.name === "liquidityUsd" && factor.probabilityCap !== undefined,
+  );
   const body = drained
     ? "Stored liquidity is {{factor:liquidityUsd}}, so the drained-pool rule caps the survival estimate."
     : observations.length

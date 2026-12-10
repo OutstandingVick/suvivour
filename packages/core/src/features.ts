@@ -32,7 +32,14 @@ const record = (value: unknown): Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
-const attributes = (row?: FeatureSnapshot) => record(record(record(row?.raw).data).attributes);
+const rawAttributes = (raw: unknown) => record(record(record(raw).data).attributes);
+const attributes = (row?: FeatureSnapshot) => rawAttributes(row?.raw);
+export const firstHolderPath = "raw->data->attributes->holders->0";
+
+export function hasHolderEntries(raw: unknown): boolean {
+  const holders = rawAttributes(raw).holders;
+  return Array.isArray(holders) && holders.length > 0;
+}
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const numeric = (value: unknown, max = Infinity): number | null => {
   const text = typeof value === "string" ? value.trim() : "";
@@ -70,7 +77,8 @@ export function extractFeatures(snapshots: readonly FeatureSnapshot[]): Features
   const pools = sorted.filter((row) => /\/pools\/[^/?]+$/.test(row.endpoint));
   const pool = pools.at(-1);
   const info = sorted.filter((row) => row.endpoint.endsWith("/info")).at(-1);
-  const holders = sorted.filter((row) => row.endpoint.endsWith("/top_holders")).at(-1);
+  const holderRows = sorted.filter((row) => row.endpoint.endsWith("/top_holders"));
+  const holders = holderRows.filter((row) => hasHolderEntries(row.raw)).at(-1) ?? holderRows.at(-1);
   const a = attributes(pool);
   const token = attributes(info);
   const liquidity = numeric(a.reserve_in_usd);
