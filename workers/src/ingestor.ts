@@ -4,6 +4,7 @@ import {
   extractPool,
   extractPoolSnapshot,
   extractTokenSnapshot,
+  formatError,
   getTrackedPools,
   insertSnapshot,
   insertTokenSnapshot,
@@ -51,20 +52,23 @@ export async function runOnce(): Promise<RunStats> {
       }
     } catch (error) {
       stats.errors += 1;
-      console.error(`new_pools page ${page}: ${error instanceof Error ? error.message : error}`);
+      console.error(`new_pools page ${page}: ${formatError(error)}`);
     }
   }
 
-  const newlySeen = [...discovered.values()].filter((pool) => !existingByAddress.has(pool.address));
-  stats.poolsNew = newlySeen.length;
+  const newlySeen: PoolRecord[] = [];
+  const persisted: PoolRecord[] = [];
   for (const pool of discovered.values()) {
     try {
       await upsertPool(pool);
+      persisted.push(pool);
+      if (!existingByAddress.has(pool.address)) newlySeen.push(pool);
     } catch (error) {
       stats.errors += 1;
-      console.error(`upsert ${pool.address}: ${error instanceof Error ? error.message : error}`);
+      console.error(`upsert ${pool.address}: ${formatError(error)}`);
     }
   }
+  stats.poolsNew = newlySeen.length;
 
   const cutoff = Date.now() - 8 * 86_400_000;
   const tracked = new Map(
@@ -72,7 +76,7 @@ export async function runOnce(): Promise<RunStats> {
       .filter((pool) => new Date(pool.first_seen_at).getTime() >= cutoff)
       .map((pool) => [pool.address, pool]),
   );
-  for (const pool of discovered.values())
+  for (const pool of persisted)
     if (new Date(pool.first_seen_at).getTime() >= cutoff) tracked.set(pool.address, pool);
 
   for (const pool of tracked.values()) {
@@ -90,9 +94,7 @@ export async function runOnce(): Promise<RunStats> {
         wrote = true;
       } catch (error) {
         stats.errors += 1;
-        console.error(
-          `snapshot ${pool.address}: ${error instanceof Error ? error.message : error}`,
-        );
+        console.error(`snapshot ${pool.address}: ${formatError(error)}`);
       }
     }
     if (wrote) stats.poolsSnapshotted += 1;
@@ -117,9 +119,7 @@ export async function runOnce(): Promise<RunStats> {
         );
       } catch (error) {
         stats.errors += 1;
-        console.error(
-          `token ${pool.base_token_address}: ${error instanceof Error ? error.message : error}`,
-        );
+        console.error(`token ${pool.base_token_address}: ${formatError(error)}`);
       }
     }
   }
@@ -133,9 +133,10 @@ export async function main(): Promise<void> {
   const loop = process.argv.includes("--loop");
   do {
     try {
-      await runOnce();
+      const { errors } = await runOnce();
+      if (errors) process.exitCode = 1;
     } catch (error) {
-      console.error(error instanceof Error ? error.message : error);
+      console.error(formatError(error));
       console.log("pools new=0 pools snapshotted=0 API calls=0 errors=1");
       if (!loop) throw error;
     }

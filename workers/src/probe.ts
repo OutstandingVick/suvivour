@@ -7,6 +7,7 @@ import {
   CoinGeckoHttpError,
   type CoinGeckoResult,
   extractPool,
+  formatError,
   type JsonObject,
 } from "@suvivour/core";
 
@@ -96,9 +97,7 @@ async function main(): Promise<void> {
     } catch (error) {
       const status =
         error instanceof CoinGeckoHttpError ? `HTTP ${error.status}` : "no HTTP status";
-      console.error(
-        `${name}: FAILED (${status}): ${error instanceof Error ? error.message : String(error)}`,
-      );
+      console.error(`${name}: FAILED (${status}): ${formatError(error)}`);
     }
   }
 
@@ -175,6 +174,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
+  console.error(formatError(error));
   process.exitCode = 1;
 });
