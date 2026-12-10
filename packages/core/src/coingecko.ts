@@ -6,6 +6,7 @@ export type JsonObject = Record<string, unknown>;
 export interface CoinGeckoResult<T = unknown> {
   data: T;
   raw: JsonObject;
+  rawText: string;
   endpoint: string;
   fetchedAt: string;
   status: number;
@@ -110,6 +111,7 @@ export class CoinGeckoClient {
         return {
           data: raw.data as T,
           raw,
+          rawText: body,
           endpoint,
           fetchedAt: new Date().toISOString(),
           status: response.status,

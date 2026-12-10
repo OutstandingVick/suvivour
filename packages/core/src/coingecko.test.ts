@@ -22,6 +22,17 @@ describe("SlidingWindowRateLimiter", () => {
 });
 
 describe("CoinGeckoClient retries", () => {
+  it("keeps the exact response text alongside the parsed JSON", async () => {
+    const rawText = '{ "data" : { "z": 1, "a": 2 } }\n';
+    const client = new CoinGeckoClient({
+      apiKey: "test-only",
+      baseUrl: "https://pro-api.coingecko.com/api/v3",
+      fetch: vi.fn(async () => new Response(rawText)),
+    });
+    const result = await client.getPool("pool");
+    expect(result.rawText).toBe(rawText);
+    expect(result.raw).toEqual({ data: { z: 1, a: 2 } });
+  });
   it("backs off for 429 and 5xx responses, at most three attempts", async () => {
     const fetchMock = vi
       .fn()
