@@ -8,6 +8,9 @@ skip-lint = false
 [programs.localnet]
 suvivour = "HBSt6GpboXBhf5cWy98oqYrYQ4Bxbi35aYQ4tQQj6RwD"
 
+[programs.devnet]
+suvivour = "HBSt6GpboXBhf5cWy98oqYrYQ4Bxbi35aYQ4tQQj6RwD"
+
 [registry]
 url = "https://api.apr.dev"
 
@@ -16,4 +19,4 @@ cluster = "localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "pnpm exec ts-mocha -p ./tsconfig.json -t 1000000 \"tests/**/*.ts\""
+test = "pnpm test"
