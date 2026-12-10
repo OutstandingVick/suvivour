@@ -14,28 +14,11 @@ import {
   type PoolRecord,
 } from "@suvivour/core";
 import { tokenRefreshDue } from "./token-refresh";
+import { BudgetExhausted, dailyBudget, readDailyCounter, type DailyCounter } from "./daily-budget";
+import { isEntryPoint } from "./worker-loop";
 
 const requestBudget = 200;
-const dailyBudget = 25_000;
 const loopIntervalMs = 15 * 60_000;
-class BudgetExhausted extends Error {}
-
-interface DailyCounter {
-  utc_day: string;
-  calls: number;
-  allowed: boolean;
-}
-
-async function readDailyCounter(reserve: boolean): Promise<DailyCounter> {
-  const { data, error } = await getSupabaseClient()
-    .rpc("ingestor_api_budget_status", { reserve_call: reserve })
-    .single<DailyCounter>();
-  if (error) {
-    throw new Error(`CoinGecko budget counter (requires migration 0004): ${formatError(error)}`);
-  }
-  return data;
-}
-
 function nextUtcDay(day: string): number {
   return Date.parse(`${day}T00:00:00Z`) + 86_400_000;
 }
@@ -317,6 +300,7 @@ export async function main(): Promise<void> {
   } while (loop);
 }
 
-main().catch(() => {
-  process.exitCode = 1;
-});
+if (isEntryPoint(import.meta.url))
+  void main().catch(() => {
+    process.exitCode = 1;
+  });
