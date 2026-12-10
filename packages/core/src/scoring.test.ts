@@ -43,6 +43,26 @@ const info = snapshot("info", "/tokens/t/info", {
 const top = snapshot("holders", "/tokens/t/top_holders", holders(holderPercentages));
 
 describe("features", () => {
+  it("reads stored decimal zero and keeps null locks and an empty holder list unknown", () => {
+    const result = extractFeatures([
+      snapshot("detail", "/pools/p", { reserve_in_usd: "0.0", locked_liquidity_percentage: null }),
+      snapshot("holders", "/tokens/t/top_holders", { holders: [] }),
+    ]);
+    expect(result.liquidityUsd).toEqual({ value: 0, sourceSnapshotId: "detail" });
+    expect(result.lockedLiquidityPct).toEqual({ value: null, sourceSnapshotId: "detail" });
+    expect(result.top10HolderPct).toEqual({ value: null, sourceSnapshotId: "holders" });
+  });
+
+  it("accepts decimal and scientific notation while rejecting non-decimal strings", () => {
+    const result = extractFeatures([
+      snapshot("detail", "/pools/p", {
+        reserve_in_usd: "0x10",
+        locked_liquidity_percentage: "7.773832e-10",
+      }),
+    ]);
+    expect(result.liquidityUsd.value).toBeNull();
+    expect(result.lockedLiquidityPct.value).toBe(7.773832e-10);
+  });
   it("extracts observed raw fields and preserves their provenance", () => {
     const result = extractFeatures([info, top, detail]);
     expect(result.liquidityUsd).toEqual({ value: 3059417.2236, sourceSnapshotId: "pool" });
@@ -78,6 +98,30 @@ describe("features", () => {
     expect(result.buySellRatio24h.value).toBeNull();
   });
 });
+
+it.each([
+  ["0.0", true],
+  ["99.99", true],
+  ["100", false],
+  [null, false],
+] as const)(
+  "applies the floor only to measured liquidity below the cutoff (%s)",
+  (reserve, drained) => {
+    const features = extractFeatures([
+      snapshot("detail", "/pools/p", {
+        ...pool,
+        reserve_in_usd: reserve,
+        locked_liquidity_percentage: 100,
+      }),
+    ]);
+    const result = scorePool(features);
+    if (drained) expect(result.survivalProbability).toBe(0.02);
+    else expect(result.survivalProbability).toBeGreaterThan(0.02);
+    expect(result.factors.find((f) => f.name === "liquidityUsd")?.probabilityCap).toBe(
+      drained ? 0.02 : undefined,
+    );
+  },
+);
 
 it("scores synthetic rug and healthy cases deterministically", () => {
   const rug = extractFeatures([

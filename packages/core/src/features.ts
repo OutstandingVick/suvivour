@@ -33,9 +33,10 @@ const record = (value: unknown): Record<string, unknown> =>
     ? (value as Record<string, unknown>)
     : {};
 const attributes = (row?: FeatureSnapshot) => record(record(record(row?.raw).data).attributes);
+const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const numeric = (value: unknown, max = Infinity): number | null => {
-  const n =
-    typeof value === "number" || (typeof value === "string" && value.trim()) ? Number(value) : NaN;
+  const text = typeof value === "string" ? value.trim() : "";
+  const n = typeof value === "number" ? value : decimal.test(text) ? Number(text) : NaN;
   return Number.isFinite(n) && n >= 0 && n <= max ? n : null;
 };
 const authority = (value: unknown) => (value === "yes" ? true : value === "no" ? false : null);

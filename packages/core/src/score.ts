@@ -2,7 +2,7 @@ import { featureNames, type Features, type FeatureName } from "./features";
 
 // An uncalibrated, threshold- and horizon-agnostic heuristic in probability points.
 export const scoreConfig = {
-  version: "rules-v1",
+  version: "rules-v2",
   baseRate: 0.55,
   unknown: -0.015,
   min: 0.02,
@@ -11,7 +11,7 @@ export const scoreConfig = {
   freezeAuthorityActive: { active: -0.16 },
   lockedLiquidityPct: { low: 20, high: 70, lowImpact: -0.14, highImpact: 0.12 },
   top10HolderPct: { high: 60, impact: -0.16 },
-  liquidityUsd: { low: 5000, impact: -0.14 },
+  liquidityUsd: { drainedBelow: 100, low: 5000, impact: -0.14 },
   buySellRatio24h: { low: 0.7, impact: -0.08 },
   gtScore: { high: 75, impact: 0.08 },
   liquidityTrend: { low: -20, high: 20, lowImpact: -0.13, highImpact: 0.1 },
@@ -25,6 +25,7 @@ export interface Factor {
   impact: number;
   sourceSnapshotId: string | null;
   baselineSnapshotId?: string;
+  probabilityCap?: number;
 }
 
 const c = scoreConfig;
@@ -62,9 +63,15 @@ function scoreFactor<K extends FeatureName>(name: K, features: Features): Factor
 
 export function scorePool(features: Features) {
   const factors = featureNames.map((name) => scoreFactor(name, features));
+  const liquidity = factors.find((factor) => factor.name === "liquidityUsd");
+  const drained =
+    typeof liquidity?.value === "number" && liquidity.value < c.liquidityUsd.drainedBelow;
+  if (drained) liquidity.probabilityCap = c.min;
   const probability = factors.reduce((sum, factor) => sum + factor.impact, c.baseRate as number);
   return {
-    survivalProbability: Math.round(Math.min(c.max, Math.max(c.min, probability)) * 10000) / 10000,
+    survivalProbability: drained
+      ? c.min
+      : Math.round(Math.min(c.max, Math.max(c.min, probability)) * 10000) / 10000,
     factors,
   };
 }

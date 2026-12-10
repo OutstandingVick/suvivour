@@ -55,6 +55,8 @@ Apply `supabase/migrations/0002_scores.sql` to the same Supabase project before 
 
 The rules start at 55% and add the adjustments below in percentage points. An unknown factor costs 1.5 points, and the result is clamped to 2–98%. Known values outside the listed conditions have zero impact. This is an uncalibrated screening estimate independent of a specific liquidity threshold or settlement horizon.
 
+Under `rules-v2`, a measured liquidity value below $100 sets survival to the 2% floor. Missing liquidity still receives the uncertainty penalty.
+
 | Factor                       | Adjustment                                 | CoinGecko field                                                                                                 |
 | ---------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Liquidity USD                | −14 below $5,000                           | Pool `data.attributes.reserve_in_usd`                                                                           |

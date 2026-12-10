@@ -78,9 +78,12 @@ export async function writeMemo(
     (f) =>
       `${labels[f.name]} ({{factor:${f.name}}}) ${f.impact < 0 ? "weighs against" : "supports"} survival`,
   );
-  const body = observations.length
-    ? `Scoring signals: ${observations.join("; ")}.`
-    : "The rules found no strong measured signal.";
+  const drained = factors.some((factor) => factor.probabilityCap !== undefined);
+  const body = drained
+    ? "Stored liquidity is {{factor:liquidityUsd}}, so the drained-pool rule caps the survival estimate."
+    : observations.length
+      ? `Scoring signals: ${observations.join("; ")}.`
+      : "The rules found no strong measured signal.";
   const memo = verifyMemo(`${body}\n${lpRisk}`, factors);
   if (memo === null) throw new Error("Unable to render grounded template memo");
   return { memo, memoSource: "template" };
@@ -105,7 +108,12 @@ function configuredGenerator() {
           {
             role: "user",
             content: JSON.stringify(
-              factors.map(({ name, value, impact }) => ({ name, value, impact })),
+              factors.map(({ name, value, impact, probabilityCap }) => ({
+                name,
+                value,
+                impact,
+                probabilityCap,
+              })),
             ),
           },
         ],
