@@ -11,7 +11,10 @@ import "@solana/wallet-adapter-react-ui/styles.css";
 
 export function WalletProviders({ children }: { children: ReactNode }) {
   const wallets = useMemo(
-    () => [new PhantomWalletAdapter(), new SolflareWalletAdapter({ network: WalletAdapterNetwork.Devnet })],
+    () => [
+      new PhantomWalletAdapter(),
+      new SolflareWalletAdapter({ network: WalletAdapterNetwork.Devnet }),
+    ],
     [],
   );
   return (
