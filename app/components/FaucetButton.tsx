@@ -1,0 +1,67 @@
+"use client";
+
+import { useWallet } from "@solana/wallet-adapter-react";
+import { useState } from "react";
+import { explorerTx } from "@/lib/env";
+
+export function FaucetButton() {
+  const { publicKey } = useWallet();
+  const [state, setState] = useState<{
+    busy: boolean;
+    message?: string;
+    tx?: string;
+    error?: boolean;
+  }>({
+    busy: false,
+  });
+  if (!publicKey) return null;
+
+  async function request() {
+    setState({ busy: true });
+    try {
+      const res = await fetch("/api/faucet", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ wallet: publicKey!.toBase58() }),
+      });
+      const body = (await res.json()) as { signature?: string; error?: string };
+      if (!res.ok || !body.signature)
+        throw new Error(body.error ?? `Faucet failed (${res.status})`);
+      setState({ busy: false, message: "100 sUSDC sent", tx: body.signature });
+    } catch (error) {
+      setState({ busy: false, message: (error as Error).message, error: true });
+    }
+  }
+
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={request}
+        disabled={state.busy}
+        className="rounded-md border border-info/50 px-3 py-1.5 text-sm text-info hover:bg-info-soft disabled:opacity-60"
+      >
+        {state.busy ? "Minting…" : "Get 100 test sUSDC"}
+      </button>
+      {state.message && (
+        <span
+          role="status"
+          className={`hidden text-xs md:inline ${state.error ? "text-dies-text" : "text-muted"}`}
+        >
+          {state.tx ? (
+            <a
+              href={explorerTx(state.tx)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-info underline"
+            >
+              {state.message}
+            </a>
+          ) : (
+            state.message
+          )}
+        </span>
+      )}
+    </div>
+  );
+}
