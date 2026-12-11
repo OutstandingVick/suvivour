@@ -16,7 +16,6 @@ export function splitSeed(odds: number, cap: bigint): { survives: number; dies: 
   return { survives, dies: marketSeed - survives };
 }
 
-
 type Candidate = {
   pool_address: string;
   created_at: string;
