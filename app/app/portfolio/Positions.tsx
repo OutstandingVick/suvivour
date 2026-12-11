@@ -5,7 +5,7 @@ import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { PublicKey } from "@solana/web3.js";
 import { settledPayout } from "@suvivour/core/browser";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ClaimButton } from "@/components/ClaimButton";
 import { SideTag } from "@/components/Odds";
 import { EmptyState, ErrorState, Skeleton } from "@/components/States";
@@ -34,10 +34,13 @@ interface Row {
   status: "open" | "resolved" | "voided";
 }
 
-export function Positions() {
+export function Positions({ viewAddress }: { viewAddress?: string }) {
   const { connection } = useConnection();
-  const { publicKey } = useWallet();
+  const { publicKey: connected } = useWallet();
   const { setVisible } = useWalletModal();
+  const viewKey = useMemo(() => (viewAddress ? safeKey(viewAddress) : null), [viewAddress]);
+  const viewing = connected ? null : viewKey;
+  const publicKey = connected ?? viewing;
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -137,11 +140,16 @@ export function Positions() {
 
   return (
     <div className="space-y-8">
+      {viewing && (
+        <p className="text-sm text-info">
+          Read-only view of {viewing.toBase58()}. Connect that wallet to claim.
+        </p>
+      )}
       <Group
         title="Claimable payouts"
         note={claimable.length ? `Total ${susdc(totalClaimable)}` : undefined}
         rows={claimable}
-        onClaimed={load}
+        onClaimed={viewing ? undefined : load}
       />
       <Group title="Open positions" rows={open} />
       <Group title="Settled" rows={settled} />
@@ -229,4 +237,12 @@ function Group({
       )}
     </section>
   );
+}
+
+function safeKey(value: string) {
+  try {
+    return new PublicKey(value);
+  } catch {
+    return null;
+  }
 }

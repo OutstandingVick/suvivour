@@ -2,7 +2,12 @@ import { Positions } from "./Positions";
 
 export const metadata = { title: "My positions · Suvivour" };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ wallet?: string }>;
+}) {
+  const { wallet } = await searchParams;
   return (
     <div className="space-y-6">
       <header>
@@ -12,7 +17,7 @@ export default function PortfolioPage() {
           here.
         </p>
       </header>
-      <Positions />
+      <Positions viewAddress={wallet} />
     </div>
   );
 }
