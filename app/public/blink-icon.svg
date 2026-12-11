@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1c140e"/>
+  <rect x="48" y="300" width="416" height="12" rx="6" fill="#C8BCDC" opacity="0.8"/>
+  <path d="M48 360 L150 250 L230 280 L320 170 L464 120" fill="none" stroke="#C6F91F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="440" font-family="Georgia, serif" font-size="64" fill="#e6e1ee">Suvivour</text>
+  <text x="48" y="96" font-family="Georgia, serif" font-size="40" fill="#C8BCDC">▲ SURVIVES · ▼ DIES</text>
+</svg>
