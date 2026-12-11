@@ -9,3 +9,4 @@ export * from "./idl/index";
 export * from "./market-math";
 export * from "./market-types";
 export * from "./receipt";
+export * from "./parimutuel";
