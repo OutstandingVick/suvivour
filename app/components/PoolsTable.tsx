@@ -1,0 +1,160 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { age, horizonLabel, shortAddress, usd } from "@/lib/format";
+import type { FeedRow } from "@/lib/server/data";
+import { Odds } from "./Odds";
+import { Sparkline } from "./Sparkline";
+import { EmptyState } from "./States";
+
+type SortKey = "odds" | "liquidity" | "age" | "name";
+const columns: { key: SortKey | null; label: string; className?: string }[] = [
+  { key: "name", label: "Pool" },
+  { key: null, label: "DEX", className: "hidden md:table-cell" },
+  { key: "age", label: "Age" },
+  { key: "liquidity", label: "Liquidity" },
+  { key: null, label: "24h trend", className: "hidden sm:table-cell" },
+  { key: "odds", label: "Survival odds" },
+  { key: null, label: "Market" },
+];
+
+export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: number }) {
+  const router = useRouter();
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "odds", dir: -1 });
+  const [onlyMarkets, setOnlyMarkets] = useState(false);
+  const [now, setNow] = useState(fetchedAt);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      router.refresh();
+      setNow(Date.now());
+    }, 60_000);
+    return () => clearInterval(id);
+  }, [router]);
+
+  const sorted = useMemo(() => {
+    const value = (r: FeedRow): number | string => {
+      switch (sort.key) {
+        case "odds":
+          return r.score.survival_probability;
+        case "liquidity":
+          return r.liquidityUsd ?? -1;
+        case "age":
+          return -Date.parse(r.pool.pool_created_at ?? r.pool.first_seen_at);
+        case "name":
+          return (r.pool.name ?? r.pool.address).toLowerCase();
+      }
+    };
+    return rows
+      .filter((r) => !onlyMarkets || r.market)
+      .sort((a, b) => (value(a) > value(b) ? 1 : value(a) < value(b) ? -1 : 0) * sort.dir);
+  }, [rows, sort, onlyMarkets]);
+
+  const toggle = (key: SortKey) =>
+    setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : key === "name" ? 1 : -1 }));
+
+  return (
+    <section aria-label="Tracked pools">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
+          <input
+            type="checkbox"
+            checked={onlyMarkets}
+            onChange={(e) => setOnlyMarkets(e.target.checked)}
+            className="h-4 w-4 accent-[var(--lime)]"
+          />
+          Has open market
+        </label>
+        <span className="num text-xs text-muted" aria-live="polite">
+          {sorted.length} pools · refreshes every 60s · updated {new Date(now).toLocaleTimeString()}
+        </span>
+      </div>
+
+      {sorted.length === 0 ? (
+        <EmptyState title={onlyMarkets ? "No open markets right now" : "No freshly scored pools"}>
+          The agent scores new pools every few minutes and opens markets on the strongest
+          candidates.
+        </EmptyState>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead className="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
+              <tr>
+                {columns.map((c) => (
+                  <th
+                    key={c.label}
+                    scope="col"
+                    className={`px-4 py-3 font-medium ${c.className ?? ""}`}
+                    aria-sort={
+                      c.key && sort.key === c.key
+                        ? sort.dir === 1
+                          ? "ascending"
+                          : "descending"
+                        : undefined
+                    }
+                  >
+                    {c.key ? (
+                      <button
+                        type="button"
+                        onClick={() => toggle(c.key!)}
+                        className="uppercase hover:text-text"
+                      >
+                        {c.label}
+                        {sort.key === c.key && (
+                          <span aria-hidden> {sort.dir === 1 ? "↑" : "↓"}</span>
+                        )}
+                      </button>
+                    ) : (
+                      c.label
+                    )}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {sorted.map((r) => (
+                <tr
+                  key={r.pool.address}
+                  className="border-b border-border/60 last:border-0 hover:bg-surface-2/60"
+                >
+                  <td className="px-4 py-3">
+                    <div className="font-display text-base text-text">
+                      {r.pool.name ?? "Unnamed pool"}
+                    </div>
+                    <div className="num text-xs text-muted">{shortAddress(r.pool.address)}</div>
+                  </td>
+                  <td className="hidden px-4 py-3 text-muted md:table-cell">{r.pool.dex ?? "—"}</td>
+                  <td className="num px-4 py-3 text-muted">
+                    {age(r.pool.pool_created_at ?? r.pool.first_seen_at, now)}
+                  </td>
+                  <td className="num px-4 py-3">{usd(r.liquidityUsd, { compact: true })}</td>
+                  <td className="hidden px-4 py-3 sm:table-cell">
+                    <Sparkline points={r.trend} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <Odds p={r.score.survival_probability} label={false} />
+                  </td>
+                  <td className="px-4 py-3">
+                    {r.market?.market_pubkey ? (
+                      <Link
+                        href={`/market/${r.market.market_pubkey}`}
+                        className="inline-flex whitespace-nowrap rounded-full bg-survives px-2.5 py-1 text-xs font-semibold text-on-lime hover:opacity-90"
+                        aria-label={`Open ${horizonLabel(r.market.horizon)} market for ${r.pool.name ?? r.pool.address}`}
+                      >
+                        Open market · {r.market.horizon}
+                      </Link>
+                    ) : (
+                      <span className="text-xs text-muted">—</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
