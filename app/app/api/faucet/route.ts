@@ -2,6 +2,7 @@ import {
   createAssociatedTokenAccountIdempotentInstruction,
   createMintToCheckedInstruction,
   getAssociatedTokenAddressSync,
+  getMint,
 } from "@solana/spl-token";
 import {
   Connection,
@@ -45,6 +46,10 @@ export async function POST(request: Request) {
   );
   if ((await connection.getGenesisHash()) !== DEVNET_GENESIS_HASH)
     return error("The faucet only runs on Solana devnet.", 403);
+
+  const mintInfo = await getMint(connection, mint, "confirmed");
+  if (!mintInfo.mintAuthority?.equals(authority.publicKey))
+    return error("Faucet signer is not the sUSDC mint authority.", 503);
 
   const ata = getAssociatedTokenAddressSync(mint, wallet);
   if (await mintedRecently(connection, ata, authority.publicKey))
