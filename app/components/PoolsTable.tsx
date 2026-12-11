@@ -13,7 +13,7 @@ type SortKey = "odds" | "liquidity" | "age" | "name";
 const columns: { key: SortKey | null; label: string; className?: string }[] = [
   { key: "name", label: "Pool" },
   { key: null, label: "DEX", className: "hidden md:table-cell" },
-  { key: "age", label: "Age" },
+  { key: "age", label: "Age", className: "hidden sm:table-cell" },
   { key: "liquidity", label: "Liquidity" },
   { key: null, label: "24h trend", className: "hidden sm:table-cell" },
   { key: "odds", label: "Survival odds" },
@@ -79,7 +79,7 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
         </EmptyState>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="w-full sm:min-w-[560px] text-sm">
             <thead className="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
               <tr>
                 {columns.map((c) => (
@@ -119,31 +119,32 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                   key={r.pool.address}
                   className="border-b border-border/60 last:border-0 hover:bg-surface-2/60"
                 >
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 sm:px-4">
                     <div className="font-display text-base text-text">
                       {r.pool.name ?? "Unnamed pool"}
                     </div>
                     <div className="num text-xs text-muted">{shortAddress(r.pool.address)}</div>
                   </td>
                   <td className="hidden px-4 py-3 text-muted md:table-cell">{r.pool.dex ?? "—"}</td>
-                  <td className="num px-4 py-3 text-muted">
+                  <td className="num hidden px-4 py-3 text-muted sm:table-cell">
                     {age(r.pool.pool_created_at ?? r.pool.first_seen_at, now)}
                   </td>
                   <td className="num px-4 py-3">{usd(r.liquidityUsd, { compact: true })}</td>
                   <td className="hidden px-4 py-3 sm:table-cell">
                     <Sparkline points={r.trend} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 sm:px-4">
                     <Odds p={r.score.survival_probability} label={false} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 sm:px-4">
                     {r.market?.market_pubkey ? (
                       <Link
                         href={`/market/${r.market.market_pubkey}`}
                         className="inline-flex whitespace-nowrap rounded-full bg-survives px-2.5 py-1 text-xs font-semibold text-on-lime hover:opacity-90"
                         aria-label={`Open ${horizonLabel(r.market.horizon)} market for ${r.pool.name ?? r.pool.address}`}
                       >
-                        Open market · {r.market.horizon}
+                        <span className="hidden sm:inline">Open market ·&nbsp;</span>
+                        {r.market.horizon}
                       </Link>
                     ) : (
                       <span className="text-xs text-muted">—</span>
