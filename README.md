@@ -96,3 +96,37 @@ The agent requires a score younger than 30 minutes that cites the latest stored 
 The resolver uses the first successful observation it stores at or after expiry. A reading equal to the threshold resolves to SURVIVES. If the feed still cannot supply liquidity 48 hours after expiry, the resolver can void the market. Exhausting the shared 25,000-request UTC budget defers the fetch. It does not trigger a void. Delayed observations carry their actual fetch time.
 
 Supabase stores the parsed JSON for queries and the exact response text for hashing, since JSONB can reorder keys and normalize whitespace. The hash is SHA-256 of the response text bytes. The verifier compares the recomputed hash, observed liquidity, and outcome with the on-chain receipt. It cannot prove when CoinGecko itself measured the pool. The resolver remains a trusted signer.
+
+## Roadmap
+
+Suvivour today is a working devnet product: CoinGecko data in, survival odds
+and grounded memos out, parimutuel markets that open, seed and settle on their
+own, and a receipt for every resolution. Here's what comes next.
+
+### Next (weeks 1–4 after the hackathon)
+- **Trust-minimised settlement.** Replace the trusted resolver with a
+  Switchboard On-Demand feed that fetches `reserve_in_usd` from CoinGecko, so
+  settlement no longer depends on one signer. Snapshot hashes stay as an
+  extra audit trail.
+- **Calibrated scoring.** Tune the rules-based weights against the backtest
+  and live outcomes, and publish a calibration chart (predicted vs actual
+  survival) on the site.
+- **LP hedge sizing.** Read a user's Meteora DLMM/DAMM position and suggest
+  the DIES amount that offsets their loss if the pool dies.
+- **Embeddable risk score.** A stable public API and widget so wallets,
+  screeners and LP dashboards can show Suvivour odds next to any Solana pool.
+
+### Later (1–3 months)
+- **Mainnet launch** with real USDC, after an independent audit of the program.
+- **More market types:** custom thresholds and horizons, and markets on
+  liquidity *recovery* for pools that are already falling.
+- **Agent improvements:** smarter market selection, dynamic seeding based on
+  crowd disagreement, and a public track record of the agent's own P&L.
+- **Distribution:** Blinks for one-tap betting from X, Telegram and Discord,
+  and alerts when a pool you hold drops below a survival threshold.
+
+### Vision
+A shared, money-backed rug-risk layer for the long tail of Solana. Any app
+that lists a new pool (launchpads, LP vaults, and long-tail perps venues like
+Percolator) can ask one question before trusting it: *will this pool still be
+here next week?*
