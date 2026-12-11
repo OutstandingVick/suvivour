@@ -6,7 +6,7 @@ A Solana pool survival prediction market — bet on which long-tail pools surviv
 
 | Path             | What                                                          |
 | ---------------- | ------------------------------------------------------------- |
-| `app/`           | Next.js 15 frontend (App Router, TypeScript, Tailwind)        |
+| `app/`           | Next.js 15 frontend: pools feed, markets, receipts, portfolio |
 | `program/`       | Anchor workspace with the `suvivour` program                  |
 | `workers/`       | Background jobs: ingestor, scorer, resolver, backtest         |
 | `packages/core/` | `@suvivour/core` — shared CoinGecko client, types, DB helpers |
@@ -97,6 +97,49 @@ The resolver uses the first successful observation it stores at or after expiry.
 
 Supabase stores the parsed JSON for queries and the exact response text for hashing, since JSONB can reorder keys and normalize whitespace. The hash is SHA-256 of the response text bytes. The verifier compares the recomputed hash, observed liquidity, and outcome with the on-chain receipt. It cannot prove when CoinGecko itself measured the pool. The resolver remains a trusted signer.
 
+## Frontend (`app/`)
+
+![Pools feed](docs/screenshots/feed.png)
+
+| Market page                                 | Receipt                                  |
+| ------------------------------------------- | ---------------------------------------- |
+| ![Market page](docs/screenshots/market.png) | ![Receipt](docs/screenshots/receipt.png) |
+
+| Portfolio                                    | Market on a phone                                       |
+| -------------------------------------------- | ------------------------------------------------------- |
+| ![Portfolio](docs/screenshots/portfolio.png) | ![Market on mobile](docs/screenshots/market-mobile.png) |
+
+Screens:
+
+- **`/` Pools feed.** Freshly scored pools with liquidity, a 24h liquidity sparkline, survival odds and open markets. It's sortable, filterable by "has market", and refreshes every 60s.
+- **`/market/[marketPubkey]` Market.** The question, a countdown, agent opening odds vs crowd odds from vault totals, a liquidity chart with the threshold line, a memo whose numbers link to their CoinGecko snapshots, risk factors, a bet panel with parimutuel payout estimates, a "Hedge my LP" helper, and after resolution an outcome banner, claim button and receipt link.
+- **`/receipts/[marketPubkey]` Receipt.** Outcome, threshold, observed liquidity, resolve transaction and the three hashes. The "✓ Hash verified" badge is computed server-side by re-hashing the stored raw CoinGecko JSON.
+- **`/portfolio` Positions.** Open, claimable and settled positions for the connected wallet, with Claim. `?wallet=<address>` shows any wallet read-only.
+- **Faucet.** "Get 100 test sUSDC" in the header (`POST /api/faucet`). Limited to once per wallet per 24h, devnet only. It also tops up 0.02 devnet SOL for empty wallets so they can pay fees.
+
+Extras:
+
+- `GET /api/survival/[poolAddress]` returns `{ odds, crowdOdds, memo, sources, marketPubkey }`, cached for 60s with open CORS.
+- A Solana Action / Blink at `/actions.json` and `/api/actions/bet/[marketPubkey]` to bet ▲ SURVIVES or ▼ DIES from any Blink client.
+
+### Run it locally
+
+```bash
+pnpm install
+cp .env.example .env   # fill SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY; optionally the faucet keypair
+pnpm dev               # http://localhost:3000
+```
+
+The app reads the repo-root `.env` (linked into `app/` on `dev` and `build`). The Supabase service-role key is used only in server components and API routes. Browser code talks to devnet through `NEXT_PUBLIC_SOLANA_RPC_URL`. Use Phantom or Solflare set to **devnet**.
+
+Checks:
+
+```bash
+pnpm typecheck && pnpm lint && pnpm test && pnpm --filter @suvivour/app build
+```
+
+Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settings and which env vars stay server-only.
+
 ## Roadmap
 
 Suvivour today is a working devnet product: CoinGecko data in, survival odds
@@ -104,6 +147,7 @@ and grounded memos out, parimutuel markets that open, seed and settle on their
 own, and a receipt for every resolution. Here's what comes next.
 
 ### Next (weeks 1–4 after the hackathon)
+
 - **Trust-minimised settlement.** Replace the trusted resolver with a
   Switchboard On-Demand feed that fetches `reserve_in_usd` from CoinGecko, so
   settlement no longer depends on one signer. Snapshot hashes stay as an
@@ -117,16 +161,18 @@ own, and a receipt for every resolution. Here's what comes next.
   screeners and LP dashboards can show Suvivour odds next to any Solana pool.
 
 ### Later (1–3 months)
+
 - **Mainnet launch** with real USDC, after an independent audit of the program.
 - **More market types:** custom thresholds and horizons, and markets on
-  liquidity *recovery* for pools that are already falling.
+  liquidity _recovery_ for pools that are already falling.
 - **Agent improvements:** smarter market selection, dynamic seeding based on
   crowd disagreement, and a public track record of the agent's own P&L.
 - **Distribution:** Blinks for one-tap betting from X, Telegram and Discord,
   and alerts when a pool you hold drops below a survival threshold.
 
 ### Vision
+
 A shared, money-backed rug-risk layer for the long tail of Solana. Any app
 that lists a new pool (launchpads, LP vaults, and long-tail perps venues like
-Percolator) can ask one question before trusting it: *will this pool still be
-here next week?*
+Percolator) can ask one question before trusting it: _will this pool still be
+here next week?_

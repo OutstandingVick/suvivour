@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@suvivour/core"],
   outputFileTracingRoot: root,
   turbopack: { root },
+  devIndicators: false,
 };
 
 export default nextConfig;
