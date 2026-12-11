@@ -1,6 +1,6 @@
 import type { Factor } from "./score";
 
-const labels = {
+export const factorLabels = {
   liquidityUsd: "liquidity",
   lockedLiquidityPct: "locked liquidity",
   mintAuthorityActive: "mint authority",
@@ -17,7 +17,7 @@ const dollars = new Set(["liquidityUsd", "volume24hUsd"]);
 const tokenPattern = /\{\{factor:([A-Za-z][A-Za-z0-9]*)\}\}/g;
 const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
 
-function render(factor: Factor): string {
+export function renderFactorValue(factor: Pick<Factor, "name" | "value">): string {
   if (factor.value === null) return "unknown";
   if (typeof factor.value === "boolean") return factor.value ? "active" : "inactive";
   const n = numberFormat.format(factor.value);
@@ -36,7 +36,7 @@ export function verifyMemo(template: string, factors: readonly Factor[]): string
         invalid = true;
         return "";
       }
-      return render(factor);
+      return renderFactorValue(factor);
     })
     .trim();
   return invalid || memo.split(/\s+/).length > 80 ? null : memo;
@@ -76,7 +76,7 @@ export async function writeMemo(
     .slice(0, 2);
   const observations = strongest.map(
     (f) =>
-      `${labels[f.name]} ({{factor:${f.name}}}) ${f.impact < 0 ? "weighs against" : "supports"} survival`,
+      `${factorLabels[f.name]} ({{factor:${f.name}}}) ${f.impact < 0 ? "weighs against" : "supports"} survival`,
   );
   const drained = factors.some(
     (factor) => factor.name === "liquidityUsd" && factor.probabilityCap !== undefined,
