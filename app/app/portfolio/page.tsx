@@ -1,0 +1,18 @@
+import { Positions } from "./Positions";
+
+export const metadata = { title: "My positions · Suvivour" };
+
+export default function PortfolioPage() {
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="font-display text-4xl">My positions</h1>
+        <p className="mt-2 text-sm text-muted">
+          Positions are read straight from devnet for the connected wallet. Claim settled markets
+          here.
+        </p>
+      </header>
+      <Positions />
+    </div>
+  );
+}
