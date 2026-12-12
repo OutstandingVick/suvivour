@@ -140,6 +140,10 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm --filter @suvivour/app build
 
 Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settings and which env vars stay server-only.
 
+## Design
+
+Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. The app sits on a lavender page with dark brown cards. Ink tokens in `app/app/globals.css` switch automatically: dark text on the page, light text inside cards. Odds always pair colour with ▲ SURVIVES / ▼ DIES.
+
 ## Roadmap
 
 Suvivour today is a working devnet product: CoinGecko data in, survival odds
