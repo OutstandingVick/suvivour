@@ -12,7 +12,7 @@ function parts(ms: number) {
   };
 }
 
-export function Countdown({ expiryTs }: { expiryTs: number }) {
+export function Countdown({ expiryTs, compact = false }: { expiryTs: number; compact?: boolean }) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -21,13 +21,16 @@ export function Countdown({ expiryTs }: { expiryTs: number }) {
   }, []);
   if (now === null) return <span className="num text-muted">—</span>;
   const left = expiryTs * 1000 - now;
-  if (left <= 0) return <span className="text-info">Expired · awaiting resolution</span>;
+  if (left <= 0)
+    return (
+      <span className="text-info">{compact ? "Expired" : "Expired · awaiting resolution"}</span>
+    );
   const { d, h, m, s } = parts(left);
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <span className="num" aria-live="off">
       {d > 0 && `${d}d `}
-      {pad(h)}:{pad(m)}:{pad(s)} <span className="text-muted">left to bet</span>
+      {pad(h)}:{pad(m)}:{pad(s)} {!compact && <span className="text-muted">left to bet</span>}
     </span>
   );
 }
