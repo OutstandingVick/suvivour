@@ -9,12 +9,11 @@ export default async function PortfolioPage({
 }) {
   const { wallet } = await searchParams;
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-4xl">My positions</h1>
+    <div className="space-y-5">
+      <header className="max-w-2xl">
+        <h1 className="font-display text-3xl leading-tight sm:text-4xl">My positions</h1>
         <p className="mt-2 text-sm text-muted">
-          Positions are read straight from devnet for the connected wallet. Claim settled markets
-          here.
+          Read straight from devnet for the connected wallet. Claim settled markets here.
         </p>
       </header>
       <Positions viewAddress={wallet} />

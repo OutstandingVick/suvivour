@@ -7,6 +7,8 @@ import { settledPayout } from "@suvivour/core/browser";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ClaimButton } from "@/components/ClaimButton";
+import { Panel } from "@/components/Panel";
+import { PoolTile } from "@/components/PoolTile";
 import { SideTag } from "@/components/Odds";
 import { EmptyState, ErrorState, Skeleton } from "@/components/States";
 import {
@@ -104,10 +106,11 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   if (!publicKey)
     return (
       <EmptyState title="Connect a wallet to see your positions">
+        <p>Your ▲ SURVIVES and ▼ DIES bets, payouts and receipts show up here.</p>
         <button
           type="button"
           onClick={() => setVisible(true)}
-          className="mt-2 rounded-full bg-survives px-3 py-1.5 text-sm font-semibold text-on-lime"
+          className="mt-4 rounded-full bg-survives px-5 py-2.5 text-sm font-semibold text-on-lime transition hover:opacity-90"
         >
           Connect wallet
         </button>
@@ -116,9 +119,10 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   if (error) return <ErrorState message={error} />;
   if (!rows)
     return (
-      <div aria-busy="true" className="space-y-2">
-        {Array.from({ length: 3 }, (_, i) => (
-          <Skeleton key={i} className="h-20 w-full" />
+      <div aria-busy="true" className="space-y-5">
+        <Skeleton className="h-20 w-full rounded-3xl" />
+        {Array.from({ length: 2 }, (_, i) => (
+          <Skeleton key={i} className="h-48 w-full rounded-3xl" />
         ))}
       </div>
     );
@@ -137,14 +141,36 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   const claimable = rows.filter((r) => r.status !== "open" && !r.position.claimed);
   const settled = rows.filter((r) => r.status !== "open" && r.position.claimed);
   const totalClaimable = claimable.reduce((sum, r) => sum + r.payout, 0n);
+  const staked = (list: Row[]) =>
+    list.reduce(
+      (sum, r) =>
+        sum +
+        BigInt(r.position.survivesAmount.toString()) +
+        BigInt(r.position.diesAmount.toString()),
+      0n,
+    );
+  const stats = [
+    { label: "Positions", value: String(rows.length), tone: "text-text" },
+    { label: "Staked in open markets", value: susdc(staked(open)), tone: "text-text" },
+    { label: "Ready to claim", value: susdc(totalClaimable), tone: "text-survives-text" },
+    { label: "Settled", value: String(settled.length), tone: "text-info" },
+  ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {viewing && (
-        <p className="text-sm text-info">
+        <p className="num break-all rounded-full bg-surface px-4 py-2 text-xs text-info">
           Read-only view of {viewing.toBase58()}. Connect that wallet to claim.
         </p>
       )}
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border/60 sm:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="bg-surface px-5 py-4">
+            <dt className="text-xs text-muted">{s.label}</dt>
+            <dd className={`num mt-1 text-2xl font-semibold ${s.tone}`}>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
       <Group
         title="Claimable payouts"
         note={claimable.length ? `Total ${susdc(totalClaimable)}` : undefined}
@@ -169,51 +195,59 @@ function Group({
   onClaimed?: () => void;
 }) {
   return (
-    <section aria-label={title}>
-      <div className="mb-2 flex items-baseline justify-between">
-        <h2 className="font-display text-xl">{title}</h2>
-        {note && <span className="num text-sm text-survives-text">{note}</span>}
-      </div>
+    <Panel
+      title={
+        <>
+          {title} <span className="num ml-1 text-xs font-normal text-muted">{rows.length}</span>
+        </>
+      }
+      actions={note && <span className="num text-sm font-semibold text-survives-text">{note}</span>}
+    >
       {rows.length === 0 ? (
-        <p className="text-sm text-muted">None.</p>
+        <p className="px-5 py-8 text-center text-sm text-muted">Nothing here yet.</p>
       ) : (
-        <ul className="divide-y divide-border/60 rounded-xl border border-border bg-surface">
+        <ul className="divide-y divide-border/50">
           {rows.map((r) => {
             const outcome = marketOutcomeSide(r.market);
             return (
               <li
                 key={r.info.market_pubkey}
-                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 transition hover:bg-surface-2/60"
               >
-                <div className="min-w-0">
-                  <Link
-                    href={`/market/${r.info.market_pubkey}`}
-                    className="font-display text-base hover:underline"
-                  >
-                    {r.info.pool_name ?? "Pool"} ≥ {usd(r.info.threshold_usd)} ·{" "}
-                    {horizonLabel(r.info.horizon)}
-                  </Link>
-                  <div className="num mt-0.5 flex flex-wrap gap-x-4 text-xs text-muted">
-                    {r.position.survivesAmount.gtn(0) && (
-                      <span className="text-survives-text">
-                        ▲ {susdc(BigInt(r.position.survivesAmount.toString()))}
-                      </span>
-                    )}
-                    {r.position.diesAmount.gtn(0) && (
-                      <span className="text-dies-text">
-                        ▼ {susdc(BigInt(r.position.diesAmount.toString()))}
-                      </span>
-                    )}
-                    {r.status === "resolved" && outcome && (
-                      <span>
-                        Outcome <SideTag side={outcome} />
-                      </span>
-                    )}
-                    {r.status === "voided" && <span className="text-info">Voided · refund</span>}
+                <div className="flex min-w-0 items-center gap-3">
+                  <PoolTile name={r.info.pool_name ?? "Pool"} size="sm" />
+                  <div className="min-w-0">
+                    <Link
+                      href={`/market/${r.info.market_pubkey}`}
+                      className="font-semibold text-text hover:underline"
+                    >
+                      {r.info.pool_name ?? "Pool"} ≥ {usd(r.info.threshold_usd)} ·{" "}
+                      {horizonLabel(r.info.horizon)}
+                    </Link>
+                    <div className="num mt-0.5 flex flex-wrap gap-x-4 text-xs text-muted">
+                      {r.position.survivesAmount.gtn(0) && (
+                        <span className="text-survives-text">
+                          ▲ {susdc(BigInt(r.position.survivesAmount.toString()))}
+                        </span>
+                      )}
+                      {r.position.diesAmount.gtn(0) && (
+                        <span className="text-dies-text">
+                          ▼ {susdc(BigInt(r.position.diesAmount.toString()))}
+                        </span>
+                      )}
+                      {r.status === "resolved" && outcome && (
+                        <span>
+                          Outcome <SideTag side={outcome} />
+                        </span>
+                      )}
+                      {r.status === "voided" && <span className="text-info">Voided · refund</span>}
+                    </div>
                   </div>
                 </div>
                 <div className="num flex items-center gap-3 text-sm">
-                  {r.status !== "open" && <span>{susdc(r.payout)}</span>}
+                  {r.status !== "open" && (
+                    <span className="font-semibold text-text">{susdc(r.payout)}</span>
+                  )}
                   {onClaimed && (
                     <ClaimButton
                       marketPubkey={r.info.market_pubkey}
@@ -235,7 +269,7 @@ function Group({
           })}
         </ul>
       )}
-    </section>
+    </Panel>
   );
 }
 
