@@ -58,7 +58,7 @@ export function OpenMarketsPanel({ markets, now }: { markets: OpenMarketRow[]; n
                     </span>
                   </span>
                   <span
-                    className={`num text-right text-sm font-semibold ${up ? "text-survives" : "text-dies-text"}`}
+                    className={`num text-right text-sm font-semibold ${up ? "text-survives-text" : "text-dies-text"}`}
                   >
                     {up ? "▲" : "▼"} {pct(m.opening_odds)}
                   </span>

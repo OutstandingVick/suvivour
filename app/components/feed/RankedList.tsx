@@ -47,7 +47,7 @@ export function RankedList({ rows, empty }: { rows: FeedRow[]; empty: string }) 
                 {usd(r.liquidityUsd, { compact: true })}
               </td>
               <td
-                className={`num px-5 py-2.5 text-right font-semibold ${p >= 0.5 ? "text-survives" : "text-dies-text"}`}
+                className={`num px-5 py-2.5 text-right font-semibold ${p >= 0.5 ? "text-survives-text" : "text-dies-text"}`}
               >
                 {p >= 0.5 ? "▲" : "▼"} {pct(p)}
               </td>

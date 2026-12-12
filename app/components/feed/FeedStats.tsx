@@ -14,7 +14,7 @@ export function FeedStats({ rows, openMarkets }: { rows: FeedRow[]; openMarkets:
     {
       label: "Average survival",
       value: avg === null ? "—" : `▲ ${pct(avg)}`,
-      tone: "text-survives",
+      tone: "text-survives-text",
     },
     {
       label: "Likely to die",
