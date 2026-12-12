@@ -49,7 +49,7 @@ export function ChartPanel({
               aria-selected={range === r.id}
               onClick={() => setRange(r.id)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                range === r.id ? "bg-surface-2 text-text" : "text-muted hover:text-text"
+                range === r.id ? "bg-surface text-text shadow-sm" : "text-muted hover:text-text"
               }`}
             >
               {r.label}

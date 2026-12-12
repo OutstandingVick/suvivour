@@ -38,7 +38,7 @@ export function BubblePanel({ rows }: { rows: FeedRow[] }) {
               aria-selected={metric === m.id}
               onClick={() => setMetric(m.id)}
               className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                metric === m.id ? "bg-info text-bg" : "text-muted hover:text-text"
+                metric === m.id ? "bg-surface text-text shadow-sm" : "text-muted hover:text-text"
               }`}
             >
               {m.label}
