@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Mulish, Ovo } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: "Suvivour · Will this pool still be here tomorrow?",
   description: "Parimutuel survival markets on new Solana pools, scored from CoinGecko data.",
 };
+
+export const viewport: Viewport = { themeColor: "#c8bcdc" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
