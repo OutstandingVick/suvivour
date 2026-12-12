@@ -162,3 +162,10 @@ html {
   background: color-mix(in srgb, var(--brown) 25%, transparent) !important;
   backdrop-filter: blur(6px);
 }
+
+/* Lavender cards on a lavender page need a soft lift to read as cards. */
+.rounded-3xl[class*="bg-surface"] {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
+    0 8px 24px -12px color-mix(in srgb, var(--brown) 45%, transparent);
+}
