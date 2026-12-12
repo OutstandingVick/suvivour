@@ -6,7 +6,7 @@ import { WalletButton } from "./WalletButton";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-20 bg-bg/75 backdrop-blur-md">
+    <header className="sticky top-0 z-20 bg-page/80 backdrop-blur-md">
       <div className="page-width grid h-20 grid-cols-[1fr_auto] items-center gap-4 px-4 md:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Suvivour home">
