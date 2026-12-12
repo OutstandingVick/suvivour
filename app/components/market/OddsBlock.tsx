@@ -3,7 +3,7 @@ import { pct, susdc } from "@/lib/format";
 function Bar({ p }: { p: number | null }) {
   const width = p === null ? 50 : p * 100;
   return (
-    <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-dies" aria-hidden>
+    <div className="mt-4 flex h-1.5 overflow-hidden rounded-full bg-dies" aria-hidden>
       <div className="bg-survives" style={{ width: `${width}%` }} />
     </div>
   );
@@ -21,8 +21,8 @@ function Column({
   accent: string;
 }) {
   return (
-    <div className="flex-1 rounded-xl border border-border bg-surface p-4">
-      <div className={`text-xs uppercase tracking-wider ${accent}`}>{title}</div>
+    <div className="flex-1 rounded-3xl bg-surface p-5">
+      <div className={`text-xs font-semibold ${accent}`}>{title}</div>
       <div className="num mt-2 flex items-baseline gap-3">
         <span className="text-3xl font-semibold text-survives">
           <span aria-hidden className="text-base">
