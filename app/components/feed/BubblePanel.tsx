@@ -10,7 +10,7 @@ const metrics: { id: BubbleMetric; label: string }[] = [
   { id: "change", label: "24h move" },
 ];
 
-/** Bubble map card with a metric switch and a soft lavender glow behind the bubbles. */
+/** Bubble map card with a metric switch and a soft lime glow behind the bubbles. */
 export function BubblePanel({ rows }: { rows: FeedRow[] }) {
   const [metric, setMetric] = useState<BubbleMetric>("liquidity");
   return (
@@ -20,7 +20,7 @@ export function BubblePanel({ rows }: { rows: FeedRow[] }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-[var(--lavender)] opacity-[0.12] blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-[var(--lime)] opacity-[0.25] blur-3xl"
       />
       <header className="relative flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
         <h2 id="bubble-title" className="text-sm font-semibold text-text">
