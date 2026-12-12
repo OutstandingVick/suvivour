@@ -170,7 +170,7 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                       r.change24h === null
                         ? "text-muted"
                         : r.change24h >= 0
-                          ? "text-survives"
+                          ? "text-survives-text"
                           : "text-dies-text"
                     }`}
                   >
