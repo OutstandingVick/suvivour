@@ -17,11 +17,12 @@
   /* Lime is unreadable on lavender, so ▲ text on the page uses a deep lime-black mix. */
   --page-survives-text: color-mix(in srgb, var(--lime) 40%, black);
 
-  --dark-text: color-mix(in srgb, var(--lavender) 35%, white);
-  --dark-muted: color-mix(in srgb, var(--lavender) 70%, transparent);
-  --dark-border: color-mix(in srgb, var(--brown) 35%, black);
-  --dark-info: var(--lavender);
-  --dark-dies-text: color-mix(in srgb, var(--brown) 60%, white);
+  /* Card ink: cards are light lavender too, so they share the page's dark ink. */
+  --dark-text: var(--page-text);
+  --dark-muted: var(--page-muted);
+  --dark-border: color-mix(in srgb, var(--brown) 22%, var(--lavender));
+  --dark-info: var(--page-info);
+  --dark-dies-text: var(--page-dies-text);
 
   --bg: color-mix(in srgb, var(--lavender) 88%, var(--brown));
   --surface: color-mix(in srgb, var(--lavender) 55%, white);
@@ -30,7 +31,7 @@
   --text: var(--dark-text);
   --muted: var(--dark-muted);
   --survives: var(--lime);
-  --survives-text: var(--lime);
+  --survives-text: var(--page-survives-text);
   --survives-soft: color-mix(in srgb, var(--lime) 14%, transparent);
   --dies: var(--brown);
   --dies-text: var(--dark-dies-text);
@@ -52,9 +53,9 @@
   --border: var(--dark-border);
   --info: var(--dark-info);
   --dies-text: var(--dark-dies-text);
-  --survives-text: var(--lime);
+  --survives-text: var(--page-survives-text);
   color: var(--text);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
