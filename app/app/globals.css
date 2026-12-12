@@ -8,6 +8,8 @@
 
   /* Page background: pure lavender. Cards stay dark so their ink is unchanged. */
   --page: var(--lavender);
+  --page-text: color-mix(in srgb, var(--brown) 30%, black);
+  --page-muted: color-mix(in srgb, var(--brown) 70%, black);
 
   --bg: color-mix(in srgb, var(--brown) 12%, black);
   --surface: color-mix(in srgb, var(--brown) 22%, black);
