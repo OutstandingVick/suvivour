@@ -1,5 +1,7 @@
 "use client";
 
+import { dexLabel } from "@/lib/format";
+
 /** DEX filter row, the feed's version of the reference's chain chips. */
 export function DexChips({
   dexes,
@@ -11,7 +13,7 @@ export function DexChips({
   onChange: (dex: string | null) => void;
 }) {
   const chip = (active: boolean) =>
-    `inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-wide transition ${
+    `inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
       active
         ? "bg-survives text-on-lime"
         : "bg-surface text-muted hover:bg-surface-2 hover:text-text"
@@ -41,7 +43,7 @@ export function DexChips({
           onClick={() => onChange(d.dex)}
           className={chip(value === d.dex)}
         >
-          {d.dex} <span className="num opacity-70">{d.count}</span>
+          {dexLabel(d.dex)} <span className="num opacity-70">{d.count}</span>
         </button>
       ))}
     </div>
