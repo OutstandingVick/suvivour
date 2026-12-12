@@ -1,6 +1,6 @@
 import { horizonLabel, susdc, usd } from "@/lib/format";
 import { Countdown } from "./Countdown";
-import { PoolTile } from "./PoolTile";
+import { PoolTile } from "../PoolTile";
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (

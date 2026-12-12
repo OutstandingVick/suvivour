@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { MarketTab } from "@/lib/server/data";
-import { PoolTile } from "./PoolTile";
+import { PoolTile } from "../PoolTile";
 
 /** Horizontal strip of open markets, like the reference's pair tabs. */
 export function MarketTabs({ tabs, current }: { tabs: MarketTab[]; current: string }) {
