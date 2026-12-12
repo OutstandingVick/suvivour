@@ -51,7 +51,7 @@ export function MarketStatsBar({
           {change24h === null ? (
             "—"
           ) : (
-            <span className={change24h >= 0 ? "text-survives" : "text-dies-text"}>
+            <span className={change24h >= 0 ? "text-survives-text" : "text-dies-text"}>
               {change24h >= 0 ? "+" : ""}
               {(change24h * 100).toFixed(2)}%
             </span>
@@ -60,7 +60,7 @@ export function MarketStatsBar({
         <Stat label="Threshold / headroom">
           {usd(threshold)}{" "}
           {headroom !== null && (
-            <span className={`text-sm ${headroom >= 0 ? "text-survives" : "text-dies-text"}`}>
+            <span className={`text-sm ${headroom >= 0 ? "text-survives-text" : "text-dies-text"}`}>
               {headroom >= 0 ? "+" : ""}
               {(headroom * 100).toFixed(0)}%
             </span>

@@ -86,7 +86,7 @@ export function BetPanel({
             s === "survives"
               ? active
                 ? "bg-survives text-on-lime shadow"
-                : "text-survives/80 hover:text-survives"
+                : "text-survives/80 hover:text-survives-text"
               : active
                 ? "bg-dies text-text shadow"
                 : "text-dies-text/80 hover:text-dies-text";
@@ -143,7 +143,7 @@ export function BetPanel({
         </div>
         <div className="flex justify-between">
           <dt className="text-muted">Profit</dt>
-          <dd className={side === "survives" ? "text-survives" : "text-dies-text"}>
+          <dd className={side === "survives" ? "text-survives-text" : "text-dies-text"}>
             {estimate ? `+${susdc(estimate.profit)}` : "—"}
           </dd>
         </div>

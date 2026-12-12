@@ -14,7 +14,7 @@ export function RiskFactors({ factors }: { factors: Factor[] }) {
           {sorted.map((f) => {
             const points = f.impact * 100;
             const tone =
-              points > 0 ? "text-survives" : points < 0 ? "text-dies-text" : "text-muted";
+              points > 0 ? "text-survives-text" : points < 0 ? "text-dies-text" : "text-muted";
             return (
               <li key={f.name} className="flex items-center justify-between gap-4 py-2 text-sm">
                 <span className="capitalize text-text">{factorLabels[f.name] ?? f.name}</span>

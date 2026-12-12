@@ -31,7 +31,7 @@ export function MarketTabs({ tabs, current }: { tabs: MarketTab[]; current: stri
                 {name} <span className="font-normal text-muted">· {t.horizon}</span>
               </span>
               <span
-                className={`num text-xs ${t.opening_odds >= 0.5 ? "text-survives" : "text-dies-text"}`}
+                className={`num text-xs ${t.opening_odds >= 0.5 ? "text-survives-text" : "text-dies-text"}`}
               >
                 {t.opening_odds >= 0.5 ? "▲" : "▼"} {pct(t.opening_odds)} survive
               </span>

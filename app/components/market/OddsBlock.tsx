@@ -24,7 +24,7 @@ function Column({
     <div className="flex-1 rounded-3xl bg-surface p-5">
       <div className={`text-xs font-semibold ${accent}`}>{title}</div>
       <div className="num mt-2 flex items-baseline gap-3">
-        <span className="text-3xl font-semibold text-survives">
+        <span className="text-3xl font-semibold text-survives-text">
           <span aria-hidden className="text-base">
             ▲{" "}
           </span>
