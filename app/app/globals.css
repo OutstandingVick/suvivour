@@ -40,7 +40,7 @@
   --info-soft: color-mix(in srgb, var(--lavender) 14%, transparent);
   --on-lime: color-mix(in srgb, var(--brown) 20%, black);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* Anything on a dark card keeps the dark-card ink, wherever it sits. */
@@ -119,12 +119,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--page-text);
   outline-offset: 2px;
-}
-
-/* Lavender focus rings disappear on the page, so only cards keep them. */
-[class*="bg-surface"] :focus-visible,
-[class*="bg-bg"] :focus-visible {
-  outline-color: var(--lavender);
 }
 
 /* Wallet adapter modal in brand colours. */
