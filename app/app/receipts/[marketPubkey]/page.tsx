@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/Eyebrow";
 import { PublicKey } from "@solana/web3.js";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1 border-b border-border/60 py-3 last:border-0 sm:grid-cols-[200px_1fr]">
-      <dt className="text-xs uppercase tracking-wider text-muted">{label}</dt>
+      <dt className="text-xs text-muted">{label}</dt>
       <dd className="num min-w-0 break-all text-sm text-text">{children}</dd>
     </div>
   );
@@ -54,8 +55,8 @@ export default async function ReceiptPage({ params }: Props) {
       </nav>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-wider text-muted">Resolution receipt</p>
-          <h1 className="mt-1 font-display text-3xl">
+          <Eyebrow>Resolution receipt</Eyebrow>
+          <h1 className="mt-3 font-display text-4xl">
             {receipt.outcome === "voided" ? (
               <span className="text-info">Voided</span>
             ) : (
