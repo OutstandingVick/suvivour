@@ -16,18 +16,24 @@
   /* Lime is unreadable on lavender, so ▲ text on the page uses a deep lime-black mix. */
   --page-survives-text: color-mix(in srgb, var(--lime) 40%, black);
 
+  --dark-text: color-mix(in srgb, var(--lavender) 35%, white);
+  --dark-muted: color-mix(in srgb, var(--lavender) 70%, transparent);
+  --dark-border: color-mix(in srgb, var(--brown) 35%, black);
+  --dark-info: var(--lavender);
+  --dark-dies-text: color-mix(in srgb, var(--brown) 60%, white);
+
   --bg: color-mix(in srgb, var(--brown) 12%, black);
   --surface: color-mix(in srgb, var(--brown) 22%, black);
   --surface-2: color-mix(in srgb, var(--brown) 28%, black);
-  --border: color-mix(in srgb, var(--brown) 35%, black);
-  --text: color-mix(in srgb, var(--lavender) 35%, white);
-  --muted: color-mix(in srgb, var(--lavender) 70%, transparent);
+  --border: var(--dark-border);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
   --survives: var(--lime);
   --survives-soft: color-mix(in srgb, var(--lime) 14%, transparent);
   --dies: var(--brown);
-  --dies-text: color-mix(in srgb, var(--brown) 60%, white);
+  --dies-text: var(--dark-dies-text);
   --dies-soft: color-mix(in srgb, var(--brown) 30%, transparent);
-  --info: var(--lavender);
+  --info: var(--dark-info);
   --info-soft: color-mix(in srgb, var(--lavender) 14%, transparent);
   --on-lime: color-mix(in srgb, var(--brown) 20%, black);
 
