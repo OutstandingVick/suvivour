@@ -74,18 +74,22 @@ export function BetPanel({
       </h2>
       {!open && <p className="mt-2 text-sm text-muted">Betting is closed for this market.</p>}
 
-      <div role="radiogroup" aria-label="Side" className="mt-4 grid grid-cols-2 gap-2">
+      <div
+        role="radiogroup"
+        aria-label="Side"
+        className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-bg p-1"
+      >
         {(["survives", "dies"] as const).map((s) => {
           const active = side === s;
-          const base = "rounded-lg border px-3 py-3 text-sm font-semibold transition";
+          const base = "rounded-full px-3 py-2.5 text-sm font-semibold transition";
           const style =
             s === "survives"
               ? active
-                ? "border-survives bg-survives text-on-lime"
-                : "border-border text-survives hover:border-survives"
+                ? "bg-survives text-on-lime shadow"
+                : "text-survives/80 hover:text-survives"
               : active
-                ? "border-dies bg-dies text-text"
-                : "border-border text-dies-text hover:border-dies";
+                ? "bg-dies text-text shadow"
+                : "text-dies-text/80 hover:text-dies-text";
           return (
             <button
               key={s}
