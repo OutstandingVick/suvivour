@@ -172,7 +172,7 @@ function Group({
     <section aria-label={title}>
       <div className="mb-2 flex items-baseline justify-between">
         <h2 className="font-display text-xl">{title}</h2>
-        {note && <span className="num text-sm text-survives">{note}</span>}
+        {note && <span className="num text-sm text-survives-text">{note}</span>}
       </div>
       {rows.length === 0 ? (
         <p className="text-sm text-muted">None.</p>
@@ -195,7 +195,7 @@ function Group({
                   </Link>
                   <div className="num mt-0.5 flex flex-wrap gap-x-4 text-xs text-muted">
                     {r.position.survivesAmount.gtn(0) && (
-                      <span className="text-survives">
+                      <span className="text-survives-text">
                         ▲ {susdc(BigInt(r.position.survivesAmount.toString()))}
                       </span>
                     )}

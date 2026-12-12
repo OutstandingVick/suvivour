@@ -66,7 +66,7 @@ export default async function ReceiptPage({ params }: Props) {
         {verification.status === "verified" && (
           <span
             role="status"
-            className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-survives"
+            className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-survives-text"
           >
             ✓ Hash verified
           </span>
