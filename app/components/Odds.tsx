@@ -15,7 +15,7 @@ export function Odds({
   const text = { sm: "text-sm", md: "text-xl", lg: "text-4xl" }[size];
   return (
     <span
-      className={`num inline-flex items-baseline gap-1.5 ${survives ? "text-survives" : "text-dies-text"}`}
+      className={`num inline-flex items-baseline gap-1.5 ${survives ? "text-survives-text" : "text-dies-text"}`}
     >
       <span aria-hidden className="text-[0.7em]">
         {survives ? "▲" : "▼"}
@@ -28,7 +28,7 @@ export function Odds({
 
 export function SideTag({ side }: { side: "survives" | "dies" }) {
   return side === "survives" ? (
-    <span className="font-semibold text-survives">▲ SURVIVES</span>
+    <span className="font-semibold text-survives-text">▲ SURVIVES</span>
   ) : (
     <span className="font-semibold text-dies-text">▼ DIES</span>
   );
