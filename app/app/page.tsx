@@ -1,6 +1,9 @@
 import { CoinGeckoAttribution } from "@/components/Attribution";
 import { FeedDashboard } from "@/components/feed/FeedDashboard";
+import { Eyebrow } from "@/components/Eyebrow";
+import { HeroNumber } from "@/components/HeroNumber";
 import { ErrorState } from "@/components/States";
+import { pct, usd } from "@/lib/format";
 import { getFeed, listOpenMarkets, type FeedRow, type OpenMarketRow } from "@/lib/server/data";
 
 export const dynamic = "force-dynamic";
@@ -15,19 +18,36 @@ export default async function PoolsFeed() {
     failure = (error as Error).message;
   }
 
+  const liquidity = rows.reduce((n, r) => n + (r.liquidityUsd ?? 0), 0);
+  const avgSurvival = rows.length
+    ? rows.reduce((n, r) => n + r.score.survival_probability, 0) / rows.length
+    : 0;
+
   return (
     <>
-      <section className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-3xl leading-tight text-text sm:text-4xl">
-            Will this pool still be here tomorrow?
-          </h1>
-          <p className="mt-2 text-sm text-muted">
-            Survival odds for new Solana pools, scored from CoinGecko liquidity, holders and
-            authorities. LPs can check a pool before adding liquidity, and hedge by backing ▼ DIES.
-          </p>
-        </div>
-        <CoinGeckoAttribution />
+      <section className="mx-auto mb-12 max-w-2xl text-center">
+        <Eyebrow>Survival markets</Eyebrow>
+        <h1 className="mt-4 font-display text-4xl leading-tight text-text sm:text-5xl">
+          Will this pool still be here tomorrow?
+        </h1>
+        <p className="mx-auto mt-4 max-w-lg text-base text-muted">
+          Odds for new Solana pools, scored from CoinGecko data. Check a pool before you add
+          liquidity, or hedge by backing ▼ DIES.
+        </p>
+        {!failure && rows.length > 0 && (
+          <div className="mt-10">
+            <HeroNumber
+              label="Liquidity tracked · last 6h"
+              value={usd(liquidity, { compact: true })}
+              sub={
+                <>
+                  <span className="text-survives-text">▲ {pct(avgSurvival)}</span> average survival
+                </>
+              }
+            />
+          </div>
+        )}
+        <CoinGeckoAttribution className="mt-6 inline-block" />
       </section>
       {failure ? (
         <ErrorState message={failure} />
