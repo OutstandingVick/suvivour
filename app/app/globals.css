@@ -162,3 +162,8 @@ a {
 html {
   scrollbar-color: color-mix(in srgb, var(--brown) 55%, var(--lavender)) var(--page);
 }
+
+.wallet-adapter-modal-overlay {
+  background: color-mix(in srgb, var(--brown) 25%, transparent) !important;
+  backdrop-filter: blur(6px);
+}
