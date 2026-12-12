@@ -29,6 +29,7 @@
   --text: var(--dark-text);
   --muted: var(--dark-muted);
   --survives: var(--lime);
+  --survives-text: var(--lime);
   --survives-soft: color-mix(in srgb, var(--lime) 14%, transparent);
   --dies: var(--brown);
   --dies-text: var(--dark-dies-text);
@@ -37,6 +38,21 @@
   --info-soft: color-mix(in srgb, var(--lavender) 14%, transparent);
   --on-lime: color-mix(in srgb, var(--brown) 20%, black);
 
+  color-scheme: dark;
+}
+
+/* Anything on a dark card keeps the dark-card ink, wherever it sits. */
+[class*="bg-surface"],
+[class*="bg-bg"],
+.wallet-adapter-modal-wrapper,
+.wallet-adapter-dropdown-list {
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --border: var(--dark-border);
+  --info: var(--dark-info);
+  --dies-text: var(--dark-dies-text);
+  --survives-text: var(--lime);
+  color: var(--text);
   color-scheme: dark;
 }
 
