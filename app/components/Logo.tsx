@@ -17,11 +17,13 @@ export function LogoMark({ className = "", title }: { className?: string; title?
   );
 }
 
-/** Lime mark with the wordmark in the text colour. */
+/** Lime mark on a dark tile (lime alone vanishes on lavender), wordmark in the text colour. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <LogoMark className="h-7 w-auto text-survives" />
+      <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--on-lime)]">
+        <LogoMark className="h-6 w-auto text-[var(--lime)]" />
+      </span>
       <span className="text-[1.45rem] font-bold tracking-tight text-text">Suvivour</span>
     </span>
   );
