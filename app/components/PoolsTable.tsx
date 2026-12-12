@@ -7,6 +7,7 @@ import { age, horizonLabel, shortAddress, usd } from "@/lib/format";
 import type { FeedRow } from "@/lib/server/data";
 import { Odds } from "./Odds";
 import { Sparkline } from "./Sparkline";
+import { PoolTile } from "./PoolTile";
 import { EmptyState } from "./States";
 
 type SortKey = "odds" | "liquidity" | "age" | "name";
@@ -78,15 +79,15 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
           candidates.
         </EmptyState>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+        <div className="overflow-x-auto">
           <table className="w-full sm:min-w-[560px] text-sm">
-            <thead className="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
+            <thead className="text-left text-xs text-muted">
               <tr>
                 {columns.map((c) => (
                   <th
                     key={c.label}
                     scope="col"
-                    className={`px-4 py-3 font-medium ${c.className ?? ""}`}
+                    className={`px-4 py-2.5 font-normal ${c.className ?? ""}`}
                     aria-sort={
                       c.key && sort.key === c.key
                         ? sort.dir === 1
@@ -99,7 +100,7 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                       <button
                         type="button"
                         onClick={() => toggle(c.key!)}
-                        className="uppercase hover:text-text"
+                        className="hover:text-text"
                       >
                         {c.label}
                         {sort.key === c.key && (
@@ -117,13 +118,18 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
               {sorted.map((r) => (
                 <tr
                   key={r.pool.address}
-                  className="border-b border-border/60 last:border-0 hover:bg-surface-2/60"
+                  className="border-t border-border/50 hover:bg-surface-2/60"
                 >
                   <td className="px-3 py-3 sm:px-4">
-                    <div className="font-display text-base text-text">
-                      {r.pool.name ?? "Unnamed pool"}
+                    <div className="flex items-center gap-3">
+                      <PoolTile name={r.pool.name ?? "Pool"} size="sm" />
+                      <div className="min-w-0">
+                        <div className="truncate font-semibold text-text">
+                          {r.pool.name ?? "Unnamed pool"}
+                        </div>
+                        <div className="num text-xs text-muted">{shortAddress(r.pool.address)}</div>
+                      </div>
                     </div>
-                    <div className="num text-xs text-muted">{shortAddress(r.pool.address)}</div>
                   </td>
                   <td className="hidden px-4 py-3 text-muted md:table-cell">{r.pool.dex ?? "—"}</td>
                   <td className="num hidden px-4 py-3 text-muted sm:table-cell">
