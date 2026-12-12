@@ -70,7 +70,7 @@ export function ResolutionPanel({
     <section aria-label="Outcome" className={`rounded-3xl border bg-surface p-5 sm:p-6 ${tone}`}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-wider text-muted">Resolved outcome</p>
+          <p className="text-sm text-muted">Resolved outcome</p>
           <p className="mt-1 font-display text-3xl">
             {status === "voided" ? (
               <span className="text-info">Voided · stakes refunded</span>
