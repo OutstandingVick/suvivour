@@ -59,3 +59,18 @@ export function utc(iso: string | null | undefined) {
 export function horizonLabel(h: string) {
   return h === "1h" ? "1 hour" : h === "24h" ? "24 hours" : h === "7d" ? "7 days" : h;
 }
+
+/** Signed percentage change, e.g. +4.21% or -12.0%. */
+export function signedPct(change: number | null | undefined, digits = 2) {
+  if (change === null || change === undefined || !Number.isFinite(change)) return "—";
+  return `${change >= 0 ? "+" : ""}${(change * 100).toFixed(digits)}%`;
+}
+
+/** Short relative time until a future ISO date, e.g. "42m" or "18h". */
+export function timeLeft(iso: string, now = Date.now()) {
+  const minutes = Math.floor((Date.parse(iso) - now) / 60_000);
+  if (minutes <= 0) return "expired";
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  return hours < 48 ? `${hours}h ${minutes % 60}m` : `${Math.floor(hours / 24)}d`;
+}
