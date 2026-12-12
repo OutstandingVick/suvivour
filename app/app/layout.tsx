@@ -17,7 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className="dark">
       <body
-        className={`${ovo.variable} ${mulish.variable} min-h-screen bg-bg text-text antialiased`}
+        className={`${ovo.variable} ${mulish.variable} min-h-screen bg-page text-text antialiased`}
       >
         <WalletProviders>
           <Header />
