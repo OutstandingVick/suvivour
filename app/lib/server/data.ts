@@ -35,6 +35,8 @@ export interface FeedRow {
   pool: PoolRecord;
   score: Pick<ScoreRow, "id" | "created_at" | "survival_probability">;
   liquidityUsd: number | null;
+  /** Fractional liquidity change across the 24h trend window, or null without two points. */
+  change24h: number | null;
   trend: LiquidityPoint[];
   market: Pick<MarketRow, "market_pubkey" | "horizon" | "threshold_usd" | "expiry_at"> | null;
 }
@@ -116,6 +118,10 @@ export async function getFeed(limit = 60): Promise<FeedRow[]> {
           survival_probability: score.survival_probability,
         },
         liquidityUsd: trend.at(-1)?.usd ?? null,
+        change24h:
+          trend.length > 1 && trend[0]!.usd > 0
+            ? (trend.at(-1)!.usd - trend[0]!.usd) / trend[0]!.usd
+            : null,
         trend,
         market: markets.get(address) ?? null,
       },
