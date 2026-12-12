@@ -5,7 +5,7 @@ export function CoinGeckoAttribution({ className = "" }: { className?: string })
       href="https://www.coingecko.com/en/api"
       target="_blank"
       rel="noopener noreferrer"
-      className={`text-xs text-info underline-offset-2 hover:underline ${className}`}
+      className={`text-xs font-semibold text-info underline-offset-2 hover:underline ${className}`}
     >
       Data from CoinGecko
     </a>
