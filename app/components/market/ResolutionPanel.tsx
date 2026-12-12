@@ -67,7 +67,7 @@ export function ResolutionPanel({
         : "border-dies bg-dies-soft";
 
   return (
-    <section aria-label="Outcome" className={`rounded-xl border p-5 ${tone}`}>
+    <section aria-label="Outcome" className={`rounded-3xl border p-5 sm:p-6 ${tone}`}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-wider text-muted">Resolved outcome</p>
