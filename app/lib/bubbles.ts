@@ -1,3 +1,5 @@
+const round = (n: number) => Math.round(n * 100) / 100;
+
 export interface Bubble<T> {
   item: T;
   x: number;
@@ -52,7 +54,8 @@ export function packBubbles<T>(
       }
       if (!spot) r *= 0.85;
     }
-    if (spot) placed.push({ item, r, ...spot });
+    // Round so server and client produce byte-identical SVG (avoids hydration mismatches).
+    if (spot) placed.push({ item, r: round(r), x: round(spot.x), y: round(spot.y) });
   }
   return placed;
 }

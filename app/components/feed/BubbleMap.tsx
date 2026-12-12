@@ -103,7 +103,7 @@ export function BubbleMap({
                   x={b.x}
                   y={b.y - (hero ? b.r * 0.08 : 2)}
                   textAnchor="middle"
-                  fontSize={hero ? Math.min(34, b.r * 0.32) : Math.max(9, b.r * 0.26)}
+                  fontSize={Math.round(hero ? Math.min(34, b.r * 0.32) : Math.max(9, b.r * 0.26))}
                   fontWeight={700}
                   fill={hero ? "var(--bg)" : "var(--text)"}
                 >
