@@ -15,7 +15,7 @@ export function DexChips({
   const chip = (active: boolean) =>
     `inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
       active
-        ? "bg-survives text-on-lime"
+        ? "bg-survives text-on-lime shadow-sm ring-1 ring-black/15"
         : "bg-surface text-muted hover:bg-surface-2 hover:text-text"
     }`;
   const total = dexes.reduce((n, d) => n + d.count, 0);
