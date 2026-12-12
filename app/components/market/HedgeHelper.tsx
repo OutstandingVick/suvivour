@@ -19,9 +19,9 @@ export function HedgeHelper({
   const amount = loss && loss > 0n ? hedgeAmount(pools, loss, feeBps) : null;
 
   return (
-    <div className="mt-6 border-t border-border pt-4">
-      <h3 className="font-display text-lg">Hedge my LP</h3>
-      <label htmlFor="lp-size" className="mt-2 block text-xs uppercase tracking-wider text-muted">
+    <div className="mt-6 rounded-2xl bg-bg p-4">
+      <h3 className="text-sm font-semibold text-text">Hedge my LP</h3>
+      <label htmlFor="lp-size" className="mt-2 block text-xs text-muted">
         Your LP position (USD)
       </label>
       <input
@@ -30,7 +30,7 @@ export function HedgeHelper({
         placeholder="e.g. 50"
         value={position}
         onChange={(e) => setPosition(e.target.value)}
-        className="num mt-1 w-full rounded-lg border border-border bg-bg px-3 py-2 text-text focus:border-info focus:outline-none"
+        className="num mt-1 w-full rounded-xl border border-transparent bg-surface px-3 py-2 text-text focus:border-info focus:outline-none"
       />
       {loss && loss > 0n && (
         <div className="mt-3 text-sm" aria-live="polite">
@@ -54,7 +54,7 @@ export function HedgeHelper({
                       .replace(/\.?0+$/, ""),
                   )
                 }
-                className="rounded-md border border-dies px-3 py-1 text-xs text-dies-text hover:bg-dies-soft"
+                className="rounded-full border border-dies px-3 py-1 text-xs text-dies-text hover:bg-dies-soft"
               >
                 Use this amount
               </button>

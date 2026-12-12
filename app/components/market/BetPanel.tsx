@@ -68,8 +68,8 @@ export function BetPanel({
   const disabled = !open || !units || units <= 0n || tooMuch || state.kind === "pending";
 
   return (
-    <section aria-labelledby="bet-title" className="rounded-xl border border-border bg-surface p-5">
-      <h2 id="bet-title" className="font-display text-xl">
+    <section aria-labelledby="bet-title" className="rounded-3xl bg-surface p-5 sm:p-6">
+      <h2 id="bet-title" className="text-sm font-semibold text-text">
         Place a bet
       </h2>
       {!open && <p className="mt-2 text-sm text-muted">Betting is closed for this market.</p>}
@@ -105,10 +105,7 @@ export function BetPanel({
         })}
       </div>
 
-      <label
-        htmlFor="bet-amount"
-        className="mt-4 block text-xs uppercase tracking-wider text-muted"
-      >
+      <label htmlFor="bet-amount" className="mt-5 block text-xs text-muted">
         Amount (sUSDC)
       </label>
       <div className="mt-1 flex gap-2">
@@ -117,7 +114,7 @@ export function BetPanel({
           inputMode="decimal"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="num w-full rounded-lg border border-border bg-bg px-3 py-2 text-lg text-text focus:border-info focus:outline-none"
+          className="num w-full rounded-2xl border border-transparent bg-bg px-4 py-3 text-2xl text-text focus:border-info focus:outline-none"
           aria-invalid={units === null || tooMuch}
         />
         {[1, 5, 25].map((v) => (
@@ -125,7 +122,7 @@ export function BetPanel({
             key={v}
             type="button"
             onClick={() => setAmount(String(v))}
-            className="num rounded-lg border border-border px-3 text-sm text-muted hover:text-text"
+            className="num rounded-2xl bg-bg px-3.5 text-sm text-muted transition hover:bg-surface-2 hover:text-text"
             aria-label={`Set amount to ${v} sUSDC`}
           >
             {v}
@@ -139,7 +136,7 @@ export function BetPanel({
         {balance !== null && <span>Balance {susdc(balance)}</span>}
       </div>
 
-      <dl className="num mt-4 space-y-1 rounded-lg bg-bg/60 p-3 text-sm">
+      <dl className="num mt-5 space-y-2 rounded-2xl bg-bg p-4 text-sm">
         <div className="flex justify-between">
           <dt className="text-muted">Payout if right</dt>
           <dd className="text-text">{estimate ? susdc(estimate.net) : "—"}</dd>
@@ -164,7 +161,7 @@ export function BetPanel({
           type="button"
           onClick={placeBet}
           disabled={disabled}
-          className="mt-4 w-full rounded-lg bg-survives px-4 py-3 font-semibold text-on-lime hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-5 w-full rounded-full bg-survives px-4 py-3.5 font-semibold text-on-lime transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Place bet · {side === "survives" ? "▲ SURVIVES" : "▼ DIES"}
         </button>
@@ -172,7 +169,7 @@ export function BetPanel({
         <button
           type="button"
           onClick={() => setVisible(true)}
-          className="mt-4 w-full rounded-lg bg-survives px-4 py-3 font-semibold text-on-lime hover:opacity-90"
+          className="mt-5 w-full rounded-full bg-survives px-4 py-3.5 font-semibold text-on-lime transition hover:opacity-90"
         >
           Connect wallet to bet
         </button>
