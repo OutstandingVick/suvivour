@@ -12,6 +12,9 @@
   --page-muted: color-mix(in srgb, var(--brown) 70%, black);
   --page-border: color-mix(in srgb, var(--brown) 30%, var(--lavender));
   --page-info: color-mix(in srgb, var(--brown) 55%, black);
+  --page-dies-text: color-mix(in srgb, var(--brown) 75%, black);
+  /* Lime is unreadable on lavender, so ▲ text on the page uses a deep lime-black mix. */
+  --page-survives-text: color-mix(in srgb, var(--lime) 40%, black);
 
   --bg: color-mix(in srgb, var(--brown) 12%, black);
   --surface: color-mix(in srgb, var(--brown) 22%, black);
