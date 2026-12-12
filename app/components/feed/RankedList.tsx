@@ -8,16 +8,16 @@ export function RankedList({ rows, empty }: { rows: FeedRow[]; empty: string }) 
   if (rows.length === 0)
     return <p className="px-5 py-10 text-center text-sm text-muted">{empty}</p>;
   return (
-    <table className="w-full text-sm">
+    <table className="w-full table-fixed text-sm">
       <thead className="text-left text-xs text-muted">
         <tr>
-          <th scope="col" className="px-5 py-2.5 font-normal">
+          <th scope="col" className="w-auto px-5 py-2.5 font-normal">
             Pool
           </th>
-          <th scope="col" className="px-2 py-2.5 text-right font-normal">
+          <th scope="col" className="w-20 px-2 py-2.5 text-right font-normal">
             Liquidity
           </th>
-          <th scope="col" className="px-5 py-2.5 text-right font-normal">
+          <th scope="col" className="w-24 px-5 py-2.5 text-right font-normal">
             Odds
           </th>
         </tr>
@@ -27,14 +27,14 @@ export function RankedList({ rows, empty }: { rows: FeedRow[]; empty: string }) 
           const p = r.score.survival_probability;
           const name = r.pool.name ?? "Pool";
           const cell = (
-            <span className="flex items-center gap-2.5">
+            <span className="flex min-w-0 items-center gap-2.5">
               <PoolTile name={name} size="xs" />
               <span className="truncate font-semibold text-text">{name}</span>
             </span>
           );
           return (
             <tr key={r.pool.address} className="border-t border-border/50 hover:bg-surface-2/60">
-              <td className="max-w-0 px-5 py-2.5">
+              <td className="px-5 py-2.5">
                 {r.market?.market_pubkey ? (
                   <Link href={`/market/${r.market.market_pubkey}`} className="hover:underline">
                     {cell}
