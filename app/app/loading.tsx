@@ -2,14 +2,19 @@ import { Skeleton } from "@/components/States";
 
 export default function Loading() {
   return (
-    <div aria-busy="true" aria-label="Loading">
-      <Skeleton className="mb-3 h-12 w-2/3" />
-      <Skeleton className="mb-8 h-5 w-1/2" />
-      <div className="space-y-2">
-        {Array.from({ length: 8 }, (_, i) => (
-          <Skeleton key={i} className="h-14 w-full" />
+    <div aria-busy="true" aria-label="Loading pools" className="space-y-5">
+      <Skeleton className="h-10 w-2/3" />
+      <div className="flex gap-2 overflow-hidden">
+        {Array.from({ length: 7 }, (_, i) => (
+          <Skeleton key={i} className="h-9 w-28 shrink-0 rounded-full" />
         ))}
       </div>
+      <Skeleton className="h-20 w-full rounded-3xl" />
+      <div className="grid gap-5 xl:grid-cols-2">
+        <Skeleton className="h-[420px] w-full rounded-3xl" />
+        <Skeleton className="h-[420px] w-full rounded-3xl" />
+      </div>
+      <Skeleton className="h-[480px] w-full rounded-3xl" />
     </div>
   );
 }
