@@ -13,7 +13,7 @@ export function WalletButton() {
         type="button"
         onClick={() => void disconnect()}
         aria-label={`Disconnect wallet ${publicKey.toBase58()}`}
-        className="num rounded-md border border-border bg-surface px-3 py-1.5 text-sm text-text hover:bg-surface-2"
+        className="num rounded-full bg-surface-2 px-5 py-2.5 text-sm font-semibold text-text transition hover:bg-border"
       >
         {shortAddress(publicKey.toBase58())}
       </button>
@@ -22,7 +22,7 @@ export function WalletButton() {
     <button
       type="button"
       onClick={() => setVisible(true)}
-      className="rounded-md bg-survives px-3 py-1.5 text-sm font-semibold text-on-lime hover:opacity-90"
+      className="rounded-full bg-survives px-5 py-2.5 text-sm font-semibold text-on-lime transition hover:opacity-90"
     >
       {connecting ? "Connecting…" : "Connect wallet"}
     </button>

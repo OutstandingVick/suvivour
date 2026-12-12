@@ -39,9 +39,9 @@ export function FaucetButton() {
         type="button"
         onClick={request}
         disabled={state.busy}
-        className="rounded-md border border-info/50 px-3 py-1.5 text-sm text-info hover:bg-info-soft disabled:opacity-60"
+        className="hidden rounded-full px-4 py-2.5 text-sm text-info transition hover:bg-info-soft disabled:opacity-60 sm:inline-flex"
       >
-        {state.busy ? "Minting…" : "Get 100 test sUSDC"}
+        {state.busy ? "Minting…" : "Get test sUSDC"}
       </button>
       {state.message && (
         <span

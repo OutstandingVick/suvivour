@@ -67,7 +67,7 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
           />
           Has open market
         </label>
-        <span className="num text-xs text-muted" aria-live="polite">
+        <span className="num text-xs text-muted" aria-live="polite" suppressHydrationWarning>
           {sorted.length} pools · refreshes every 60s · updated {new Date(now).toLocaleTimeString()}
         </span>
       </div>
