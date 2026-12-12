@@ -49,11 +49,11 @@ export function BubbleMap({
           <stop offset="100%" stopColor="color-mix(in oklab, var(--brown) 55%, black)" />
         </radialGradient>
         <radialGradient id="bubble-up" cx="35%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="color-mix(in oklab, var(--lime) 22%, var(--surface-2))" />
+          <stop offset="0%" stopColor="color-mix(in oklab, var(--lime) 35%, var(--surface))" />
           <stop offset="100%" stopColor="var(--surface)" />
         </radialGradient>
         <radialGradient id="bubble-down" cx="35%" cy="30%" r="80%">
-          <stop offset="0%" stopColor="color-mix(in oklab, var(--brown) 45%, var(--surface-2))" />
+          <stop offset="0%" stopColor="color-mix(in oklab, var(--brown) 30%, var(--surface))" />
           <stop offset="100%" stopColor="var(--surface)" />
         </radialGradient>
       </defs>
