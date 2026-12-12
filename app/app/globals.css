@@ -157,3 +157,7 @@ a {
   background: var(--lime);
   color: var(--on-lime);
 }
+
+html {
+  scrollbar-color: color-mix(in srgb, var(--brown) 55%, var(--lavender)) var(--page);
+}
