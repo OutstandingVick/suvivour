@@ -12,7 +12,8 @@ import { ResolutionPanel } from "@/components/market/ResolutionPanel";
 import { RiskFactors } from "@/components/market/RiskFactors";
 import { ErrorState } from "@/components/States";
 import { explorerAddress, geckoterminalPool } from "@/lib/env";
-import { horizonLabel, shortAddress, usd } from "@/lib/format";
+import { dexLabel, horizonLabel, shortAddress, usd } from "@/lib/format";
+import { Eyebrow } from "@/components/Eyebrow";
 import {
   getLatestScore,
   getMarketRow,
@@ -98,9 +99,12 @@ export default async function MarketPage({ params }: Props) {
             <Link href="/" className="hover:text-text">
               Pools
             </Link>{" "}
-            / <span className="text-text">{name}</span> · {pool?.dex ?? "—"}
+            / <span className="text-text">{name}</span>
           </nav>
-          <h1 className="mt-1 font-display text-2xl leading-tight sm:text-3xl">
+          <Eyebrow className="mt-4">
+            {horizonLabel(market.horizon)} market · {pool?.dex ? dexLabel(pool.dex) : "—"}
+          </Eyebrow>
+          <h1 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">
             Will {name} keep ≥ <span className="num">{usd(threshold)}</span> of liquidity for{" "}
             {horizonLabel(market.horizon)}?
           </h1>
@@ -110,7 +114,7 @@ export default async function MarketPage({ params }: Props) {
             href={geckoterminalPool(market.pool_address)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-surface px-3 py-1.5 text-info hover:bg-surface-2"
+            className="rounded-full bg-surface px-3.5 py-1.5 text-text shadow-sm hover:bg-surface-2"
           >
             Pool {shortAddress(market.pool_address)} ↗
           </a>
@@ -118,7 +122,7 @@ export default async function MarketPage({ params }: Props) {
             href={explorerAddress(marketPubkey)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-surface px-3 py-1.5 text-info hover:bg-surface-2"
+            className="rounded-full bg-surface px-3.5 py-1.5 text-text shadow-sm hover:bg-surface-2"
           >
             Market account ↗
           </a>
