@@ -61,13 +61,13 @@ export function ResolutionPanel({
 
   const tone =
     status === "voided"
-      ? "border-info bg-info-soft"
+      ? "border-info/60"
       : outcome === "survives"
-        ? "border-survives bg-survives-soft"
-        : "border-dies bg-dies-soft";
+        ? "border-survives/70"
+        : "border-dies";
 
   return (
-    <section aria-label="Outcome" className={`rounded-3xl border p-5 sm:p-6 ${tone}`}>
+    <section aria-label="Outcome" className={`rounded-3xl border bg-surface p-5 sm:p-6 ${tone}`}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-wider text-muted">Resolved outcome</p>
