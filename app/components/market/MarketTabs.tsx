@@ -21,8 +21,8 @@ export function MarketTabs({ tabs, current }: { tabs: MarketTab[]; current: stri
             aria-current={active ? "page" : undefined}
             className={`flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2.5 transition ${
               active
-                ? "border-survives/60 bg-surface-2"
-                : "border-transparent bg-surface hover:bg-surface-2"
+                ? "border-transparent bg-surface shadow-md"
+                : "border-transparent bg-surface/60 hover:bg-surface"
             }`}
           >
             <PoolTile name={name} size="sm" />

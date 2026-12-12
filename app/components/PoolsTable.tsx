@@ -92,7 +92,7 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
             aria-pressed={onlyMarkets}
             onClick={() => setOnlyMarkets((v) => !v)}
             className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-              onlyMarkets ? "bg-survives text-on-lime" : "bg-bg text-muted hover:text-text"
+              onlyMarkets ? "bg-text text-page" : "bg-bg text-muted hover:text-text"
             }`}
           >
             Has open market
@@ -187,7 +187,7 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                     {r.market?.market_pubkey ? (
                       <Link
                         href={`/market/${r.market.market_pubkey}`}
-                        className="inline-flex whitespace-nowrap rounded-full bg-survives px-2.5 py-1 text-xs font-semibold text-on-lime hover:opacity-90"
+                        className="inline-flex whitespace-nowrap rounded-full bg-text px-3 py-1 text-xs font-semibold text-page hover:opacity-90"
                         aria-label={`Open ${horizonLabel(r.market.horizon)} market for ${r.pool.name ?? r.pool.address}`}
                       >
                         <span className="hidden sm:inline">Open market ·&nbsp;</span>

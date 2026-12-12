@@ -48,10 +48,10 @@ export function FilterPill({
       <span
         aria-hidden
         className={`grid h-3.5 w-3.5 place-items-center rounded-full border ${
-          active ? "border-survives" : "border-muted"
+          active ? "border-text" : "border-muted"
         }`}
       >
-        {active && <span className="h-1.5 w-1.5 rounded-full bg-survives" />}
+        {active && <span className="h-1.5 w-1.5 rounded-full bg-text" />}
       </span>
       {children}
     </button>
