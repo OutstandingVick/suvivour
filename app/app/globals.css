@@ -6,6 +6,9 @@
   --lime: #c6f91f;
   --lavender: #c8bcdc;
 
+  /* Page background: pure lavender. Cards stay dark so their ink is unchanged. */
+  --page: var(--lavender);
+
   --bg: color-mix(in srgb, var(--brown) 12%, black);
   --surface: color-mix(in srgb, var(--brown) 22%, black);
   --surface-2: color-mix(in srgb, var(--brown) 28%, black);
