@@ -7,6 +7,7 @@ import { age, horizonLabel, shortAddress, signedPct, usd } from "@/lib/format";
 import type { FeedRow } from "@/lib/server/data";
 import { Odds } from "./Odds";
 import { Sparkline } from "./Sparkline";
+import { FilterPill, Panel } from "./Panel";
 import { PoolTile } from "./PoolTile";
 import { EmptyState } from "./States";
 
@@ -59,23 +60,46 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
   const toggle = (key: SortKey) =>
     setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : key === "name" ? 1 : -1 }));
 
-  return (
-    <section aria-label="Tracked pools">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
-          <input
-            type="checkbox"
-            checked={onlyMarkets}
-            onChange={(e) => setOnlyMarkets(e.target.checked)}
-            className="h-4 w-4 accent-[var(--lime)]"
-          />
-          Has open market
-        </label>
-        <span className="num text-xs text-muted" aria-live="polite" suppressHydrationWarning>
-          {sorted.length} pools · refreshes every 60s · updated {new Date(now).toLocaleTimeString()}
-        </span>
-      </div>
+  const presets: { label: string; key: SortKey }[] = [
+    { label: "Top odds", key: "odds" },
+    { label: "Top liquidity", key: "liquidity" },
+    { label: "Top movers", key: "change" },
+    { label: "Newest", key: "age" },
+  ];
 
+  return (
+    <Panel
+      title={
+        <>
+          All pools <span className="num ml-1 text-xs font-normal text-muted">{sorted.length}</span>
+        </>
+      }
+      actions={
+        <>
+          <div role="radiogroup" aria-label="Sort preset" className="flex flex-wrap gap-1">
+            {presets.map((p) => (
+              <FilterPill
+                key={p.key}
+                active={sort.key === p.key}
+                onClick={() => setSort({ key: p.key, dir: -1 })}
+              >
+                {p.label}
+              </FilterPill>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-pressed={onlyMarkets}
+            onClick={() => setOnlyMarkets((v) => !v)}
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              onlyMarkets ? "bg-survives text-on-lime" : "bg-bg text-muted hover:text-text"
+            }`}
+          >
+            Has open market
+          </button>
+        </>
+      }
+    >
       {sorted.length === 0 ? (
         <EmptyState title={onlyMarkets ? "No open markets right now" : "No freshly scored pools"}>
           The agent scores new pools every few minutes and opens markets on the strongest
@@ -177,6 +201,13 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
           </table>
         </div>
       )}
-    </section>
+      <p
+        className="num border-t border-border/50 px-5 py-3 text-xs text-muted"
+        aria-live="polite"
+        suppressHydrationWarning
+      >
+        Refreshes every 60s · updated {new Date(now).toLocaleTimeString()}
+      </p>
+    </Panel>
   );
 }
