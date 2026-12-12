@@ -12,7 +12,7 @@ export function Header() {
           <Link href="/" aria-label="Suvivour home">
             <Logo />
           </Link>
-          <span className="hidden rounded-full bg-info-soft px-2.5 py-0.5 text-[11px] text-info lg:inline">
+          <span className="hidden rounded-full bg-text/10 px-2.5 py-0.5 text-[11px] text-text lg:inline">
             Devnet · test sUSDC
           </span>
         </div>
@@ -24,7 +24,7 @@ export function Header() {
       </div>
       <div className="flex items-center justify-between px-4 pb-3 md:hidden">
         <NavLinks />
-        <span className="rounded-full bg-info-soft px-2.5 py-0.5 text-[11px] text-info">
+        <span className="rounded-full bg-text/10 px-2.5 py-0.5 text-[11px] text-text">
           Devnet
         </span>
       </div>
