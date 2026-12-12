@@ -6,7 +6,7 @@ function Stat({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div className="min-w-0 border-border sm:border-l sm:pl-6">
       <div className="text-xs text-muted">{label}</div>
-      <div className="num mt-1 text-lg text-text sm:text-xl">{children}</div>
+      <div className="num mt-1 text-lg text-text">{children}</div>
     </div>
   );
 }
@@ -35,12 +35,12 @@ export function MarketStatsBar({
   return (
     <section
       aria-label="Market summary"
-      className="flex flex-col gap-5 rounded-3xl bg-surface p-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 sm:p-6"
+      className="flex flex-col gap-5 rounded-3xl bg-surface p-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-8 sm:p-8"
     >
       <div className="flex items-center gap-4">
         <PoolTile name={name} />
         <div>
-          <div className="num text-4xl font-semibold tracking-tight text-text sm:text-5xl">
+          <div className="num text-5xl font-semibold tracking-tight text-text sm:text-6xl">
             {usd(liquidity)}
           </div>
           <div className="mt-0.5 text-xs text-muted">Liquidity now · {name}</div>
