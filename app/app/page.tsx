@@ -1,44 +1,38 @@
 import { CoinGeckoAttribution } from "@/components/Attribution";
-import { PoolsTable } from "@/components/PoolsTable";
+import { FeedDashboard } from "@/components/feed/FeedDashboard";
 import { ErrorState } from "@/components/States";
-import { getFeed, type FeedRow } from "@/lib/server/data";
+import { getFeed, listOpenMarkets, type FeedRow, type OpenMarketRow } from "@/lib/server/data";
 
 export const dynamic = "force-dynamic";
 
 export default async function PoolsFeed() {
   let rows: FeedRow[] = [];
+  let markets: OpenMarketRow[] = [];
   let failure: string | null = null;
   try {
-    rows = await getFeed();
+    [rows, markets] = await Promise.all([getFeed(), listOpenMarkets().catch(() => [])]);
   } catch (error) {
     failure = (error as Error).message;
   }
-  const openMarkets = rows.filter((r) => r.market).length;
 
   return (
     <>
-      <section className="mb-8 max-w-3xl">
-        <h1 className="font-display text-4xl leading-tight text-text sm:text-5xl">
-          Will this pool still be here tomorrow?
-        </h1>
-        <p className="mt-3 text-base text-muted">
-          Survival odds for new Solana pools, scored from CoinGecko liquidity, holders and
-          authorities. LPs can check a pool before adding liquidity, and hedge by backing ▼ DIES.
-        </p>
-        <div className="num mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
-          <span>
-            <span className="text-text">{rows.length}</span> pools scored in the last 6h
-          </span>
-          <span>
-            <span className="text-survives">{openMarkets}</span> with open markets
-          </span>
-          <CoinGeckoAttribution />
+      <section className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-3xl leading-tight text-text sm:text-4xl">
+            Will this pool still be here tomorrow?
+          </h1>
+          <p className="mt-2 text-sm text-muted">
+            Survival odds for new Solana pools, scored from CoinGecko liquidity, holders and
+            authorities. LPs can check a pool before adding liquidity, and hedge by backing ▼ DIES.
+          </p>
         </div>
+        <CoinGeckoAttribution />
       </section>
       {failure ? (
         <ErrorState message={failure} />
       ) : (
-        <PoolsTable rows={rows} fetchedAt={Date.now()} />
+        <FeedDashboard rows={rows} markets={markets} fetchedAt={Date.now()} />
       )}
     </>
   );
