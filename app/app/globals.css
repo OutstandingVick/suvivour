@@ -77,8 +77,19 @@
 
 html,
 body {
-  background: var(--bg);
+  background: var(--page);
+}
+
+/* Ink for everything that sits straight on the lavender page. */
+body {
+  --text: var(--page-text);
+  --muted: var(--page-muted);
+  --border: var(--page-border);
+  --info: var(--page-info);
+  --dies-text: var(--page-dies-text);
+  --survives-text: var(--page-survives-text);
   color: var(--text);
+  color-scheme: light;
 }
 
 body {
