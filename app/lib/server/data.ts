@@ -265,3 +265,42 @@ export async function listOpenMarketTabs(limit = 8): Promise<MarketTab[]> {
     opening_odds: Number(m.opening_odds),
   }));
 }
+
+export interface OpenMarketRow {
+  market_pubkey: string;
+  pool_address: string;
+  pool_name: string | null;
+  dex: string | null;
+  horizon: string;
+  threshold_usd: number;
+  opening_odds: number;
+  expiry_at: string;
+}
+
+/** Every open market with its pool, soonest expiry first, for the feed's markets panel. */
+export async function listOpenMarkets(limit = 30): Promise<OpenMarketRow[]> {
+  const { data, error } = await db()
+    .from("markets")
+    .select("market_pubkey,pool_address,horizon,threshold_usd,opening_odds,expiry_at")
+    .eq("status", "open")
+    .not("market_pubkey", "is", null)
+    .order("expiry_at", { ascending: true })
+    .limit(limit);
+  if (error) fail("select open markets", error);
+  const pools = [...new Set((data ?? []).map((m) => m.pool_address as string))];
+  const { data: poolRows } = await db()
+    .from("pools")
+    .select("address,name,dex")
+    .in("address", pools);
+  const byAddress = new Map((poolRows ?? []).map((p) => [p.address as string, p]));
+  return (data ?? []).map((m) => ({
+    market_pubkey: m.market_pubkey as string,
+    pool_address: m.pool_address as string,
+    pool_name: (byAddress.get(m.pool_address as string)?.name as string | null) ?? null,
+    dex: (byAddress.get(m.pool_address as string)?.dex as string | null) ?? null,
+    horizon: m.horizon as string,
+    threshold_usd: Number(m.threshold_usd),
+    opening_odds: Number(m.opening_odds),
+    expiry_at: m.expiry_at as string,
+  }));
+}
