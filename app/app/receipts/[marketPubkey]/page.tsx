@@ -74,7 +74,7 @@ export default async function ReceiptPage({ params }: Props) {
         {verification.status === "mismatch" && (
           <span
             role="alert"
-            className="rounded-full border border-dies bg-dies-soft px-3 py-1 text-sm font-semibold text-dies-text"
+            className="rounded-full border border-dies bg-surface px-3 py-1 text-sm font-semibold text-dies-text"
           >
             ✗ Mismatch · {verification.reason}
           </span>
