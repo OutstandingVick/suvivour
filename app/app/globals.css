@@ -94,3 +94,10 @@ a {
 .wallet-adapter-dropdown-list-item:hover {
   background: var(--surface-2) !important;
 }
+
+/* Page width: keeps 30% of the side gutter a fixed 72rem (max-w-6xl) column would leave. */
+.page-width {
+  width: 100%;
+  max-width: calc(70% + 21.6rem);
+  margin-inline: auto;
+}
