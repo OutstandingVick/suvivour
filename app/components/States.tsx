@@ -11,7 +11,7 @@ export function ErrorState({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="rounded-xl border border-dies bg-dies-soft p-6 text-sm text-dies-text"
+      className="rounded-3xl border border-dies bg-surface p-6 text-sm text-dies-text"
     >
       <p className="font-semibold">Couldn’t load this data.</p>
       <p className="mt-1 text-text/80">{message}</p>
