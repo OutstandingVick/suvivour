@@ -7,6 +7,7 @@ import { settledPayout } from "@suvivour/core/browser";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ClaimButton } from "@/components/ClaimButton";
+import { HeroNumber } from "@/components/HeroNumber";
 import { Panel } from "@/components/Panel";
 import { PoolTile } from "@/components/PoolTile";
 import { SideTag } from "@/components/Odds";
@@ -152,7 +153,6 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   const stats = [
     { label: "Positions", value: String(rows.length), tone: "text-text" },
     { label: "Staked in open markets", value: susdc(staked(open)), tone: "text-text" },
-    { label: "Ready to claim", value: susdc(totalClaimable), tone: "text-survives-text" },
     { label: "Settled", value: String(settled.length), tone: "text-info" },
   ];
 
@@ -163,9 +163,16 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
           Read-only view of {viewing.toBase58()}. Connect that wallet to claim.
         </p>
       )}
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border/60 sm:grid-cols-4">
+      <div className="py-4">
+        <HeroNumber
+          label="Ready to claim"
+          value={susdc(totalClaimable)}
+          sub={`${claimable.length} market${claimable.length === 1 ? "" : "s"} settled in your favour or voided`}
+        />
+      </div>
+      <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-3xl bg-border/40">
         {stats.map((s) => (
-          <div key={s.label} className="bg-surface px-5 py-4">
+          <div key={s.label} className="bg-surface px-6 py-5">
             <dt className="text-xs text-muted">{s.label}</dt>
             <dd className={`num mt-1 text-xl ${s.tone}`}>{s.value}</dd>
           </div>
