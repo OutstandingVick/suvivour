@@ -74,3 +74,20 @@ export function timeLeft(iso: string, now = Date.now()) {
   const hours = Math.floor(minutes / 60);
   return hours < 48 ? `${hours}h ${minutes % 60}m` : `${Math.floor(hours / 24)}d`;
 }
+
+const dexWords: Record<string, string> = {
+  fm: "FM",
+  damm: "DAMM",
+  dbc: "DBC",
+  clmm: "CLMM",
+  cpmm: "CPMM",
+  amm: "AMM",
+};
+
+/** Readable DEX name from a CoinGecko id, e.g. "meteora-damm-v2" → "Meteora DAMM v2". */
+export function dexLabel(id: string) {
+  return id
+    .split("-")
+    .map((w) => dexWords[w] ?? (/^v\d/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
