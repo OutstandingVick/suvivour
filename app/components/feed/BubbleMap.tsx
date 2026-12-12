@@ -93,7 +93,7 @@ export function BubbleMap({
               cy={b.y}
               r={b.r}
               fill={hero ? "url(#bubble-hero)" : up ? "url(#bubble-up)" : "url(#bubble-down)"}
-              stroke={hero ? "none" : up ? "var(--lime)" : "var(--brown)"}
+              stroke={hero ? "none" : up ? "var(--survives-text)" : "var(--brown)"}
               strokeOpacity={active ? 1 : 0.55}
               strokeWidth={hero ? 0 : 1.5}
             />
@@ -128,7 +128,7 @@ export function BubbleMap({
                 textAnchor="middle"
                 fontSize={Math.max(7, b.r * 0.32)}
                 fontWeight={700}
-                fill={up ? "var(--lime)" : "var(--dies-text)"}
+                fill={up ? "var(--survives-text)" : "var(--dies-text)"}
               >
                 {up ? "▲" : "▼"}
                 {name.slice(0, 4).toUpperCase()}
