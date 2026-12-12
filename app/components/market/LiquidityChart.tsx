@@ -79,7 +79,7 @@ export function LiquidityChart({
         <AreaChart data={points} margin={{ top: 12, right: 8, bottom: 0, left: 0 }}>
           <defs>
             <linearGradient id="liq-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--lime)" stopOpacity={0.18} />
+              <stop offset="0%" stopColor="var(--lime)" stopOpacity={0.45} />
               <stop offset="100%" stopColor="var(--lime)" stopOpacity={0} />
             </linearGradient>
           </defs>
