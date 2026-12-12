@@ -229,3 +229,33 @@ export async function getResolutionSnapshot(id: string) {
       })
     | null;
 }
+
+export interface MarketTab {
+  market_pubkey: string;
+  pool_name: string | null;
+  horizon: string;
+  opening_odds: number;
+}
+
+/** Open markets for the tab strip, soonest expiry first. */
+export async function listOpenMarketTabs(limit = 8): Promise<MarketTab[]> {
+  const { data, error } = await db()
+    .from("markets")
+    .select("market_pubkey,pool_address,horizon,opening_odds,expiry_at")
+    .eq("status", "open")
+    .not("market_pubkey", "is", null)
+    .order("expiry_at", { ascending: true })
+    .limit(limit);
+  if (error) fail("select open markets", error);
+  const pools = [...new Set((data ?? []).map((m) => m.pool_address as string))];
+  const { data: names } = await db().from("pools").select("address,name").in("address", pools);
+  const byAddress = new Map(
+    (names ?? []).map((p) => [p.address as string, p.name as string | null]),
+  );
+  return (data ?? []).map((m) => ({
+    market_pubkey: m.market_pubkey as string,
+    pool_name: byAddress.get(m.pool_address as string) ?? null,
+    horizon: m.horizon as string,
+    opening_odds: Number(m.opening_odds),
+  }));
+}
