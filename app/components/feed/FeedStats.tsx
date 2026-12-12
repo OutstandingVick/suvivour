@@ -28,7 +28,7 @@ export function FeedStats({ rows, openMarkets }: { rows: FeedRow[]; openMarkets:
       {stats.map((s) => (
         <div key={s.label} className="bg-surface px-5 py-4 last:col-span-2 sm:last:col-span-1">
           <dt className="text-xs text-muted">{s.label}</dt>
-          <dd className={`num mt-1 text-2xl font-semibold ${s.tone}`}>{s.value}</dd>
+          <dd className={`num mt-1 text-xl ${s.tone}`}>{s.value}</dd>
         </div>
       ))}
     </dl>
