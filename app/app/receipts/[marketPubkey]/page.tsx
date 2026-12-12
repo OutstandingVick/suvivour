@@ -80,7 +80,7 @@ export default async function ReceiptPage({ params }: Props) {
           </span>
         )}
         {verification.status === "unavailable" && (
-          <span className="rounded-full border border-info/50 bg-info-soft px-3 py-1 text-sm text-info">
+          <span className="rounded-full bg-surface px-3 py-1 text-sm text-info">
             Not verifiable · {verification.reason}
           </span>
         )}
