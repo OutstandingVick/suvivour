@@ -25,7 +25,7 @@
 
   --bg: color-mix(in srgb, var(--brown) 12%, black);
   --surface: color-mix(in srgb, var(--lavender) 55%, white);
-  --surface-2: color-mix(in srgb, var(--brown) 28%, black);
+  --surface-2: color-mix(in srgb, var(--lavender) 78%, white);
   --border: var(--dark-border);
   --text: var(--dark-text);
   --muted: var(--dark-muted);
