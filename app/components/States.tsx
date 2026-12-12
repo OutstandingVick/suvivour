@@ -1,6 +1,6 @@
 export function EmptyState({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-border bg-surface/50 p-8 text-center">
+    <div className="rounded-3xl bg-surface p-8 text-center">
       <p className="font-display text-xl text-text">{title}</p>
       {children && <div className="mt-2 text-sm text-muted">{children}</div>}
     </div>
