@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { age, horizonLabel, shortAddress, signedPct, usd } from "@/lib/format";
+import { age, dexLabel, horizonLabel, shortAddress, signedPct, usd } from "@/lib/format";
 import type { FeedRow } from "@/lib/server/data";
 import { Odds } from "./Odds";
 import { Sparkline } from "./Sparkline";
@@ -158,7 +158,9 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                       </div>
                     </div>
                   </td>
-                  <td className="hidden px-4 py-3 text-muted md:table-cell">{r.pool.dex ?? "—"}</td>
+                  <td className="hidden px-4 py-3 text-muted md:table-cell">
+                    {r.pool.dex ? dexLabel(r.pool.dex) : "—"}
+                  </td>
                   <td className="num hidden px-4 py-3 text-muted sm:table-cell">
                     {age(r.pool.pool_created_at ?? r.pool.first_seen_at, now)}
                   </td>

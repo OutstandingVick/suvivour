@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { horizonLabel, pct, timeLeft, usd } from "@/lib/format";
+import { dexLabel, horizonLabel, pct, timeLeft, usd } from "@/lib/format";
 import type { OpenMarketRow } from "@/lib/server/data";
 import { FilterPill, Panel } from "../Panel";
 import { PoolTile } from "../PoolTile";
