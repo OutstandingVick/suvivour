@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Brand: brown #8D6346, lime #C6F91F, lavender #C8BCDC. Every other shade is a mix of these.
-   Layout: lavender page, dark brown cards. Ink tokens switch between the two automatically. */
+   Layout: lavender page and lighter lavender cards, both with dark brown ink. */
 :root {
   --brown: #8d6346;
   --lime: #c6f91f;
