@@ -117,11 +117,11 @@ export function LiquidityChart({
           />
           <ReferenceLine
             y={threshold}
-            stroke="var(--lavender)"
+            stroke="var(--brown)"
             strokeDasharray="3 4"
             label={{
               value: `Survive ≥ ${usd(threshold)}`,
-              fill: "var(--lavender)",
+              fill: "var(--dies-text)",
               fontSize: 11,
               position: "insideBottomLeft",
             }}
