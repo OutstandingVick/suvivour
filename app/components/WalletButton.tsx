@@ -13,7 +13,7 @@ export function WalletButton() {
         type="button"
         onClick={() => void disconnect()}
         aria-label={`Disconnect wallet ${publicKey.toBase58()}`}
-        className="num rounded-full bg-surface-2 px-5 py-2.5 text-sm font-semibold text-text transition hover:bg-border"
+        className="num rounded-full bg-surface-2 px-5 py-2.5 text-sm font-semibold text-text transition hover:opacity-90"
       >
         {shortAddress(publicKey.toBase58())}
       </button>
