@@ -48,12 +48,9 @@ export function MemoCard({
   const used = new Map<string, SnapshotMeta>();
 
   return (
-    <section
-      aria-labelledby="memo-title"
-      className="rounded-xl border border-border bg-surface p-5"
-    >
+    <section aria-labelledby="memo-title" className="rounded-3xl bg-surface p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="memo-title" className="font-display text-xl">
+        <h2 id="memo-title" className="text-sm font-semibold text-text">
           Agent memo
         </h2>
         <span className="text-xs text-muted">

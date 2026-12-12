@@ -3,11 +3,8 @@ import { factorLabels, renderFactorValue, type Factor } from "@suvivour/core";
 export function RiskFactors({ factors }: { factors: Factor[] }) {
   const sorted = [...factors].sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact));
   return (
-    <section
-      aria-labelledby="factors-title"
-      className="rounded-xl border border-border bg-surface p-5"
-    >
-      <h2 id="factors-title" className="font-display text-xl">
+    <section aria-labelledby="factors-title" className="rounded-3xl bg-surface p-5 sm:p-6">
+      <h2 id="factors-title" className="text-sm font-semibold text-text">
         Risk factors
       </h2>
       {sorted.length === 0 ? (
