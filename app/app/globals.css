@@ -84,6 +84,16 @@ body {
   background: var(--page);
 }
 
+/* A faint top light, like the reference's studio backdrops. */
+body {
+  background-image: radial-gradient(
+    120% 60% at 50% -10%,
+    color-mix(in srgb, white 45%, transparent),
+    transparent 70%
+  );
+  background-attachment: fixed;
+}
+
 /* Ink for everything that sits straight on the lavender page. */
 body {
   --text: var(--page-text);
@@ -163,9 +173,11 @@ html {
   backdrop-filter: blur(6px);
 }
 
-/* Lavender cards on a lavender page need a soft lift to read as cards. */
+/* Cards: soft, warm, borderless lift (Plasma-style material rather than outlines). */
 .rounded-3xl[class*="bg-surface"] {
+  border-radius: 1.75rem;
   box-shadow:
-    0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
-    0 8px 24px -12px color-mix(in srgb, var(--brown) 45%, transparent);
+    0 1px 0 color-mix(in srgb, white 70%, transparent) inset,
+    0 1px 2px color-mix(in srgb, var(--brown) 10%, transparent),
+    0 18px 40px -24px color-mix(in srgb, var(--brown) 40%, transparent);
 }
