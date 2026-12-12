@@ -23,8 +23,8 @@ export function Header() {
         </div>
       </div>
       <div className="flex items-center justify-between px-4 pb-3 md:hidden">
-        <NavLinks />
-        <span className="rounded-full bg-text/10 px-2.5 py-0.5 text-[11px] text-text">
+        <NavLinks className="-ml-3 flex" />
+        <span className="rounded-full bg-text/10 px-2.5 py-0.5 text-[11px] font-semibold text-text">
           Devnet
         </span>
       </div>
