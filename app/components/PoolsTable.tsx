@@ -3,19 +3,20 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { age, horizonLabel, shortAddress, usd } from "@/lib/format";
+import { age, horizonLabel, shortAddress, signedPct, usd } from "@/lib/format";
 import type { FeedRow } from "@/lib/server/data";
 import { Odds } from "./Odds";
 import { Sparkline } from "./Sparkline";
 import { PoolTile } from "./PoolTile";
 import { EmptyState } from "./States";
 
-type SortKey = "odds" | "liquidity" | "age" | "name";
+type SortKey = "odds" | "liquidity" | "change" | "age" | "name";
 const columns: { key: SortKey | null; label: string; className?: string }[] = [
   { key: "name", label: "Pool" },
   { key: null, label: "DEX", className: "hidden md:table-cell" },
   { key: "age", label: "Age", className: "hidden sm:table-cell" },
   { key: "liquidity", label: "Liquidity" },
+  { key: "change", label: "24h change", className: "hidden sm:table-cell" },
   { key: null, label: "24h trend", className: "hidden sm:table-cell" },
   { key: "odds", label: "Survival odds" },
   { key: null, label: "Market" },
@@ -42,6 +43,8 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
           return r.score.survival_probability;
         case "liquidity":
           return r.liquidityUsd ?? -1;
+        case "change":
+          return r.change24h ?? -Infinity;
         case "age":
           return -Date.parse(r.pool.pool_created_at ?? r.pool.first_seen_at);
         case "name":
@@ -136,6 +139,18 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                     {age(r.pool.pool_created_at ?? r.pool.first_seen_at, now)}
                   </td>
                   <td className="num px-4 py-3">{usd(r.liquidityUsd, { compact: true })}</td>
+                  <td
+                    className={`num hidden px-4 py-3 sm:table-cell ${
+                      r.change24h === null
+                        ? "text-muted"
+                        : r.change24h >= 0
+                          ? "text-survives"
+                          : "text-dies-text"
+                    }`}
+                  >
+                    {r.change24h !== null && (r.change24h >= 0 ? "▲ " : "▼ ")}
+                    {signedPct(r.change24h)}
+                  </td>
                   <td className="hidden px-4 py-3 sm:table-cell">
                     <Sparkline points={r.trend} />
                   </td>
