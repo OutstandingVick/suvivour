@@ -45,8 +45,8 @@ export function BubbleMap({
     >
       <defs>
         <radialGradient id="bubble-hero" cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="var(--lavender)" />
-          <stop offset="100%" stopColor="color-mix(in oklab, var(--lavender) 35%, var(--brown))" />
+          <stop offset="0%" stopColor="var(--brown)" />
+          <stop offset="100%" stopColor="color-mix(in oklab, var(--brown) 55%, black)" />
         </radialGradient>
         <radialGradient id="bubble-up" cx="35%" cy="30%" r="80%">
           <stop offset="0%" stopColor="color-mix(in oklab, var(--lime) 22%, var(--surface-2))" />
@@ -105,7 +105,7 @@ export function BubbleMap({
                   textAnchor="middle"
                   fontSize={Math.round(hero ? Math.min(34, b.r * 0.32) : Math.max(9, b.r * 0.26))}
                   fontWeight={700}
-                  fill={hero ? "var(--bg)" : "var(--text)"}
+                  fill={hero ? "var(--lavender)" : "var(--text)"}
                 >
                   {name.slice(0, hero ? 10 : 8).toUpperCase()}
                 </text>
@@ -116,7 +116,7 @@ export function BubbleMap({
                   fontSize={hero ? Math.min(24, b.r * 0.2) : Math.max(8, b.r * 0.2)}
                   fontWeight={600}
                   className="num"
-                  fill={hero ? "var(--bg)" : up ? "var(--lime)" : "var(--dies-text)"}
+                  fill={hero ? "var(--lime)" : up ? "var(--survives-text)" : "var(--dies-text)"}
                 >
                   {value}
                 </text>
