@@ -142,11 +142,11 @@ export function LiquidityChart({
           <Area
             type="monotone"
             dataKey="usd"
-            stroke="var(--lime)"
+            stroke="var(--survives-text)"
             strokeWidth={2}
             fill="url(#liq-fill)"
             dot={false}
-            activeDot={{ r: 4, fill: "var(--lime)", stroke: "var(--bg)", strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: "var(--survives-text)", stroke: "var(--surface)", strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </AreaChart>
