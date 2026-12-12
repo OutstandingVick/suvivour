@@ -107,7 +107,7 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
         <button
           type="button"
           onClick={() => setVisible(true)}
-          className="mt-2 rounded-md bg-survives px-3 py-1.5 text-sm font-semibold text-on-lime"
+          className="mt-2 rounded-full bg-survives px-3 py-1.5 text-sm font-semibold text-on-lime"
         >
           Connect wallet
         </button>

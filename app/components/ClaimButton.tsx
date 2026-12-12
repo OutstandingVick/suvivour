@@ -42,7 +42,7 @@ export function ClaimButton({
         type="button"
         onClick={claim}
         disabled={state.kind === "pending" || state.kind === "done"}
-        className="rounded-lg bg-survives px-4 py-2 text-sm font-semibold text-on-lime hover:opacity-90 disabled:opacity-50"
+        className="rounded-full bg-survives px-4 py-2 text-sm font-semibold text-on-lime hover:opacity-90 disabled:opacity-50"
       >
         {state.kind === "done" ? "Claimed" : label}
       </button>
