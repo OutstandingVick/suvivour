@@ -10,6 +10,8 @@
   --page: var(--lavender);
   --page-text: color-mix(in srgb, var(--brown) 30%, black);
   --page-muted: color-mix(in srgb, var(--brown) 70%, black);
+  --page-border: color-mix(in srgb, var(--brown) 30%, var(--lavender));
+  --page-info: color-mix(in srgb, var(--brown) 55%, black);
 
   --bg: color-mix(in srgb, var(--brown) 12%, black);
   --surface: color-mix(in srgb, var(--brown) 22%, black);
