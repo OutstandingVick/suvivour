@@ -142,7 +142,7 @@ Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settin
 
 ## Design
 
-Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. The app sits on a lavender page with dark brown cards. Ink tokens in `app/app/globals.css` switch automatically: dark text on the page, light text inside cards. Odds always pair colour with ▲ SURVIVES / ▼ DIES.
+Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. The app is all lavender: a lavender page with lighter lavender cards, dark brown text, and lime for buttons and ▲ highlights (deepened to a lime-black where lime would be text on lavender). Tokens live in `app/app/globals.css`. Odds always pair colour with ▲ SURVIVES / ▼ DIES.
 
 ## Roadmap
 
