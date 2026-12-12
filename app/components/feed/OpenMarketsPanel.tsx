@@ -54,7 +54,7 @@ export function OpenMarketsPanel({ markets, now }: { markets: OpenMarketRow[]; n
                     <span className="block truncate text-sm font-semibold text-text">{name}</span>
                     <span className="num block truncate text-xs text-muted">
                       ≥ {usd(m.threshold_usd, { compact: true })} for {horizonLabel(m.horizon)} ·{" "}
-                      {m.dex ?? "—"}
+                      {m.dex ? dexLabel(m.dex) : "—"}
                     </span>
                   </span>
                   <span
