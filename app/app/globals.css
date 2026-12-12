@@ -23,7 +23,7 @@
   --dark-info: var(--lavender);
   --dark-dies-text: color-mix(in srgb, var(--brown) 60%, white);
 
-  --bg: color-mix(in srgb, var(--brown) 12%, black);
+  --bg: color-mix(in srgb, var(--lavender) 88%, var(--brown));
   --surface: color-mix(in srgb, var(--lavender) 55%, white);
   --surface-2: color-mix(in srgb, var(--lavender) 78%, white);
   --border: var(--dark-border);
