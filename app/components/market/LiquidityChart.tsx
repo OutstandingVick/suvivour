@@ -1,13 +1,15 @@
 "use client";
 
 import {
-  Line,
-  LineChart,
+  Area,
+  AreaChart,
+  CartesianGrid,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
+  type TooltipContentProps,
 } from "recharts";
 import { usd } from "@/lib/format";
 
@@ -19,93 +21,136 @@ export interface ChartPoint {
 const time = (t: number) =>
   new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
+function TooltipCard({
+  active,
+  payload,
+  threshold,
+}: TooltipContentProps<number, string> & { threshold: number }) {
+  const point = payload?.[0]?.payload as ChartPoint | undefined;
+  if (!active || !point) return null;
+  const above = point.usd >= threshold;
+  return (
+    <div className="num min-w-48 rounded-2xl border border-border bg-surface-2/95 px-4 py-3 text-sm shadow-xl backdrop-blur">
+      <div className="text-text">
+        {new Date(point.t).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}
+      </div>
+      <div className="mt-2 flex justify-between gap-6">
+        <span className="text-muted">Liquidity</span>
+        <span className="text-text">{usd(point.usd)}</span>
+      </div>
+      <div className="mt-1 flex justify-between gap-6">
+        <span className="text-muted">vs threshold</span>
+        <span className={above ? "text-survives" : "text-dies-text"}>
+          {above ? "▲" : "▼"} {(((point.usd - threshold) / threshold) * 100).toFixed(1)}%
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function LiquidityChart({
   points,
   threshold,
   expiryMs,
+  height = 340,
 }: {
   points: ChartPoint[];
   threshold: number;
   expiryMs: number;
+  height?: number;
 }) {
   if (points.length < 2)
     return (
-      <p className="py-12 text-center text-sm text-muted">
-        Not enough liquidity snapshots yet to draw a chart.
+      <p className="grid place-items-center text-sm text-muted" style={{ height }}>
+        Not enough liquidity snapshots in this window to draw a chart.
       </p>
     );
   const values = points.map((p) => p.usd).concat(threshold);
   const pad = (Math.max(...values) - Math.min(...values)) * 0.15 || threshold * 0.1;
   const last = points.at(-1)!;
+  const showExpiry = expiryMs <= last.t + 6 * 3_600_000;
   return (
-    <figure>
-      <div
-        className="h-64 w-full"
-        role="img"
-        aria-label={`Liquidity is ${usd(last.usd)} against a ${usd(threshold)} threshold`}
-      >
-        <ResponsiveContainer>
-          <LineChart data={points} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
-            <XAxis
-              dataKey="t"
-              type="number"
-              scale="time"
-              domain={["dataMin", Math.max(last.t, Math.min(expiryMs, last.t + 6 * 3_600_000))]}
-              tickFormatter={time}
-              stroke="var(--muted)"
-              tick={{ fontSize: 11 }}
-            />
-            <YAxis
-              domain={[Math.max(0, Math.min(...values) - pad), Math.max(...values) + pad]}
-              tickFormatter={(v: number) => usd(v, { compact: true })}
-              stroke="var(--muted)"
-              tick={{ fontSize: 11 }}
-              width={64}
-            />
-            <Tooltip
-              contentStyle={{
-                background: "var(--surface-2)",
-                border: "1px solid var(--border)",
-                borderRadius: 8,
-                color: "var(--text)",
-              }}
-              labelFormatter={(t) => new Date(Number(t)).toLocaleString()}
-              formatter={(v) => [usd(Number(v)), "Liquidity"]}
-            />
-            <ReferenceLine
-              y={threshold}
-              stroke="var(--lavender)"
-              strokeDasharray="6 4"
-              label={{
-                value: `Threshold ${usd(threshold)}`,
-                fill: "var(--lavender)",
-                fontSize: 11,
-                position: "insideTopLeft",
-              }}
-            />
-            {expiryMs <= last.t + 6 * 3_600_000 && (
-              <ReferenceLine
-                x={expiryMs}
-                stroke="var(--muted)"
-                strokeDasharray="2 4"
-                label={{ value: "Expiry", fill: "var(--muted)", fontSize: 11 }}
+    <div
+      style={{ height }}
+      role="img"
+      aria-label={`Liquidity is ${usd(last.usd)} against a ${usd(threshold)} threshold`}
+    >
+      <ResponsiveContainer>
+        <AreaChart data={points} margin={{ top: 12, right: 8, bottom: 0, left: 0 }}>
+          <defs>
+            <linearGradient id="liq-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--lime)" stopOpacity={0.18} />
+              <stop offset="100%" stopColor="var(--lime)" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} />
+          <XAxis
+            dataKey="t"
+            type="number"
+            scale="time"
+            domain={["dataMin", showExpiry ? Math.max(last.t, expiryMs) : "dataMax"]}
+            tickFormatter={time}
+            stroke="var(--muted)"
+            tickLine={false}
+            axisLine={false}
+            tick={{ fontSize: 11 }}
+            minTickGap={48}
+          />
+          <YAxis
+            orientation="right"
+            domain={[Math.max(0, Math.min(...values) - pad), Math.max(...values) + pad]}
+            tickFormatter={(v: number) => usd(v, { compact: true })}
+            stroke="var(--muted)"
+            tickLine={false}
+            axisLine={false}
+            tick={{ fontSize: 11 }}
+            width={60}
+          />
+          <Tooltip
+            content={(props) => (
+              <TooltipCard
+                {...(props as TooltipContentProps<number, string>)}
+                threshold={threshold}
               />
             )}
-            <Line
-              type="monotone"
-              dataKey="usd"
-              stroke="var(--lime)"
-              strokeWidth={2}
-              dot={false}
-              isAnimationActive={false}
+            cursor={{ stroke: "var(--muted)", strokeDasharray: "2 3" }}
+          />
+          <ReferenceLine
+            y={threshold}
+            stroke="var(--lavender)"
+            strokeDasharray="3 4"
+            label={{
+              value: `Survive ≥ ${usd(threshold)}`,
+              fill: "var(--lavender)",
+              fontSize: 11,
+              position: "insideBottomLeft",
+            }}
+          />
+          {showExpiry && (
+            <ReferenceLine
+              x={expiryMs}
+              stroke="var(--muted)"
+              strokeDasharray="2 4"
+              label={{
+                value: "Expiry",
+                fill: "var(--muted)",
+                fontSize: 11,
+                position: "insideTopRight",
+              }}
             />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
-      <figcaption className="mt-2 text-xs text-muted">
-        Liquidity (CoinGecko <code>reserve_in_usd</code>) from stored snapshots. Dashed line: the
-        threshold to survive.
-      </figcaption>
-    </figure>
+          )}
+          <Area
+            type="monotone"
+            dataKey="usd"
+            stroke="var(--lime)"
+            strokeWidth={2}
+            fill="url(#liq-fill)"
+            dot={false}
+            activeDot={{ r: 4, fill: "var(--lime)", stroke: "var(--bg)", strokeWidth: 2 }}
+            isAnimationActive={false}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
