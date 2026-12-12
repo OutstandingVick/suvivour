@@ -16,7 +16,7 @@ export function Panel({
     <section
       className={`flex min-w-0 flex-col overflow-hidden rounded-3xl bg-surface ${className}`}
     >
-      <header className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-border/70 bg-surface-2/50 px-5 py-3">
+      <header className="flex min-h-16 flex-wrap items-center justify-between gap-3 px-6 pt-5 pb-2">
         <h2 className="text-sm font-semibold text-text">{title}</h2>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </header>
