@@ -58,6 +58,8 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-page: var(--page);
+  --color-survives-text: var(--survives-text);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
