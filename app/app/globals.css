@@ -37,7 +37,7 @@
   --dies-text: var(--dark-dies-text);
   --dies-soft: color-mix(in srgb, var(--brown) 30%, transparent);
   --info: var(--dark-info);
-  --info-soft: color-mix(in srgb, var(--lavender) 14%, transparent);
+  --info-soft: color-mix(in srgb, var(--brown) 12%, transparent);
   --on-lime: color-mix(in srgb, var(--brown) 20%, black);
 
   color-scheme: light;
