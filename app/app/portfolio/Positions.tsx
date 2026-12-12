@@ -119,7 +119,7 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   if (error) return <ErrorState message={error} />;
   if (!rows)
     return (
-      <div aria-busy="true" className="space-y-5">
+      <div aria-busy="true" className="space-y-6">
         <Skeleton className="h-20 w-full rounded-3xl" />
         {Array.from({ length: 2 }, (_, i) => (
           <Skeleton key={i} className="h-48 w-full rounded-3xl" />
@@ -157,7 +157,7 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {viewing && (
         <p className="num break-all rounded-full bg-surface px-4 py-2 text-xs text-info">
           Read-only view of {viewing.toBase58()}. Connect that wallet to claim.

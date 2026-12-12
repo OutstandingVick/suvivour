@@ -89,7 +89,7 @@ export default async function MarketPage({ params }: Props) {
   const pot = state ? BigInt(state.totalSurvives) + BigInt(state.totalDies) : null;
 
   return (
-    <article className="space-y-5">
+    <article className="space-y-6">
       <MarketTabs tabs={tabs} current={marketPubkey} />
 
       <header className="flex flex-wrap items-end justify-between gap-4 pt-2">
@@ -142,8 +142,8 @@ export default async function MarketPage({ params }: Props) {
         <ErrorState message="Could not read this market from devnet. Totals and betting are unavailable." />
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="min-w-0 space-y-5">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-6">
           <MarketStatsBar
             name={name}
             liquidity={lastPoint?.usd ?? null}
@@ -168,7 +168,7 @@ export default async function MarketPage({ params }: Props) {
                 : null
             }
           />
-          <div className="grid gap-5 xl:grid-cols-2">
+          <div className="grid gap-6 xl:grid-cols-2">
             <MemoCard
               memo={score?.memo ?? null}
               memoSource={score?.memo_source ?? null}

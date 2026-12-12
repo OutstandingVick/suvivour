@@ -23,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       >
         <WalletProviders>
           <Header />
-          <main className="page-width px-4 py-8">{children}</main>
+          <main className="page-width px-4 py-10 sm:py-14">{children}</main>
           <Footer />
         </WalletProviders>
       </body>

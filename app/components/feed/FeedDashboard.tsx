@@ -29,14 +29,14 @@ export function FeedDashboard({
   const visibleMarkets = dex ? markets.filter((m) => m.dex === dex) : markets;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <DexChips dexes={dexes} value={dex} onChange={setDex} />
       <FeedStats rows={visible} openMarkets={visibleMarkets.length} />
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <TopLists rows={visible} />
         <BubblePanel rows={visible} />
       </div>
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <PoolsTable rows={visible} fetchedAt={fetchedAt} />
         <OpenMarketsPanel markets={visibleMarkets} now={fetchedAt} />
       </div>
