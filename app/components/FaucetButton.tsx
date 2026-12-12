@@ -39,7 +39,7 @@ export function FaucetButton() {
         type="button"
         onClick={request}
         disabled={state.busy}
-        className="hidden rounded-full px-4 py-2.5 text-sm text-info transition hover:bg-info-soft disabled:opacity-60 sm:inline-flex"
+        className="hidden rounded-full px-4 py-2.5 text-sm font-semibold text-text transition hover:bg-text/10 disabled:opacity-60 sm:inline-flex"
       >
         {state.busy ? "Minting…" : "Get test sUSDC"}
       </button>
