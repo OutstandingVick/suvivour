@@ -88,7 +88,7 @@ export function BetPanel({
                 ? "bg-survives text-on-lime shadow"
                 : "text-survives/80 hover:text-survives-text"
               : active
-                ? "bg-dies text-text shadow"
+                ? "bg-dies text-[var(--lavender)] shadow"
                 : "text-dies-text/80 hover:text-dies-text";
           return (
             <button
