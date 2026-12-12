@@ -92,7 +92,7 @@ export default async function ReceiptPage({ params }: Props) {
         and outcome from those bytes.
       </p>
 
-      <dl className="rounded-xl border border-border bg-surface px-5">
+      <dl className="rounded-3xl bg-surface px-5 sm:px-6">
         <Row label="Market">
           <a
             href={explorerAddress(marketPubkey)}
