@@ -1,4 +1,4 @@
-import { HeroBackdrop } from "./HeroBackdrop";
+import { HeroVideo } from "./HeroVideo";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
 
@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 export function Hero() {
   return (
     <section className="theme-dark relative isolate flex min-h-[92vh] items-center justify-center overflow-hidden px-6 pt-28 pb-20">
-      <HeroBackdrop />
+      <HeroVideo />
       <div className="relative mx-auto max-w-3xl text-center">
         <Reveal>
           <h1 className="display-xl text-text">
