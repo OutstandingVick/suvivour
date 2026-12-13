@@ -297,3 +297,11 @@ html {
     transition: none;
   }
 }
+
+/* Without motion the marquee becomes a plain horizontal scroller. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    width: 100%;
+  }
+}
