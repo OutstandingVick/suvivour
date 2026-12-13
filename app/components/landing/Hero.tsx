@@ -16,7 +16,7 @@ export function Hero() {
           </h1>
         </Reveal>
         <Reveal delay={150}>
-          <p className="lede mx-auto mt-6 max-w-xl text-muted">
+          <p className="lede mx-auto mt-6 max-w-xl text-[color-mix(in_srgb,var(--text)_85%,transparent)] [text-shadow:0_1px_18px_rgba(0,0,0,0.45)]">
             Survival odds for every new Solana pool, and markets to back them. Check a pool before
             you add liquidity, or hedge the one you&apos;re in.
           </p>
