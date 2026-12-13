@@ -53,7 +53,7 @@ export function StatsSection({
         </div>
         {featured && (
           <Reveal delay={200} className="flex justify-center lg:justify-end">
-            <PhoneFrame className="rotate-[-4deg]">
+            <PhoneFrame className="transition duration-700 hover:rotate-0 lg:rotate-[-4deg]">
               <MarketMock market={featured} />
             </PhoneFrame>
           </Reveal>
