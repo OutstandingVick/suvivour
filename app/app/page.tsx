@@ -13,6 +13,12 @@ import { getLandingData } from "@/lib/server/landing";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Suvivour · Will this pool still be here tomorrow?",
+  description:
+    "Survival odds for every new Solana pool, and parimutuel markets to back or hedge them. Devnet, test tokens only.",
+};
+
 /** Landing page: one idea per screen, dark and lavender sections in turn. */
 export default async function Landing() {
   const d = await getLandingData();
