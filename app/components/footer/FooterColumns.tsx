@@ -39,7 +39,12 @@ export function FooterColumns() {
               return (
                 <li key={l.label}>
                   {external ? (
-                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-text/80 hover:text-text">
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-text/80 hover:text-text"
+                    >
                       {l.label}
                     </a>
                   ) : (

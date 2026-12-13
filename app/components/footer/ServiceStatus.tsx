@@ -8,7 +8,9 @@ export function ServiceStatus({ lastScoreAt }: { lastScoreAt: string | null }) {
       <span
         aria-hidden
         className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${
-          live ? "bg-[var(--lime)] text-[var(--ink)] ring-4 ring-[color-mix(in_srgb,var(--lime)_25%,transparent)]" : "bg-[var(--brown)] text-white ring-4 ring-[color-mix(in_srgb,var(--brown)_20%,transparent)]"
+          live
+            ? "bg-[var(--lime)] text-[var(--ink)] ring-4 ring-[color-mix(in_srgb,var(--lime)_25%,transparent)]"
+            : "bg-[var(--brown)] text-white ring-4 ring-[color-mix(in_srgb,var(--brown)_20%,transparent)]"
         }`}
       >
         {live ? "✓" : "!"}
