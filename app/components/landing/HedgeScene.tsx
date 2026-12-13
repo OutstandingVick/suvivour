@@ -26,13 +26,13 @@ export function HedgeScene() {
             <p className="text-sm text-muted">Example · $500 LP position, 10% hedge</p>
             <p className="mt-6 text-sm text-muted">If the pool dies, you get back</p>
             <p className="mt-1 text-6xl font-semibold tracking-tight text-text">
-              $<CountUp to={128.4} format={(n) => n.toFixed(2)} />
+              $<CountUp to={128.21} format={(n) => n.toFixed(2)} />
             </p>
             <div className="mt-8 space-y-3 text-sm">
               {[
                 ["Backed ▼ DIES", "50 sUSDC"],
                 ["Crowd odds at entry", "▲ 61% · ▼ 39%"],
-                ["Fee on profit", "2%"],
+                ["Fee on profit (devnet)", "0%"],
               ].map(([k, v]) => (
                 <div key={k} className="num flex justify-between border-t border-border/60 pt-3">
                   <span className="text-muted">{k}</span>
