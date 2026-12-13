@@ -5,6 +5,7 @@ import { Faq } from "@/components/landing/Faq";
 import { FinalCta } from "@/components/landing/FinalCta";
 import { HedgeScene } from "@/components/landing/HedgeScene";
 import { Hero } from "@/components/landing/Hero";
+import { Intro } from "@/components/landing/intro/Intro";
 import { LiveMarquee } from "@/components/landing/LiveMarquee";
 import { PhotoBanner } from "@/components/landing/PhotoBanner";
 import { PotScene } from "@/components/landing/PotScene";
@@ -27,6 +28,7 @@ export default async function Landing() {
   const d = await getLandingData();
   return (
     <>
+      <Intro />
       <Hero />
       <SourcesStrip />
       <StatsSection
