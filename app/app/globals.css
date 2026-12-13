@@ -184,6 +184,8 @@ html {
     0 18px 40px -24px color-mix(in srgb, var(--brown) 40%, transparent);
 }
 
+/* In the base layer so utilities (bg-*, backgrounds) can still override it. */
+@layer base {
 /* Dark landing sections: brown-black ground, warm lavender-cream ink, lime accent. */
 .theme-dark,
 .theme-dark [class*="bg-surface"],
@@ -202,6 +204,7 @@ html {
 .theme-dark {
   --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
   background-color: var(--ink);
+}
 }
 
 /* Landing headline: large, light, tight — Ovo has one weight, so size and spacing do the work. */
