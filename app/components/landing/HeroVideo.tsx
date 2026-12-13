@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CLIP_MS, HERO_CLIPS, HERO_POSTER } from "./heroClips";
+import { CLIP_MS, HERO_CLIPS, HERO_POSTER, SMALL_QUERY } from "./heroClips";
 
 /** Stacked muted clips that cross-fade in turn, like the reference's city montage. */
 export function HeroVideo() {
   const [active, setActive] = useState(0);
   const [still, setStill] = useState(false);
+  // Unknown until mounted, so no clip is fetched before the right size is chosen.
+  const [small, setSmall] = useState<boolean | null>(null);
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setSmall(window.matchMedia(SMALL_QUERY).matches);
   }, []);
 
   useEffect(() => {
@@ -32,14 +35,14 @@ export function HeroVideo() {
 
   useEffect(() => {
     const v = refs.current[active];
-    if (!v) return;
+    if (!v || small === null) return;
     v.currentTime = 0;
     void v.play().catch(() => {});
     // Stop the clip that just faded out once it is invisible.
     const prev = refs.current[(active - 1 + HERO_CLIPS.length) % HERO_CLIPS.length];
     const t = setTimeout(() => prev?.pause(), 1800);
     return () => clearTimeout(t);
-  }, [active]);
+  }, [active, small]);
 
   if (still)
     return (
@@ -60,7 +63,7 @@ export function HeroVideo() {
           ref={(el) => {
             refs.current[i] = el;
           }}
-          src={clip.src}
+          src={small === null ? undefined : small ? clip.small : clip.src}
           poster={i === 0 ? HERO_POSTER : undefined}
           muted
           playsInline
