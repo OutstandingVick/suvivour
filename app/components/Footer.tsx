@@ -3,7 +3,6 @@ import { latestScoreAt } from "@/lib/server/data";
 import { FooterBrand } from "./footer/FooterBrand";
 import { FooterColumns } from "./footer/FooterColumns";
 import { FooterScene } from "./footer/FooterScene";
-// from "./footer/FooterColumns";
 import { ServiceStatus } from "./footer/ServiceStatus";
 
 export async function Footer() {
