@@ -1,6 +1,6 @@
 import "server-only";
 import { dexLabel } from "../format";
-import { getFeed, listMarkets, listOpenMarkets } from "./data";
+import { getFeed, getLatestScore, listMarkets, listOpenMarkets } from "./data";
 import { fetchMarketStates } from "./onchain";
 
 /** Everything the landing page shows, each part failing soft so the page always renders. */
@@ -29,6 +29,7 @@ export async function getLandingData() {
     odds: r.score.survival_probability,
   });
   const featured = withMarket[0] ?? byOdds[0];
+  const memoScore = featured ? await getLatestScore(featured.pool.address).catch(() => null) : null;
   const resolved = markets.find((m) => m.status === "resolved" && m.market_pubkey);
 
   return {
@@ -39,9 +40,7 @@ export async function getLandingData() {
       : 0,
     featured: featured ? { ...pick(featured), horizon: featured.market?.horizon ?? "24h" } : null,
     // Strongest, middle and weakest pool, without repeats on small feeds.
-    scenePools: [
-      ...new Set([byOdds[0], byOdds[Math.floor(byOdds.length / 2)], byOdds.at(-1)]),
-    ]
+    scenePools: [...new Set([byOdds[0], byOdds[Math.floor(byOdds.length / 2)], byOdds.at(-1)])]
       .filter((r): r is (typeof feed)[number] => Boolean(r))
       .map(pick),
     marquee: feed.slice(0, 14).map((r) => ({
@@ -49,6 +48,10 @@ export async function getLandingData() {
       href: r.market?.market_pubkey ? `/market/${r.market.market_pubkey}` : null,
     })),
     pot: { survives, dies },
+    memo:
+      featured && memoScore?.memo
+        ? { pool: featured.pool.name ?? "this pool", text: memoScore.memo }
+        : null,
     receiptHref: resolved ? `/receipts/${resolved.market_pubkey}` : null,
   };
 }

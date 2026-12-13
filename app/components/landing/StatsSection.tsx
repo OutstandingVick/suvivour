@@ -1,6 +1,7 @@
 import { CountUp } from "./CountUp";
 import { MarketMock, type MockMarket } from "./MarketMock";
 import { PhoneFrame } from "./PhoneFrame";
+import { PortfolioMock } from "./PortfolioMock";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
 
@@ -51,13 +52,16 @@ export function StatsSection({
             <Pill href="/pools">Explore pools</Pill>
           </Reveal>
         </div>
-        {featured && (
-          <Reveal delay={200} className="flex justify-center lg:justify-end">
-            <PhoneFrame className="transition duration-700 hover:rotate-0 lg:rotate-[-4deg]">
+        <Reveal delay={200} className="flex items-start justify-center lg:justify-end">
+          <PhoneFrame className="mt-12 hidden scale-95 opacity-90 sm:block lg:rotate-[-5deg]">
+            <PortfolioMock />
+          </PhoneFrame>
+          {featured && (
+            <PhoneFrame className="z-10 sm:-ml-20 lg:rotate-[3deg]">
               <MarketMock market={featured} />
             </PhoneFrame>
-          </Reveal>
-        )}
+          )}
+        </Reveal>
       </div>
     </section>
   );

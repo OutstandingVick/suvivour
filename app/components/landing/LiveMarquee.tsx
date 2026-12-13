@@ -35,13 +35,20 @@ function Card({ p }: { p: MarqueePool }) {
 }
 
 /** Reviews-marquee equivalent: live pools drifting past, paused on hover. */
-export function LiveMarquee({ pools }: { pools: MarqueePool[] }) {
+export function LiveMarquee({ pools, avg }: { pools: MarqueePool[]; avg: number }) {
   if (pools.length === 0) return null;
   const loop = [...pools, ...pools];
   return (
     <section className="overflow-hidden py-28">
       <Reveal>
-        <SectionHeading title="Live right now" accent="scored minutes ago" />
+        <SectionHeading title="Live right now" accent="from the latest scoring run" />
+      </Reveal>
+      <Reveal
+        delay={100}
+        className="mt-6 flex items-center justify-center gap-3 text-sm text-muted"
+      >
+        <span className="num text-2xl tracking-tight text-text">{pools.length}</span> pools ·
+        <span className="num text-text">▲ {Math.round(avg * 100)}%</span> average survival
       </Reveal>
       <div className="relative mt-14 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         <div className="marquee flex w-max gap-4" aria-label="Recently scored pools">

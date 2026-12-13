@@ -5,6 +5,8 @@ const steps = [
   {
     n: "01",
     title: "Scored",
+    figure: "15 min",
+    figureLabel: "between scoring runs",
     lead: "The agent reads every new pool",
     points: [
       "CoinGecko liquidity and trend",
@@ -15,12 +17,16 @@ const steps = [
   {
     n: "02",
     title: "Backed",
+    figure: "1h · 24h",
+    figureLabel: "market horizons",
     lead: "Pick a side with test sUSDC",
     points: ["▲ SURVIVES or ▼ DIES", "1 hour or 24 hour horizon", "Hedge an LP position"],
   },
   {
     n: "03",
     title: "Settled",
+    figure: "SHA-256",
+    figureLabel: "of the deciding snapshot",
     lead: "Resolved on-chain at expiry",
     points: [
       "One stored snapshot decides",
@@ -57,10 +63,19 @@ export function Steps() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-auto pt-10">
+                <p className="num text-3xl tracking-tight text-text">{s.figure}</p>
+                <p className="text-sm text-muted">{s.figureLabel}</p>
+              </div>
             </article>
           </Reveal>
         ))}
       </div>
+      <Reveal className="mt-10 text-center">
+        <a href="#faq" className="text-sm text-text underline underline-offset-4 hover:opacity-70">
+          Read the details
+        </a>
+      </Reveal>
     </section>
   );
 }

@@ -1,9 +1,12 @@
+import { AgentChat } from "@/components/landing/AgentChat";
+import { Benefits } from "@/components/landing/Benefits";
 import { CheckScene } from "@/components/landing/CheckScene";
 import { Faq } from "@/components/landing/Faq";
 import { FinalCta } from "@/components/landing/FinalCta";
 import { HedgeScene } from "@/components/landing/HedgeScene";
 import { Hero } from "@/components/landing/Hero";
 import { LiveMarquee } from "@/components/landing/LiveMarquee";
+import { PhotoBanner } from "@/components/landing/PhotoBanner";
 import { PotScene } from "@/components/landing/PotScene";
 import { ProofScene } from "@/components/landing/ProofScene";
 import { SourcesStrip } from "@/components/landing/SourcesStrip";
@@ -32,12 +35,15 @@ export default async function Landing() {
         avgSurvival={d.avgSurvival}
         featured={d.featured}
       />
-      <CheckScene pools={d.scenePools} />
+      <Benefits />
+      <CheckScene pools={d.scenePools} scored={d.pools} />
       <HedgeScene />
       <PotScene survives={d.pot.survives} dies={d.pot.dies} />
       <ProofScene receiptHref={d.receiptHref} />
+      <AgentChat memo={d.memo} />
       <Steps />
-      <LiveMarquee pools={d.marquee} />
+      <PhotoBanner />
+      <LiveMarquee pools={d.marquee} avg={d.avgSurvival} />
       <Faq />
       <FinalCta />
     </>
