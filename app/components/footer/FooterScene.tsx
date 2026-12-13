@@ -9,6 +9,9 @@ export function FooterScene() {
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
       />
+      {/* Wash the photo toward the page lavender so it reads as a soft painting, not a dark band. */}
+      <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--lavender)_45%,transparent)] mix-blend-screen" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[var(--page)] via-transparent to-transparent" />
     </div>
   );
 }
