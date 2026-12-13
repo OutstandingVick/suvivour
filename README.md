@@ -146,7 +146,18 @@ Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settin
 
 ## Design
 
-Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. The app is all lavender: a lavender page with lighter lavender cards, dark brown text, and lime for buttons and ▲ highlights (deepened to a lime-black where lime would be text on lavender). Tokens live in `app/app/globals.css`. Odds always pair colour with ▲ SURVIVES / ▼ DIES. The landing page alternates near-black brown sections with lavender ones, uses large Ovo headlines with a muted second line, and reveals sections on scroll. The hero cross-fades four graded city clips (`app/public/hero/`, Pexels free licence, credits in `CREDITS.md`), with a still poster when reduced motion is on.
+Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. Tokens live in `app/app/globals.css`, and the original logo is in `assets/suvivour-logo.png`.
+
+Rules the design follows:
+
+- **Three colours only.** Lavender page and cards, dark brown text, lime for buttons and ▲ highlights (deepened to a lime-black where lime would be text on lavender). No other hues.
+- **Colour never stands alone.** Odds always pair colour with ▲ SURVIVES / ▼ DIES.
+- **Ovo for headlines, Mulish for UI.** Ovo has no italic or bold, so it is never faked: where a reference uses an italic accent word, Suvivour uses a muted second line instead.
+- **Dark sections are brown-black, not grey.** The landing page alternates them (`.theme-dark`) with lavender ones.
+- **Real numbers or a label.** Landing figures come from live devnet data; anything illustrative is marked "example".
+- **Motion is optional.** Scroll reveals, count-ups and the hero video all fall back to still versions under reduced motion.
+
+The hero cross-fades four graded trading-screen clips (`app/public/hero/`, Pexels free licence, credits in `CREDITS.md`), with 720px versions for phones.
 
 ## Roadmap
 
