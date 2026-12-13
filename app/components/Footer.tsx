@@ -1,18 +1,21 @@
 import Link from "next/link";
-import { latestScoreAt } from "@/lib/server/data";
+import { getFooterData } from "@/lib/server/footer";
 import { FooterBrand } from "./footer/FooterBrand";
 import { FooterColumns } from "./footer/FooterColumns";
 import { FooterScene } from "./footer/FooterScene";
 import { ServiceStatus } from "./footer/ServiceStatus";
 
 export async function Footer() {
-  const lastScoreAt = await latestScoreAt().catch(() => null);
+  const { lastScoreAt, receiptHref } = await getFooterData().catch(() => ({
+    lastScoreAt: null,
+    receiptHref: null,
+  }));
   return (
     <footer className="relative">
       <div className="page-width px-4 pt-16 sm:px-6 sm:pt-28">
         <div className="grid gap-10 sm:gap-14 lg:grid-cols-[1.1fr_2fr]">
           <FooterBrand />
-          <FooterColumns />
+          <FooterColumns receiptHref={receiptHref} />
         </div>
         <div className="mt-10 sm:mt-16">
           <ServiceStatus lastScoreAt={lastScoreAt} />
