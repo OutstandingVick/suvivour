@@ -157,7 +157,7 @@ Rules the design follows:
 - **Real numbers or a label.** Landing figures come from live devnet data; anything illustrative is marked "example".
 - **Motion is optional.** Scroll reveals, count-ups and the hero video all fall back to still versions under reduced motion.
 
-The hero cross-fades four graded trading-screen clips (`app/public/hero/`, Pexels free licence, credits in `CREDITS.md`), with 720px versions for phones.
+The hero cross-fades four graded city clips at dusk (`app/public/hero/`, Pexels free licence, credits in `CREDITS.md`), with 720px versions for phones.
 
 ## Roadmap
 
