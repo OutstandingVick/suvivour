@@ -26,7 +26,7 @@ export function HedgeScene() {
             <p className="text-sm text-muted">Example · $500 LP position, 10% hedge</p>
             <p className="mt-6 text-sm text-muted">If the pool dies, you get back</p>
             <p className="mt-1 text-6xl font-semibold tracking-tight text-text">
-              $<CountUp to={128.21} format={(n) => n.toFixed(2)} />
+              $<CountUp to={128.21} decimals={2} />
             </p>
             <div className="mt-8 space-y-3 text-sm">
               {[

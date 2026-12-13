@@ -1,5 +1,11 @@
 /** Device frame for app mockups: dark bezel, camera dot, rounded screen. */
-export function PhoneFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function PhoneFrame({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={`relative w-[280px] shrink-0 rounded-[44px] bg-[color-mix(in_srgb,var(--brown)_20%,black)] p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 ${className}`}

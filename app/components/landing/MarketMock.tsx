@@ -26,7 +26,10 @@ export function MarketMock({ market }: { market: MockMarket }) {
       </div>
       <div className="mt-5 space-y-2 text-left">
         {["Liquidity holds above threshold", "Resolved on-chain at expiry"].map((t) => (
-          <div key={t} className="flex items-center gap-3 rounded-2xl bg-white/50 px-3 py-2.5 text-[11px]">
+          <div
+            key={t}
+            className="flex items-center gap-3 rounded-2xl bg-white/50 px-3 py-2.5 text-[11px]"
+          >
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--ink)] text-[9px] text-[var(--lime)]">
               ✓
             </span>

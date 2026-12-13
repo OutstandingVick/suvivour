@@ -17,8 +17,8 @@ export function PotScene({ survives, dies }: { survives: number; dies: number })
               <span className="text-muted">no house on the other side</span>
             </h2>
             <p className="lede mt-5 max-w-md text-muted">
-              Every bet goes into one pot per market. Winners split it by stake. No market maker,
-              no spread, nothing to trade against.
+              Every bet goes into one pot per market. Winners split it by stake. No market maker, no
+              spread, nothing to trade against.
             </p>
             <div className="mt-8">
               <Pill href="/pools" tone="glass">

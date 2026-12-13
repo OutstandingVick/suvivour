@@ -5,13 +5,16 @@ import { useEffect, useRef, useState } from "react";
 /** Counts from 0 to `to` once visible; renders the final value for no-JS and reduced motion. */
 export function CountUp({
   to,
-  format = (n) => Math.round(n).toLocaleString("en-US"),
+  decimals = 0,
   duration = 1400,
 }: {
   to: number;
-  format?: (n: number) => string;
+  /** Fraction digits. A number, not a formatter, so server components can pass it. */
+  decimals?: number;
   duration?: number;
 }) {
+  const format = (n: number) =>
+    n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(to);
   useEffect(() => {
