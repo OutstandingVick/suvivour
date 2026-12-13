@@ -45,8 +45,12 @@ export function Benefits() {
               >
                 {it.icon}
               </span>
-              <h3 className="mt-6 font-semibold tracking-[-0.02em] text-[color-mix(in_srgb,var(--lavender)_20%,white)]">{it.title}</h3>
-              <p className="mt-1 text-sm text-[color-mix(in_srgb,var(--lavender)_70%,transparent)]">{it.body}</p>
+              <h3 className="mt-6 font-semibold tracking-[-0.02em] text-[color-mix(in_srgb,var(--lavender)_20%,white)]">
+                {it.title}
+              </h3>
+              <p className="mt-1 text-sm text-[color-mix(in_srgb,var(--lavender)_70%,transparent)]">
+                {it.body}
+              </p>
             </div>
           </Reveal>
         ))}

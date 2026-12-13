@@ -1,7 +1,7 @@
 import "server-only";
 import { dexLabel } from "../format";
 import { getFeed, getLatestScore, listMarkets, listOpenMarkets } from "./data";
-import { fetchMarketStates } from "./onchain";
+import { fetchFeeBps, fetchMarketStates } from "./onchain";
 
 /** Everything the landing page shows, each part failing soft so the page always renders. */
 export async function getLandingData() {
@@ -17,6 +17,36 @@ export async function getLandingData() {
     survives += Number(s.totalSurvives) / 1e6;
     dies += Number(s.totalDies) / 1e6;
   }
+
+  // Live open markets with their pots, largest first: feeds the portfolio phone and the hedge maths.
+  const liveMarkets = open
+    .map((m) => {
+      const st = states.get(m.market_pubkey);
+      const sv = st ? Number(st.totalSurvives) / 1e6 : 0;
+      const di = st ? Number(st.totalDies) / 1e6 : 0;
+      return { name: m.pool_name ?? "Pool", horizon: m.horizon, survives: sv, dies: di };
+    })
+    .sort((a, b) => b.survives + b.dies - (a.survives + a.dies));
+  const feeBps = await fetchFeeBps().catch(() => null);
+  const hedgeMarket = liveMarkets[0];
+  const STAKE = 50;
+  // Same formula as the program's settlement: stake back plus a share of the losing side, fee on profit.
+  const hedge =
+    hedgeMarket && feeBps !== null
+      ? (() => {
+          const diesAfter = hedgeMarket.dies + STAKE;
+          const profit = (STAKE * hedgeMarket.survives) / diesAfter;
+          return {
+            pool: hedgeMarket.name,
+            horizon: hedgeMarket.horizon,
+            stake: STAKE,
+            survives: hedgeMarket.survives,
+            dies: hedgeMarket.dies,
+            feeBps,
+            payout: STAKE + profit * (1 - feeBps / 10_000),
+          };
+        })()
+      : null;
 
   const withMarket = feed.filter((r) => r.market?.market_pubkey);
   const byOdds = [...feed].sort(
@@ -48,6 +78,8 @@ export async function getLandingData() {
       href: r.market?.market_pubkey ? `/market/${r.market.market_pubkey}` : null,
     })),
     pot: { survives, dies },
+    liveMarkets: liveMarkets.slice(0, 3),
+    hedge,
     memo:
       featured && memoScore?.memo
         ? { pool: featured.pool.name ?? "this pool", text: memoScore.memo }

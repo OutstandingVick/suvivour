@@ -1,7 +1,7 @@
 import { CountUp } from "./CountUp";
 import { MarketMock, type MockMarket } from "./MarketMock";
 import { PhoneFrame } from "./PhoneFrame";
-import { PortfolioMock } from "./PortfolioMock";
+import { type LiveMarketRow, PortfolioMock } from "./PortfolioMock";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
 
@@ -11,11 +11,13 @@ export function StatsSection({
   openMarkets,
   avgSurvival,
   featured,
+  liveMarkets,
 }: {
   pools: number;
   openMarkets: number;
   avgSurvival: number;
   featured: MockMarket | null;
+  liveMarkets: LiveMarketRow[];
 }) {
   const stats = [
     { value: <CountUp to={pools} />, label: "Pools · 6h" },
@@ -54,7 +56,7 @@ export function StatsSection({
         </div>
         <Reveal delay={200} className="flex items-start justify-center lg:justify-end">
           <PhoneFrame className="mt-12 hidden scale-95 opacity-90 sm:block lg:rotate-[-5deg]">
-            <PortfolioMock />
+            <PortfolioMock markets={liveMarkets} />
           </PhoneFrame>
           {featured && (
             <PhoneFrame className="z-10 sm:-ml-20 lg:rotate-[3deg]">

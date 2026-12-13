@@ -34,10 +34,11 @@ export default async function Landing() {
         openMarkets={d.openMarkets}
         avgSurvival={d.avgSurvival}
         featured={d.featured}
+        liveMarkets={d.liveMarkets}
       />
       <Benefits />
       <CheckScene pools={d.scenePools} scored={d.pools} />
-      <HedgeScene />
+      <HedgeScene hedge={d.hedge} />
       <PotScene survives={d.pot.survives} dies={d.pot.dies} />
       <ProofScene receiptHref={d.receiptHref} />
       <AgentChat memo={d.memo} />

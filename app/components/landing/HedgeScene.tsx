@@ -3,8 +3,24 @@ import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** Light scene: hedge example with one calm figure. Numbers are an illustration, labelled as such. */
-export function HedgeScene() {
+export interface HedgeQuote {
+  pool: string;
+  horizon: string;
+  stake: number;
+  survives: number;
+  dies: number;
+  feeBps: number;
+  payout: number;
+}
+
+const usd = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+/** Light scene: what a 50 sUSDC ▼ DIES hedge would pay on the biggest live pot, if it settled now. */
+export function HedgeScene({ hedge }: { hedge: HedgeQuote | null }) {
+  const odds =
+    hedge && hedge.survives + hedge.dies > 0
+      ? hedge.survives / (hedge.survives + hedge.dies)
+      : null;
   return (
     <section className="px-6 py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-2">
@@ -22,28 +38,45 @@ export function HedgeScene() {
           </div>
         </Reveal>
         <Reveal delay={150}>
-          <div className="rounded-[2rem] bg-surface p-8 sm:p-10">
-            <p className="text-sm text-muted">Example · $500 LP position, 10% hedge</p>
-            <p className="mt-6 text-sm text-muted">If the pool dies, you get back</p>
-            <p className="mt-1 text-6xl font-semibold tracking-tight text-text">
-              $<CountUp to={128.21} decimals={2} />
-            </p>
-            <div className="mt-8 space-y-3 text-sm">
-              {[
-                ["Backed ▼ DIES", "50 sUSDC"],
-                ["Crowd odds at entry", "▲ 61% · ▼ 39%"],
-                ["Fee on profit (devnet)", "0%"],
-              ].map(([k, v]) => (
-                <div key={k} className="num flex justify-between border-t border-border/60 pt-3">
-                  <span className="text-muted">{k}</span>
-                  <span className="text-text">{v}</span>
-                </div>
-              ))}
+          {hedge ? (
+            <div className="rounded-[2rem] bg-surface p-8 sm:p-10">
+              <p className="text-sm text-muted">
+                Live · {hedge.pool} · {hedge.horizon} market
+              </p>
+              <p className="mt-6 text-sm text-muted">
+                Back ▼ DIES with {hedge.stake} sUSDC. If the pool dies, you get back
+              </p>
+              <p className="mt-1 text-6xl font-semibold tracking-tight text-text">
+                <CountUp to={hedge.payout} decimals={2} /> sUSDC
+              </p>
+              <div className="mt-8 space-y-3 text-sm">
+                {[
+                  ["Pot on ▲ SURVIVES", `${usd(hedge.survives)} sUSDC`],
+                  ["Pot on ▼ DIES", `${usd(hedge.dies)} sUSDC`],
+                  [
+                    "Crowd odds now",
+                    odds === null
+                      ? "no bets yet"
+                      : `▲ ${Math.round(odds * 100)}% · ▼ ${100 - Math.round(odds * 100)}%`,
+                  ],
+                  ["Fee on profit (devnet)", `${hedge.feeBps / 100}%`],
+                ].map(([k, v]) => (
+                  <div key={k} className="num flex justify-between border-t border-border/60 pt-3">
+                    <span className="text-muted">{k}</span>
+                    <span className="text-text">{v}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-xs text-muted">
+                Worked out from the pots on chain right now. Parimutuel, so the final payout moves
+                as others bet.
+              </p>
             </div>
-            <p className="mt-6 text-xs text-muted">
-              Illustration only. Payouts are parimutuel and depend on final totals.
-            </p>
-          </div>
+          ) : (
+            <div className="rounded-[2rem] bg-surface p-8 text-sm text-muted sm:p-10">
+              No open pots right now. Hedge quotes appear here when a market is live.
+            </div>
+          )}
         </Reveal>
       </div>
     </section>
