@@ -203,3 +203,26 @@ html {
   --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
   background-color: var(--ink);
 }
+
+/* Landing headline: large, light, tight — Ovo has one weight, so size and spacing do the work. */
+.display-xl {
+  font-family: var(--font-ovo), Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(2.75rem, 6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.display-lg {
+  font-family: var(--font-ovo), Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
