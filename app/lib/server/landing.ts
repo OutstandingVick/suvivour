@@ -38,7 +38,10 @@ export async function getLandingData() {
       ? feed.reduce((n, r) => n + r.score.survival_probability, 0) / feed.length
       : 0,
     featured: featured ? { ...pick(featured), horizon: featured.market?.horizon ?? "24h" } : null,
-    scenePools: [byOdds[0], byOdds[Math.floor(byOdds.length / 2)], byOdds.at(-1)]
+    // Strongest, middle and weakest pool, without repeats on small feeds.
+    scenePools: [
+      ...new Set([byOdds[0], byOdds[Math.floor(byOdds.length / 2)], byOdds.at(-1)]),
+    ]
       .filter((r): r is (typeof feed)[number] => Boolean(r))
       .map(pick),
     marquee: feed.slice(0, 14).map((r) => ({
