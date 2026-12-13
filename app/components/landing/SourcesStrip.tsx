@@ -11,33 +11,44 @@ const marks = [
   { name: "Solflare", src: "/logos/solflare.svg", ratio: 890 / 213, h: 24 },
 ];
 
-export function SourcesStrip() {
+function Mark({ m, hidden }: { m: (typeof marks)[number]; hidden?: boolean }) {
   return (
-    <section aria-label="Built on" className="theme-dark border-y border-border px-6 py-8">
-      <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 lg:gap-x-14 text-muted">
-        <li className="text-xs tracking-wide text-muted/70">Built on</li>
-        {marks.map((m) => (
-          <li key={m.name}>
-            <span
-              role="img"
-              aria-label={m.name}
-              className="block bg-current opacity-90 transition-opacity hover:opacity-100"
-              style={{
-                width: Math.round(m.h * m.ratio),
-                height: m.h,
-                maskImage: `url(${m.src})`,
-                WebkitMaskImage: `url(${m.src})`,
-                maskSize: "contain",
-                WebkitMaskSize: "contain",
-                maskRepeat: "no-repeat",
-                WebkitMaskRepeat: "no-repeat",
-                maskPosition: "center",
-                WebkitMaskPosition: "center",
-              }}
-            />
-          </li>
-        ))}
-      </ul>
+    <li className="shrink-0" aria-hidden={hidden || undefined}>
+      <span
+        role={hidden ? undefined : "img"}
+        aria-label={hidden ? undefined : m.name}
+        className="block bg-current opacity-90"
+        style={{
+          width: Math.round(m.h * m.ratio),
+          height: m.h,
+          maskImage: `url(${m.src})`,
+          WebkitMaskImage: `url(${m.src})`,
+          maskSize: "contain",
+          WebkitMaskSize: "contain",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
+          maskPosition: "center",
+          WebkitMaskPosition: "center",
+        }}
+      />
+    </li>
+  );
+}
+
+/** Label on top, logos drifting past in an endless loop that fades out at both edges. */
+export function SourcesStrip() {
+  // Four copies fill wide screens; the track moves by half its width, so the loop is seamless.
+  const loop = [...marks, ...marks, ...marks, ...marks];
+  return (
+    <section aria-label="Built on" className="theme-dark border-y border-border py-8">
+      <p className="text-center text-xs tracking-wide text-muted/70">Built on</p>
+      <div className="mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <ul className="logo-marquee flex w-max items-center gap-16 text-muted">
+          {loop.map((m, i) => (
+            <Mark key={i} m={m} hidden={i >= marks.length} />
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
