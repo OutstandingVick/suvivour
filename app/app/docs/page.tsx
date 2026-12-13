@@ -31,6 +31,14 @@ export default function DocsHome() {
         ]}
       />
 
+      <H2>What counts as surviving</H2>
+      <P>
+        A pool survives if its CoinGecko liquidity at expiry is at least half of what it was when
+        the market opened. The survival score predicts this from liquidity size and trend, locked
+        liquidity, mint/freeze authority, holder concentration, GeckoTerminal score and buy/sell
+        ratio.
+      </P>
+
       <Callout kind="warn" title="Devnet only">
         Suvivour runs on Solana devnet with test sUSDC. Nothing here has monetary value, and the
         odds are an uncalibrated screening estimate, not advice.
