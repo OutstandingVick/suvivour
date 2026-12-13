@@ -8,8 +8,8 @@ const steps = [
     title: "Switch your wallet to devnet",
     body: (
       <>
-        Use Phantom or Solflare. In the wallet&apos;s settings, turn on developer or testnet mode and pick{" "}
-        <b>Devnet</b>. Then press <b>Connect wallet</b> in the top-right of Suvivour.
+        Use Phantom or Solflare. In the wallet&apos;s settings, turn on developer or testnet mode
+        and pick <b>Devnet</b>. Then press <b>Connect wallet</b> in the top-right of Suvivour.
       </>
     ),
   },
@@ -17,8 +17,8 @@ const steps = [
     title: "Get test sUSDC",
     body: (
       <>
-        Press <b>Get 100 test sUSDC</b> in the header. The faucet works once per wallet every 24 hours, and also sends
-        0.02 devnet SOL to empty wallets so they can pay fees.
+        Press <b>Get test sUSDC</b> in the header to receive 100 sUSDC. The faucet works once per
+        wallet every 24 hours, and also sends 0.02 devnet SOL to empty wallets so they can pay fees.
       </>
     ),
   },
@@ -26,9 +26,13 @@ const steps = [
     title: "Pick a market",
     body: (
       <>
-        Open <Link href="/pools" className="underline underline-offset-2">Pools</Link> and choose one with an open
-        market. Each market page shows the question, a countdown, the agent&apos;s opening odds, the crowd&apos;s odds
-        and the liquidity chart with its threshold line.
+        Open{" "}
+        <Link href="/pools" className="underline underline-offset-2">
+          Pools
+        </Link>{" "}
+        and choose one with an open market. Each market page shows the question, a countdown, the
+        agent&apos;s opening odds, the crowd&apos;s odds and the liquidity chart with its threshold
+        line.
       </>
     ),
   },
@@ -36,8 +40,9 @@ const steps = [
     title: "Back a side",
     body: (
       <>
-        Choose ▲ SURVIVES or ▼ DIES, enter an amount and confirm in your wallet. The bet panel estimates your payout
-        from the current pots. Holding liquidity in that pool? <b>Hedge my LP</b> sizes a ▼ DIES bet for you.
+        Choose ▲ SURVIVES or ▼ DIES, enter an amount and confirm in your wallet. The bet panel
+        estimates your payout from the current pots. Holding liquidity in that pool?{" "}
+        <b>Hedge my LP</b> sizes a ▼ DIES bet for you.
       </>
     ),
   },
@@ -45,9 +50,12 @@ const steps = [
     title: "Claim after it settles",
     body: (
       <>
-        When the market resolves, a banner shows the outcome. Winners press <b>Claim</b> on the market or on{" "}
-        <Link href="/portfolio" className="underline underline-offset-2">Portfolio</Link>. Every settled market links
-        to its receipt.
+        When the market resolves, a banner shows the outcome. Winners press <b>Claim</b> on the
+        market or on{" "}
+        <Link href="/portfolio" className="underline underline-offset-2">
+          Portfolio
+        </Link>
+        . Every settled market links to its receipt.
       </>
     ),
   },
@@ -85,15 +93,16 @@ export default function Quickstart() {
       <List
         items={[
           <>
-            <b>Transaction fails straight away.</b> Your wallet is probably still on mainnet. Switch it to devnet and
-            reconnect.
+            <b>Transaction fails straight away.</b> Your wallet is probably still on mainnet. Switch
+            it to devnet and reconnect.
           </>,
           <>
-            <b>The faucet refuses.</b> It allows one claim per wallet per 24 hours, and only on devnet.
+            <b>The faucet refuses.</b> It allows one claim per wallet per 24 hours, and only on
+            devnet.
           </>,
           <>
-            <b>No open markets.</b> The agent opens up to three per run, every 15 minutes, with at most 15 open at once.
-            Check back shortly.
+            <b>No open markets.</b> The agent opens up to three per run, every 15 minutes, with at
+            most 15 open at once. Check back shortly.
           </>,
         ]}
       />

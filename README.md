@@ -142,7 +142,7 @@ Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settin
 
 ## Routes
 
-`/` is the landing page. The app lives at `/pools` (feed), `/market/[pubkey]`, `/portfolio` and `/receipts/[pubkey]`.
+`/` is the landing page. The app lives at `/pools` (feed), `/market/[pubkey]`, `/portfolio` and `/receipts/[pubkey]`. User docs live at `/docs`: quickstart, scoring, markets, payouts (with a calculator), resolution, API & Blinks, and FAQ.
 
 ## Design
 

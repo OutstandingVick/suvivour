@@ -58,15 +58,24 @@ export function PayoutCalculator() {
       </div>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-border/60 pt-5">
         <div>
-          <p className="text-xs text-muted">If {side === "survives" ? "▲ SURVIVES" : "▼ DIES"} wins, you get back</p>
+          <p className="text-xs text-muted">
+            If {side === "survives" ? "▲ SURVIVES" : "▼ DIES"} wins, you get back
+          </p>
           <p className="num text-4xl font-semibold tracking-tight text-text">{fmt(net)} sUSDC</p>
         </div>
         <div className="num text-right text-sm text-muted">
           <p>Profit {fmt(net - s)} sUSDC</p>
-          <p>Crowd odds {odds === null ? "—" : `▲ ${Math.round(odds * 100)}% · ▼ ${100 - Math.round(odds * 100)}%`}</p>
+          <p>
+            Crowd odds{" "}
+            {odds === null
+              ? "—"
+              : `▲ ${Math.round(odds * 100)}% · ▼ ${100 - Math.round(odds * 100)}%`}
+          </p>
         </div>
       </div>
-      <p className="mt-3 text-xs text-muted">If it loses you get 0. If the market is voided you get your stake back.</p>
+      <p className="mt-3 text-xs text-muted">
+        If it loses you get 0. If the market is voided you get your stake back.
+      </p>
     </div>
   );
 }

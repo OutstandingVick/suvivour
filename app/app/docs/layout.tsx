@@ -4,7 +4,8 @@ import { DocsToc } from "@/components/docs/DocsToc";
 
 export const metadata: Metadata = {
   title: { default: "Docs · Suvivour", template: "%s · Suvivour docs" },
-  description: "How Suvivour scores new Solana pools, runs survival markets and proves every outcome.",
+  description:
+    "How Suvivour scores new Solana pools, runs survival markets and proves every outcome.",
 };
 
 /** Three columns on wide screens: search + nav, the page, and an on-this-page outline. */

@@ -10,6 +10,7 @@ const links = [
     active: (p: string) => p.startsWith("/pools") || p.startsWith("/market"),
   },
   { href: "/portfolio", label: "Portfolio", active: (p: string) => p.startsWith("/portfolio") },
+  { href: "/docs", label: "Docs", active: (p: string) => p.startsWith("/docs") },
 ];
 
 export function NavLinks({ className = "flex" }: { className?: string }) {

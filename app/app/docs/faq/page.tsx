@@ -3,7 +3,10 @@ import { DocHeader, H2, PrevNext } from "@/components/docs/Prose";
 export const metadata = { title: "FAQ & glossary" };
 
 const faq: [string, string][] = [
-  ["Is this real money?", "No. Suvivour runs on Solana devnet with test sUSDC, which has no value."],
+  [
+    "Is this real money?",
+    "No. Suvivour runs on Solana devnet with test sUSDC, which has no value.",
+  ],
   [
     "Who's on the other side of my bet?",
     "Other people, and the agent's opening seed. It's parimutuel, so there's no house taking the opposite side.",
@@ -25,7 +28,10 @@ const faq: [string, string][] = [
 
 const terms: [string, string][] = [
   ["Survival score", "Rules-based odds, 2–98%, that a pool keeps its liquidity."],
-  ["Threshold", "Half the pool's liquidity when the market opened. At or above it means ▲ SURVIVES."],
+  [
+    "Threshold",
+    "Half the pool's liquidity when the market opened. At or above it means ▲ SURVIVES.",
+  ],
   ["Horizon", "How long a market runs: 1 hour, 24 hours, or 7 days when enabled."],
   ["Parimutuel", "Winners split the losing pot in proportion to their stakes."],
   ["Crowd odds", "The ▲ share of the current pots."],
@@ -37,7 +43,11 @@ const terms: [string, string][] = [
 export default function Faq() {
   return (
     <>
-      <DocHeader eyebrow="Build" title="FAQ & glossary" lede="Short answers to the questions people ask most, and the words used across Suvivour." />
+      <DocHeader
+        eyebrow="Build"
+        title="FAQ & glossary"
+        lede="Short answers to the questions people ask most, and the words used across Suvivour."
+      />
 
       <H2>Questions</H2>
       <div className="mt-5 max-w-2xl divide-y divide-border/60 rounded-2xl bg-surface">

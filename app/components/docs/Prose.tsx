@@ -9,7 +9,15 @@ const slugify = (s: string) =>
     .replace(/(^-|-$)/g, "");
 
 /** Page title block: eyebrow, Ovo headline, lede. */
-export function DocHeader({ eyebrow, title, lede }: { eyebrow: string; title: string; lede: string }) {
+export function DocHeader({
+  eyebrow,
+  title,
+  lede,
+}: {
+  eyebrow: string;
+  title: string;
+  lede: string;
+}) {
   return (
     <header className="border-b border-border/70 pb-8">
       <p className="text-[11px] tracking-[0.16em] text-muted uppercase">{eyebrow}</p>
@@ -23,9 +31,17 @@ export function DocHeader({ eyebrow, title, lede }: { eyebrow: string; title: st
 export function H2({ children }: { children: string }) {
   const id = slugify(children);
   return (
-    <h2 id={id} className="group mt-14 scroll-mt-24 font-display text-2xl tracking-tight text-text sm:text-3xl">
+    <h2
+      id={id}
+      data-title={children}
+      className="group mt-14 scroll-mt-24 font-display text-2xl tracking-tight text-text sm:text-3xl"
+    >
       {children}
-      <a href={`#${id}`} aria-label={`Link to ${children}`} className="ml-2 text-muted opacity-0 transition group-hover:opacity-100">
+      <a
+        href={`#${id}`}
+        aria-label={`Link to ${children}`}
+        className="ml-2 text-muted opacity-0 transition group-hover:opacity-100"
+      >
         #
       </a>
     </h2>
@@ -69,7 +85,15 @@ export function Code({ children, label }: { children: string; label?: string }) 
 }
 
 /** Highlighted note. "warn" is brown, "tip" is lime-edged. */
-export function Callout({ kind = "tip", title, children }: { kind?: "tip" | "warn"; title: string; children: React.ReactNode }) {
+export function Callout({
+  kind = "tip",
+  title,
+  children,
+}: {
+  kind?: "tip" | "warn";
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div
       className={`mt-6 max-w-2xl rounded-2xl border-l-4 bg-surface p-5 ${
@@ -121,9 +145,15 @@ export function PrevNext({ slug }: { slug: string }) {
   const prev = DOCS[i - 1];
   const next = DOCS[i + 1];
   return (
-    <nav aria-label="More docs" className="mt-16 grid max-w-3xl gap-3 border-t border-border/70 pt-8 sm:grid-cols-2">
+    <nav
+      aria-label="More docs"
+      className="mt-16 grid max-w-3xl gap-3 border-t border-border/70 pt-8 sm:grid-cols-2"
+    >
       {prev ? (
-        <Link href={docHref(prev.slug)} className="rounded-2xl bg-surface p-5 transition hover:bg-surface-2">
+        <Link
+          href={docHref(prev.slug)}
+          className="rounded-2xl bg-surface p-5 transition hover:bg-surface-2"
+        >
           <span className="text-xs text-muted">← Previous</span>
           <span className="mt-1 block font-semibold text-text">{prev.title}</span>
         </Link>
@@ -131,7 +161,10 @@ export function PrevNext({ slug }: { slug: string }) {
         <span />
       )}
       {next && (
-        <Link href={docHref(next.slug)} className="rounded-2xl bg-surface p-5 text-right transition hover:bg-surface-2">
+        <Link
+          href={docHref(next.slug)}
+          className="rounded-2xl bg-surface p-5 text-right transition hover:bg-surface-2"
+        >
           <span className="text-xs text-muted">Next →</span>
           <span className="mt-1 block font-semibold text-text">{next.title}</span>
         </Link>
