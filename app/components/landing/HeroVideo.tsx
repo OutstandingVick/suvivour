@@ -34,7 +34,7 @@ export function HeroVideo() {
           playsInline
           loop
           autoPlay={i === 0}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`hero-clip absolute inset-0 h-full w-full object-cover ${i === active ? "is-active" : ""}`}
           style={{ opacity: i === active ? 1 : 0, transition: `opacity ${FADE_MS}ms ease-in-out` }}
         />
       ))}

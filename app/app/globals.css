@@ -305,3 +305,19 @@ html {
     width: 100%;
   }
 }
+
+/* Slow push-in on the playing hero clip, for drift like a camera move. */
+.hero-clip {
+  transform: scale(1.04);
+}
+.hero-clip.is-active {
+  animation: hero-push 9s ease-out forwards;
+}
+@keyframes hero-push {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
