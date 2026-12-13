@@ -186,25 +186,25 @@ html {
 
 /* In the base layer so utilities (bg-*, backgrounds) can still override it. */
 @layer base {
-/* Dark landing sections: brown-black ground, warm lavender-cream ink, lime accent. */
-.theme-dark,
-.theme-dark [class*="bg-surface"],
-.theme-dark [class*="bg-bg"] {
-  --text: color-mix(in srgb, var(--lavender) 25%, white);
-  --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
-  --border: color-mix(in srgb, var(--lavender) 14%, transparent);
-  --info: var(--lavender);
-  --dies-text: color-mix(in srgb, var(--brown) 55%, white);
-  --survives-text: var(--lime);
-  --surface: color-mix(in srgb, var(--lavender) 7%, transparent);
-  --surface-2: color-mix(in srgb, var(--lavender) 12%, transparent);
-  color: var(--text);
-  color-scheme: dark;
-}
-.theme-dark {
-  --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
-  background-color: var(--ink);
-}
+  /* Dark landing sections: brown-black ground, warm lavender-cream ink, lime accent. */
+  .theme-dark,
+  .theme-dark [class*="bg-surface"],
+  .theme-dark [class*="bg-bg"] {
+    --text: color-mix(in srgb, var(--lavender) 25%, white);
+    --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
+    --border: color-mix(in srgb, var(--lavender) 14%, transparent);
+    --info: var(--lavender);
+    --dies-text: color-mix(in srgb, var(--brown) 55%, white);
+    --survives-text: var(--lime);
+    --surface: color-mix(in srgb, var(--lavender) 7%, transparent);
+    --surface-2: color-mix(in srgb, var(--lavender) 12%, transparent);
+    color: var(--text);
+    color-scheme: dark;
+  }
+  .theme-dark {
+    --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
+    background-color: var(--ink);
+  }
 }
 
 /* Landing headline: large, light, tight — Ovo has one weight, so size and spacing do the work. */

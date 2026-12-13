@@ -74,5 +74,6 @@ export function HeroVideo() {
       <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--ink)_35%,transparent)]" />
       <div className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_50%,color-mix(in_srgb,var(--ink)_35%,transparent),transparent)]" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[var(--ink)]" />
+    </div>
   );
 }
