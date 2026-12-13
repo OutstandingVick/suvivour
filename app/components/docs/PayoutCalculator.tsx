@@ -36,7 +36,7 @@ export function PayoutCalculator() {
   );
 
   return (
-    <div className="mt-6 max-w-2xl rounded-[1.75rem] bg-surface p-6">
+    <div className="mt-6 max-w-2xl rounded-[1.75rem] bg-surface p-4 sm:p-6">
       <div className="grid grid-cols-2 gap-2 rounded-full bg-[var(--page)] p-1 text-sm font-semibold">
         {(["survives", "dies"] as const).map((k) => (
           <button
@@ -61,9 +61,11 @@ export function PayoutCalculator() {
           <p className="text-xs text-muted">
             If {side === "survives" ? "▲ SURVIVES" : "▼ DIES"} wins, you get back
           </p>
-          <p className="num text-4xl font-semibold tracking-tight text-text">{fmt(net)} sUSDC</p>
+          <p className="num text-3xl font-semibold tracking-tight text-text sm:text-4xl">
+            {fmt(net)} sUSDC
+          </p>
         </div>
-        <div className="num text-right text-sm text-muted">
+        <div className="num text-sm text-muted sm:text-right">
           <p>Profit {fmt(net - s)} sUSDC</p>
           <p>
             Crowd odds{" "}

@@ -37,18 +37,20 @@ export function DocsSidebar() {
   const current = DOCS.find((d) => docHref(d.slug) === path);
 
   return (
-    <aside className="lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:overflow-y-auto">
+    <aside className="sticky top-[8.25rem] z-20 order-1 sm:top-20 lg:order-none lg:sticky lg:top-24 lg:h-[calc(100vh-7rem)] lg:overflow-y-auto">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between rounded-2xl bg-surface px-4 py-3 text-sm font-semibold lg:hidden"
+        className="flex w-full items-center justify-between rounded-2xl bg-surface px-4 py-3 text-sm font-semibold shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] backdrop-blur lg:hidden"
       >
         <span>{current?.title ?? "Docs"}</span>
         <span aria-hidden>{open ? "✕" : "☰"}</span>
       </button>
 
-      <div className={`${open ? "block" : "hidden"} mt-3 lg:mt-0 lg:block`}>
+      <div
+        className={`${open ? "block" : "hidden"} mt-2 max-h-[70vh] overflow-y-auto rounded-2xl bg-[var(--page)] p-3 shadow-xl lg:mt-0 lg:block lg:max-h-none lg:overflow-visible lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none`}
+      >
         <label className="relative block">
           <span className="sr-only">Search docs</span>
           <input

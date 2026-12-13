@@ -24,28 +24,43 @@ export function DocsToc() {
   }, [path]);
 
   if (heads.length < 2) return <div className="hidden xl:block" />;
+
+  const links = (onPick?: () => void) => (
+    <ul className="mt-3 space-y-2 border-l border-border">
+      {heads.map((h) => (
+        <li key={h.id}>
+          <a
+            href={`#${h.id}`}
+            onClick={onPick}
+            className={`-ml-px block border-l-2 py-0.5 pl-3 transition ${
+              active === h.id
+                ? "border-[var(--ink)] font-semibold text-text"
+                : "border-transparent text-muted hover:text-text"
+            }`}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
-    <nav
-      aria-label="On this page"
-      className="hidden text-sm xl:sticky xl:top-24 xl:block xl:self-start"
-    >
-      <p className="text-[11px] tracking-[0.16em] text-muted uppercase">On this page</p>
-      <ul className="mt-3 space-y-2 border-l border-border">
-        {heads.map((h) => (
-          <li key={h.id}>
-            <a
-              href={`#${h.id}`}
-              className={`-ml-px block border-l-2 pl-3 transition ${
-                active === h.id
-                  ? "border-[var(--ink)] font-semibold text-text"
-                  : "border-transparent text-muted hover:text-text"
-              }`}
-            >
-              {h.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className="order-2 lg:order-none xl:sticky xl:top-24 xl:self-start">
+      {/* Phones and tablets: a folding outline above the article. */}
+      <details className="group rounded-2xl bg-surface px-4 py-3 text-sm lg:hidden" id="toc-mobile">
+        <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-text">
+          On this page
+          <span aria-hidden className="text-muted transition group-open:rotate-180">
+            ▾
+          </span>
+        </summary>
+        {links(() => document.getElementById("toc-mobile")?.removeAttribute("open"))}
+      </details>
+      <nav aria-label="On this page" className="hidden text-sm xl:block">
+        <p className="text-[11px] tracking-[0.16em] text-muted uppercase">On this page</p>
+        {links()}
+      </nav>
+    </div>
   );
 }

@@ -77,7 +77,7 @@ export function Code({ children, label }: { children: string; label?: string }) 
         <span>{label ?? "shell"}</span>
         <CopyButton text={children} />
       </div>
-      <pre className="num overflow-x-auto p-4 text-[13px] leading-relaxed">
+      <pre className="num overflow-x-auto p-4 text-[12px] leading-relaxed break-words whitespace-pre-wrap sm:text-[13px] sm:break-normal sm:whitespace-pre">
         <code>{children}</code>
       </pre>
     </div>
