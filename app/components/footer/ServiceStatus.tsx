@@ -4,7 +4,7 @@ export function ServiceStatus({ lastScoreAt }: { lastScoreAt: string | null }) {
   const live = age < 30 * 60_000;
   const mins = Number.isFinite(age) ? Math.max(1, Math.round(age / 60_000)) : null;
   return (
-    <p className="inline-flex items-center gap-2.5 text-sm font-semibold text-text">
+    <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-text">
       <span
         aria-hidden
         className={`grid h-5 w-5 place-items-center rounded-full text-[10px] ${
