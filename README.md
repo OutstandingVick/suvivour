@@ -140,9 +140,13 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm --filter @suvivour/app build
 
 Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settings and which env vars stay server-only.
 
+## Routes
+
+`/` is the landing page. The app lives at `/pools` (feed), `/market/[pubkey]`, `/portfolio` and `/receipts/[pubkey]`.
+
 ## Design
 
-Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. The app is all lavender: a lavender page with lighter lavender cards, dark brown text, and lime for buttons and ▲ highlights (deepened to a lime-black where lime would be text on lavender). Tokens live in `app/app/globals.css`. Odds always pair colour with ▲ SURVIVES / ▼ DIES.
+Brand colours are brown `#8D6346`, lime `#C6F91F` and lavender `#C8BCDC`; every other shade is a mix of them. The app is all lavender: a lavender page with lighter lavender cards, dark brown text, and lime for buttons and ▲ highlights (deepened to a lime-black where lime would be text on lavender). Tokens live in `app/app/globals.css`. Odds always pair colour with ▲ SURVIVES / ▼ DIES. The landing page alternates near-black brown sections with lavender ones, uses large Ovo headlines with a muted second line, and reveals sections on scroll.
 
 ## Roadmap
 
