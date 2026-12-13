@@ -4,7 +4,7 @@ const marks = [
   { name: "Solana", className: "font-bold uppercase tracking-[0.2em] text-sm" },
   { name: "Anchor", className: "font-display text-2xl" },
   { name: "Phantom", className: "font-semibold" },
-  { name: "Solflare", className: "font-semibold italic" },
+  { name: "Solflare", className: "font-semibold tracking-tight" },
 ];
 
 export function SourcesStrip() {
