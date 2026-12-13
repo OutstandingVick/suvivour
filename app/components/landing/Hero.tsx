@@ -28,6 +28,13 @@ export function Hero() {
           </Pill>
         </Reveal>
       </div>
+      <a
+        href="#stats"
+        aria-label="Scroll to learn more"
+        className="absolute bottom-8 left-1/2 flex h-10 w-6 -translate-x-1/2 justify-center rounded-full border border-border pt-2"
+      >
+        <span className="h-2 w-1 animate-bounce rounded-full bg-[var(--lavender)]" />
+      </a>
     </section>
   );
 }

@@ -29,7 +29,7 @@ export function StatsSection({
     },
   ];
   return (
-    <section className="theme-dark overflow-hidden px-6 py-28">
+    <section id="stats" className="theme-dark scroll-mt-20 overflow-hidden px-6 py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
