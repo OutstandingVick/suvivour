@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
 
@@ -20,12 +21,13 @@ export function PhotoBanner() {
           </div>
         </div>
         <div className="mx-auto mt-14 max-w-3xl px-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/hero/banner.jpg"
             alt=""
+            width={1280}
+            height={720}
+            sizes="(max-width: 768px) 100vw, 768px"
             className="aspect-[16/8] w-full rounded-t-[1.75rem] object-cover"
-            loading="lazy"
           />
         </div>
       </Reveal>
