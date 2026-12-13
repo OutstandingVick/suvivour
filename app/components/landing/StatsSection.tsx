@@ -17,7 +17,7 @@ export function StatsSection({
   featured: MockMarket | null;
 }) {
   const stats = [
-    { value: <CountUp to={pools} />, label: "Pools scored · 6h" },
+    { value: <CountUp to={pools} />, label: "Pools · 6h" },
     { value: <CountUp to={openMarkets} />, label: "Open markets" },
     {
       value: (
