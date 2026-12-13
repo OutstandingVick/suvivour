@@ -1,0 +1,33 @@
+import { HeroBackdrop } from "./HeroBackdrop";
+import { Pill } from "./Pill";
+import { Reveal } from "./Reveal";
+
+/** Full-bleed dark opener: one question, one line of context, two pills. */
+export function Hero() {
+  return (
+    <section className="theme-dark relative isolate flex min-h-[92vh] items-center justify-center overflow-hidden px-6 pt-28 pb-20">
+      <HeroBackdrop />
+      <div className="relative mx-auto max-w-3xl text-center">
+        <Reveal>
+          <h1 className="display-xl text-text">
+            Will this pool still be here
+            <br />
+            <span className="text-muted">tomorrow?</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={150}>
+          <p className="lede mx-auto mt-6 max-w-xl text-muted">
+            Survival odds for every new Solana pool, and markets to back them. Check a pool before
+            you add liquidity, or hedge the one you&apos;re in.
+          </p>
+        </Reveal>
+        <Reveal delay={300} className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <Pill href="/pools">Open the app</Pill>
+          <Pill href="#how" tone="glass">
+            How it works
+          </Pill>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
