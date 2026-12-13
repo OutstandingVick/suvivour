@@ -2,7 +2,6 @@ import { AgentChat } from "@/components/landing/AgentChat";
 import { Benefits } from "@/components/landing/Benefits";
 import { CheckScene } from "@/components/landing/CheckScene";
 import { Faq } from "@/components/landing/Faq";
-import { FinalCta } from "@/components/landing/FinalCta";
 import { HedgeScene } from "@/components/landing/HedgeScene";
 import { Hero } from "@/components/landing/Hero";
 import { Intro } from "@/components/landing/intro/Intro";
@@ -48,7 +47,6 @@ export default async function Landing() {
       <PhotoBanner />
       <LiveMarquee pools={d.marquee} avg={d.avgSurvival} />
       <Faq />
-      <FinalCta />
     </>
   );
 }
