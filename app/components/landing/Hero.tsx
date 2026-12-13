@@ -9,7 +9,7 @@ export function Hero() {
       <HeroVideo />
       <div className="relative mx-auto max-w-3xl text-center">
         <Reveal>
-          <h1 className="display-xl text-text">
+          <h1 className="display-xl text-text [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
             Will this pool still be here
             <br />
             <span className="text-muted">tomorrow?</span>
