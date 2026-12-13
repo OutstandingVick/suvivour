@@ -1,0 +1,58 @@
+import Link from "next/link";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "Pools", href: "/pools" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "How it works", href: "/#how" },
+      { label: "FAQ", href: "/#faq" },
+    ],
+  },
+  {
+    title: "Build",
+    links: [
+      { label: "Source code", href: "https://github.com/OutstandingVick/suvivour" },
+      { label: "Solana devnet", href: "https://explorer.solana.com/?cluster=devnet" },
+    ],
+  },
+  {
+    title: "Data",
+    links: [
+      { label: "CoinGecko API", href: "https://www.coingecko.com/en/api" },
+      { label: "Receipts", href: "/pools" },
+    ],
+  },
+];
+
+/** Three quiet link columns with spaced uppercase labels, as in the reference footer. */
+export function FooterColumns() {
+  return (
+    <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+      {columns.map((col) => (
+        <div key={col.title}>
+          <p className="text-[11px] tracking-[0.18em] text-muted uppercase">{col.title}</p>
+          <ul className="mt-6 space-y-4 text-sm">
+            {col.links.map((l) => {
+              const external = l.href.startsWith("http");
+              return (
+                <li key={l.label}>
+                  {external ? (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-text/80 hover:text-text">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link href={l.href} className="text-text/80 hover:text-text">
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
