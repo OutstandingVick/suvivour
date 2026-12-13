@@ -21,5 +21,9 @@ export function ErrorState({ message }: { message: string }) {
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-md bg-[color-mix(in_srgb,var(--brown)_22%,var(--lavender))] ${className}`} />;
+  return (
+    <div
+      className={`animate-pulse rounded-md bg-[color-mix(in_srgb,var(--brown)_22%,var(--lavender))] ${className}`}
+    />
+  );
 }

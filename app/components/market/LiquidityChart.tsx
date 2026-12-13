@@ -146,7 +146,12 @@ export function LiquidityChart({
             strokeWidth={2}
             fill="url(#liq-fill)"
             dot={false}
-            activeDot={{ r: 4, fill: "var(--survives-text)", stroke: "var(--surface)", strokeWidth: 2 }}
+            activeDot={{
+              r: 4,
+              fill: "var(--survives-text)",
+              stroke: "var(--surface)",
+              strokeWidth: 2,
+            }}
             isAnimationActive={false}
           />
         </AreaChart>
