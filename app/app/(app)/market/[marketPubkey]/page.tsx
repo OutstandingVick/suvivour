@@ -96,7 +96,7 @@ export default async function MarketPage({ params }: Props) {
       <header className="flex flex-wrap items-end justify-between gap-4 pt-2">
         <div className="min-w-0">
           <nav aria-label="Breadcrumb" className="text-xs text-muted">
-            <Link href="/" className="hover:text-text">
+            <Link href="/pools" className="hover:text-text">
               Pools
             </Link>{" "}
             / <span className="text-text">{name}</span>

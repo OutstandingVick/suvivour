@@ -131,7 +131,7 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
     return (
       <EmptyState title="No positions yet">
         Pick a pool on the{" "}
-        <Link href="/" className="text-info underline">
+        <Link href="/pools" className="text-info underline">
           feed
         </Link>{" "}
         and back ▲ SURVIVES or ▼ DIES.
