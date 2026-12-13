@@ -189,7 +189,7 @@ html {
 .theme-dark [class*="bg-surface"],
 .theme-dark [class*="bg-bg"] {
   --text: color-mix(in srgb, var(--lavender) 25%, white);
-  --muted: color-mix(in srgb, var(--lavender) 25%, white 0%);
+  --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
   --border: color-mix(in srgb, var(--lavender) 14%, transparent);
   --info: var(--lavender);
   --dies-text: color-mix(in srgb, var(--brown) 55%, white);
