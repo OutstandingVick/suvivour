@@ -6,12 +6,18 @@ import { CLIP_MS, HERO_CLIPS, HERO_POSTER } from "./heroClips";
 /** Stacked muted clips that cross-fade in turn, like the reference's city montage. */
 export function HeroVideo() {
   const [active, setActive] = useState(0);
+  const [still, setStill] = useState(false);
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
+    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (still) return;
     const id = setInterval(() => setActive((i) => (i + 1) % HERO_CLIPS.length), CLIP_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [still]);
 
   useEffect(() => {
     const v = refs.current[active];
@@ -19,6 +25,17 @@ export function HeroVideo() {
     v.currentTime = 0;
     void v.play().catch(() => {});
   }, [active]);
+
+  if (still)
+    return (
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[var(--ink)] bg-cover bg-center"
+        style={{ backgroundImage: `url(${HERO_POSTER})` }}
+      >
+        <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--ink)_45%,transparent)]" />
+      </div>
+    );
 
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden bg-[var(--ink)]">
