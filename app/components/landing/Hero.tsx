@@ -23,9 +23,6 @@ export function Hero() {
         </Reveal>
         <Reveal delay={300} className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Pill href="/pools">Open the app</Pill>
-          <Pill href="#how" tone="glass">
-            How it works
-          </Pill>
         </Reveal>
       </div>
     </section>
