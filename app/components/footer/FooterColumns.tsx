@@ -20,7 +20,7 @@ const columns = [
   {
     title: "Data",
     links: [
-      { label: "CoinGecko API", href: "https://www.coingecko.com/en/api" },
+      { label: "Data from CoinGecko", href: "https://www.coingecko.com/en/api" },
       { label: "Receipts", href: "/pools" },
     ],
   },
