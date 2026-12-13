@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 /** Full-bleed dark opener: one question, one line of context, two pills. */
 export function Hero() {
   return (
-    <section className="theme-dark relative isolate flex min-h-[92vh] items-center justify-center overflow-hidden px-6 pt-28 pb-20">
+    <section className="theme-dark relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pt-28 pb-20">
       <HeroVideo />
       <div className="relative mx-auto max-w-3xl text-center">
         <Reveal>
@@ -28,13 +28,6 @@ export function Hero() {
           </Pill>
         </Reveal>
       </div>
-      <a
-        href="#stats"
-        aria-label="Scroll to learn more"
-        className="absolute bottom-8 left-1/2 flex h-10 w-6 -translate-x-1/2 justify-center rounded-full border border-border pt-2"
-      >
-        <span className="h-2 w-1 animate-bounce rounded-full bg-[var(--lavender)]" />
-      </a>
     </section>
   );
 }
