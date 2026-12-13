@@ -304,3 +304,15 @@ export async function listOpenMarkets(limit = 30): Promise<OpenMarketRow[]> {
     expiry_at: m.expiry_at as string,
   }));
 }
+
+/** When the scorer last wrote a score, for the footer status line. Null if unknown. */
+export async function latestScoreAt(): Promise<string | null> {
+  const { data, error } = await db()
+    .from("scores")
+    .select("created_at")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) return null;
+  return (data as { created_at: string } | null)?.created_at ?? null;
+}
