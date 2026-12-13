@@ -9,6 +9,8 @@
 
   /* Page background: pure lavender. Cards stay dark so their ink is unchanged. */
   --page: var(--lavender);
+  /* Near-black with a brown cast, for dark landing sections. */
+  --ink: color-mix(in srgb, var(--brown) 14%, black);
   --page-text: color-mix(in srgb, var(--brown) 30%, black);
   --page-muted: color-mix(in srgb, var(--brown) 70%, black);
   --page-border: color-mix(in srgb, var(--brown) 30%, var(--lavender));
@@ -180,4 +182,24 @@ html {
     0 1px 0 color-mix(in srgb, white 70%, transparent) inset,
     0 1px 2px color-mix(in srgb, var(--brown) 10%, transparent),
     0 18px 40px -24px color-mix(in srgb, var(--brown) 40%, transparent);
+}
+
+/* Dark landing sections: brown-black ground, warm lavender-cream ink, lime accent. */
+.theme-dark,
+.theme-dark [class*="bg-surface"],
+.theme-dark [class*="bg-bg"] {
+  --text: color-mix(in srgb, var(--lavender) 25%, white);
+  --muted: color-mix(in srgb, var(--lavender) 25%, white 0%);
+  --border: color-mix(in srgb, var(--lavender) 14%, transparent);
+  --info: var(--lavender);
+  --dies-text: color-mix(in srgb, var(--brown) 55%, white);
+  --survives-text: var(--lime);
+  --surface: color-mix(in srgb, var(--lavender) 7%, transparent);
+  --surface-2: color-mix(in srgb, var(--lavender) 12%, transparent);
+  color: var(--text);
+  color-scheme: dark;
+}
+.theme-dark {
+  --muted: color-mix(in srgb, var(--lavender) 75%, transparent);
+  background-color: var(--ink);
 }
