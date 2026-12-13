@@ -35,6 +35,10 @@ export function HeroVideo() {
     if (!v) return;
     v.currentTime = 0;
     void v.play().catch(() => {});
+    // Stop the clip that just faded out once it is invisible.
+    const prev = refs.current[(active - 1 + HERO_CLIPS.length) % HERO_CLIPS.length];
+    const t = setTimeout(() => prev?.pause(), 1800);
+    return () => clearTimeout(t);
   }, [active]);
 
   if (still)
@@ -62,6 +66,7 @@ export function HeroVideo() {
           playsInline
           loop
           autoPlay={i === 0}
+          preload={i === active || i === (active + 1) % HERO_CLIPS.length ? "auto" : "none"}
           className={`hero-clip absolute inset-0 h-full w-full object-cover ${i === active ? "is-active" : ""}`}
         />
       ))}
