@@ -42,8 +42,8 @@ export function PotScene({ survives, dies }: { survives: number; dies: number })
           {bars.map((h, i) => (
             <div
               key={i}
-              className="flex-1 rounded-t-xl bg-gradient-to-t from-[color-mix(in_srgb,var(--lime)_10%,transparent)] to-[color-mix(in_srgb,var(--lime)_45%,transparent)]"
-              style={{ height: `${h}%` }}
+              className="pot-bar flex-1 origin-bottom rounded-t-xl bg-gradient-to-t from-[color-mix(in_srgb,var(--lime)_10%,transparent)] to-[color-mix(in_srgb,var(--lime)_45%,transparent)]"
+              style={{ height: `${h}%`, transitionDelay: `${300 + i * 60}ms` }}
             />
           ))}
         </div>
