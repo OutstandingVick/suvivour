@@ -23,7 +23,7 @@ export function ProofScene({ receiptHref }: { receiptHref: string | null }) {
       <Reveal delay={200} className="mx-auto mt-16 max-w-xl">
         <div className="rounded-t-[2rem] bg-[linear-gradient(160deg,color-mix(in_srgb,var(--lavender)_30%,white),color-mix(in_srgb,var(--lavender)_70%,var(--brown)))] p-8 pb-14 text-[var(--ink)] shadow-[0_-20px_80px_-30px_rgba(0,0,0,0.6)]">
           <div className="flex items-center justify-between text-sm">
-            <span className="font-semibold">Resolution receipt</span>
+            <span className="font-semibold">Resolution receipt <span className="font-normal opacity-60">· example</span></span>
             <span className="rounded-full bg-[var(--ink)] px-3 py-1 text-xs text-[var(--lime)]">
               ✓ Hash verified
             </span>
