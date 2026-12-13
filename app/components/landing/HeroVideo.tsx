@@ -19,6 +19,17 @@ export function HeroVideo() {
     return () => clearInterval(id);
   }, [still]);
 
+  // Pause everything while the tab is hidden; resume the active clip on return.
+  useEffect(() => {
+    const onVis = () => {
+      const v = refs.current[active];
+      if (document.hidden) refs.current.forEach((el) => el?.pause());
+      else void v?.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [active]);
+
   useEffect(() => {
     const v = refs.current[active];
     if (!v) return;
