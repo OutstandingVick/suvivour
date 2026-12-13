@@ -309,10 +309,16 @@ html {
 /* Slow push-in on the playing clip. A fading-out clip holds its zoom until it is invisible,
    then resets, so there is never a visible jump. */
 .hero-clip {
+  opacity: 0;
   transform: scale(1.04);
-  transition: transform 0s linear 1.7s;
+  transition:
+    opacity 1.6s ease-in-out,
+    transform 0s linear 1.7s;
 }
 .hero-clip.is-active {
+  opacity: 1;
   transform: scale(1.12);
-  transition: transform 9s ease-out;
+  transition:
+    opacity 1.6s ease-in-out,
+    transform 9s ease-out;
 }

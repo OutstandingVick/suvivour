@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CLIP_MS, FADE_MS, HERO_CLIPS, HERO_POSTER } from "./heroClips";
+import { CLIP_MS, HERO_CLIPS, HERO_POSTER } from "./heroClips";
 
 /** Stacked muted clips that cross-fade in turn, like the reference's city montage. */
 export function HeroVideo() {
@@ -35,7 +35,6 @@ export function HeroVideo() {
           loop
           autoPlay={i === 0}
           className={`hero-clip absolute inset-0 h-full w-full object-cover ${i === active ? "is-active" : ""}`}
-          style={{ opacity: i === active ? 1 : 0, transition: `opacity ${FADE_MS}ms ease-in-out` }}
         />
       ))}
       {/* Even dusky veil plus a darker floor, so white type reads on any frame. */}
