@@ -1,5 +1,6 @@
 "use client";
 
+import { Down, Up } from "@/components/icons";
 import { useState } from "react";
 import type { FeedRow } from "@/lib/server/data";
 import { BubbleMap, type BubbleMetric } from "./BubbleMap";
@@ -26,7 +27,7 @@ export function BubblePanel({ rows }: { rows: FeedRow[] }) {
         <h2 id="bubble-title" className="text-sm font-semibold text-text">
           Bubble map
           <span className="ml-2 text-xs font-normal text-muted">
-            ▲ lime ring survives · ▼ brown ring dies
+            <Up /> lime ring survives · <Down /> brown ring dies
           </span>
         </h2>
         <div role="tablist" aria-label="Bubble size" className="flex rounded-full bg-bg p-1">
