@@ -1,5 +1,6 @@
 "use client";
 
+import { Side } from "@/components/icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { dexLabel, horizonLabel, pct, timeLeft, usd } from "@/lib/format";
@@ -60,7 +61,7 @@ export function OpenMarketsPanel({ markets, now }: { markets: OpenMarketRow[]; n
                   <span
                     className={`num text-right text-sm font-semibold ${up ? "text-survives-text" : "text-dies-text"}`}
                   >
-                    {up ? "▲" : "▼"} {pct(m.opening_odds)}
+                    <Side up={up} /> {pct(m.opening_odds)}
                   </span>
                   <span
                     className="num hidden w-20 text-right text-xs text-muted sm:block"
