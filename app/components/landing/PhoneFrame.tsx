@@ -20,7 +20,36 @@ export function PhoneFrame({
             </div>
             <div className="num flex items-center justify-between px-7 pt-4 text-[13px] font-semibold">
               <span>17:06</span>
-              <span>devnet</span>
+              <span aria-hidden className="flex items-center gap-1.5">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+                  <rect x="0" y="7" width="3" height="4" rx="0.8" />
+                  <rect x="4.5" y="5" width="3" height="6" rx="0.8" />
+                  <rect x="9" y="2.5" width="3" height="8.5" rx="0.8" />
+                  <rect x="13.5" y="0" width="3" height="11" rx="0.8" />
+                </svg>
+                <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+                  <path d="M7.5 2.2c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 7.5.6 9.6 9.6 0 0 0 .7 3.4l1.1 1.1a8 8 0 0 1 5.7-2.3Z" />
+                  <path d="M7.5 5.4c1.3 0 2.5.5 3.4 1.3l1.1-1.1a6.4 6.4 0 0 0-9 0l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3Z" />
+                  <path d="M7.5 8.4c.5 0 .9.2 1.2.5L7.5 10.2 6.3 8.9c.3-.3.7-.5 1.2-.5Z" />
+                </svg>
+                <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+                  <rect
+                    x="0.5"
+                    y="0.5"
+                    width="21"
+                    height="11"
+                    rx="3.5"
+                    stroke="currentColor"
+                    opacity="0.4"
+                  />
+                  <rect x="2" y="2" width="18" height="8" rx="2.2" fill="currentColor" />
+                  <path
+                    d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4Z"
+                    fill="currentColor"
+                    opacity="0.4"
+                  />
+                </svg>
+              </span>
             </div>
             {children}
           </div>
