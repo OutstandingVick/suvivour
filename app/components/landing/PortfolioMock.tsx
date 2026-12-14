@@ -34,7 +34,7 @@ export function PortfolioMock({ markets }: { markets: LiveMarketRow[] }) {
         </span>
         <span className="rounded-full bg-surface-2 py-3">Receipts</span>
       </div>
-      <div className="mt-5 space-y-2 text-left">
+      <div className="mt-6 space-y-2 text-left">
         {markets.length === 0 && (
           <p className="rounded-2xl bg-surface px-3 py-3 text-[11px] text-muted">
             No open pots right now.
@@ -45,9 +45,9 @@ export function PortfolioMock({ markets }: { markets: LiveMarketRow[] }) {
           return (
             <div
               key={m.name + m.horizon}
-              className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-2.5 text-[11px]"
+              className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-3 text-[12px]"
             >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--ink)] text-[9px] font-semibold text-[var(--lavender)]">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-surface-2 text-[9px] font-semibold text-text">
                 {m.name.slice(0, 2)}
               </span>
               <span className="min-w-0 flex-1 truncate font-semibold">
