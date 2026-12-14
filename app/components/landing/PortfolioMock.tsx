@@ -28,9 +28,11 @@ export function PortfolioMock({ markets }: { markets: LiveMarketRow[] }) {
       <p className="num mx-auto mt-2 w-fit rounded-full bg-surface px-3 py-1 text-[11px] text-muted">
         sUSDC · {markets.length} {markets.length === 1 ? "market" : "markets"}
       </p>
-      <div className="mt-5 grid grid-cols-2 gap-2 text-[13px] font-semibold">
-        <span className="rounded-full bg-[var(--ink)] py-2.5 text-[var(--lime)]">Back a side</span>
-        <span className="rounded-full bg-surface-2 py-2.5">Receipts</span>
+      <div className="mt-6 grid grid-cols-2 gap-2 text-[14px]">
+        <span className="rounded-full bg-[color-mix(in_srgb,var(--lavender)_70%,white)] py-3 font-semibold text-[var(--ink)]">
+          Back a side
+        </span>
+        <span className="rounded-full bg-surface-2 py-3">Receipts</span>
       </div>
       <div className="mt-5 space-y-2 text-left">
         {markets.length === 0 && (
