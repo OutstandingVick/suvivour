@@ -7,8 +7,7 @@ const marks = [
   { name: "CoinGecko", src: "/logos/coingecko-mono.svg", ratio: 1000 / 219, h: 30 },
   { name: "Solana", src: "/logos/solana.svg", ratio: 646 / 96, h: 18 },
   { name: "Anchor", src: "/logos/anchor.svg", ratio: 542 / 108, h: 22 },
-  { name: "Phantom", src: "/logos/phantom.svg", ratio: 1139 / 224, h: 24 },
-  { name: "Solflare", src: "/logos/solflare.svg", ratio: 890 / 213, h: 24 },
+  { name: "Superteam", src: "/logos/superteam.svg", ratio: 105 / 16, h: 22 },
 ];
 
 function Mark({ m, hidden }: { m: (typeof marks)[number]; hidden?: boolean }) {
