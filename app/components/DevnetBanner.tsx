@@ -1,5 +1,6 @@
 "use client";
 
+import { IconX } from "@tabler/icons-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -34,14 +35,7 @@ export function DevnetBanner() {
         }}
         className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full text-[#C8BCDC] transition hover:bg-white/10 hover:text-white"
       >
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden fill="none">
-          <path
-            d="M2 2l8 8M10 2l-8 8"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
+        <IconX aria-hidden className="size-3.5" stroke={2} />
       </button>
     </div>
   );
