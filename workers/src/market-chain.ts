@@ -1,4 +1,7 @@
-import { BN, Program, utils } from "@coral-xyz/anchor";
+import anchor from "@coral-xyz/anchor";
+
+// Anchor ships CommonJS; Node's ESM loader can't always see its named exports, so read them off the default.
+const { BN, Program, utils } = anchor;
 import { getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import {
   Connection,
