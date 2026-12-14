@@ -1,3 +1,4 @@
+import { IconCheck, IconExclamationMark } from "@tabler/icons-react";
 /** Status pill from the scorer's last write: live within 30 minutes (two scoring runs), else delayed. */
 export function ServiceStatus({ lastScoreAt }: { lastScoreAt: string | null }) {
   const age = lastScoreAt ? Date.now() - Date.parse(lastScoreAt) : Infinity;
@@ -13,7 +14,11 @@ export function ServiceStatus({ lastScoreAt }: { lastScoreAt: string | null }) {
             : "bg-[var(--brown)] text-white ring-4 ring-[color-mix(in_srgb,var(--brown)_20%,transparent)]"
         }`}
       >
-        {live ? "✓" : "!"}
+        {live ? (
+          <IconCheck aria-hidden className="size-3" stroke={3} />
+        ) : (
+          <IconExclamationMark aria-hidden className="size-3" stroke={3} />
+        )}
       </span>
       {live ? "Scoring is live" : "Scoring is delayed"}
       {mins !== null && <span className="font-normal text-muted">· last run {mins} min ago</span>}

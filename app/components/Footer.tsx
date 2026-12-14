@@ -1,3 +1,4 @@
+import { IconArrowRight } from "@tabler/icons-react";
 import Link from "next/link";
 import { getFooterData } from "@/lib/server/footer";
 import { FooterBrand } from "./footer/FooterBrand";
@@ -27,7 +28,7 @@ export async function Footer() {
               Portfolio
             </Link>
             <Link href="/pools" className="font-semibold text-text hover:opacity-70">
-              Open the app →
+              Open the app <IconArrowRight aria-hidden className="inline size-4 align-[-0.15em]" />
             </Link>
           </div>
         </div>
