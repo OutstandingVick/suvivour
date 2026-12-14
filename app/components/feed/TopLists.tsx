@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 import type { FeedRow } from "@/lib/server/data";
 import { RankedList } from "./RankedList";
 
@@ -14,7 +15,7 @@ export function TopLists({ rows }: { rows: FeedRow[] }) {
   const half = (title: string, list: FeedRow[], empty: string) => (
     <div className="min-w-0">
       <h2 className="flex min-h-16 items-center px-6 pt-5 pb-2 text-sm font-semibold text-text">
-        {title}
+        {g(title)}
       </h2>
       <RankedList rows={list} empty={empty} />
     </div>
