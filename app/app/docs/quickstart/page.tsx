@@ -1,3 +1,4 @@
+import { Down, Up } from "@/components/icons";
 import Link from "next/link";
 import { C, Callout, DocHeader, H2, List, P, PrevNext } from "@/components/docs/Prose";
 
@@ -40,9 +41,9 @@ const steps = [
     title: "Back a side",
     body: (
       <>
-        Choose ▲ SURVIVES or ▼ DIES, enter an amount and confirm in your wallet. The bet panel
-        estimates your payout from the current pots. Holding liquidity in that pool?{" "}
-        <b>Hedge my LP</b> sizes a ▼ DIES bet for you.
+        Choose <Up /> SURVIVES or <Down /> DIES, enter an amount and confirm in your wallet. The bet
+        panel estimates your payout from the current pots. Holding liquidity in that pool?{" "}
+        <b>Hedge my LP</b> sizes a <Down /> DIES bet for you.
       </>
     ),
   },

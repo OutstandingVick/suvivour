@@ -1,4 +1,5 @@
 import { DocHeader, H2, PrevNext } from "@/components/docs/Prose";
+import { g } from "@/components/icons";
 
 export const metadata = { title: "FAQ & glossary" };
 
@@ -59,7 +60,7 @@ export default function Faq() {
                 +
               </span>
             </summary>
-            <p className="mt-2 text-sm leading-relaxed text-text/80">{a}</p>
+            <p className="mt-2 text-sm leading-relaxed text-text/80">{g(a)}</p>
           </details>
         ))}
       </div>
@@ -69,7 +70,7 @@ export default function Faq() {
         {terms.map(([t, d]) => (
           <div key={t} className="rounded-2xl bg-surface p-4">
             <dt className="font-semibold text-text">{t}</dt>
-            <dd className="mt-1 text-sm text-text/80">{d}</dd>
+            <dd className="mt-1 text-sm text-text/80">{g(d)}</dd>
           </div>
         ))}
       </dl>

@@ -1,3 +1,5 @@
+import { IconArrowRight } from "@tabler/icons-react";
+import { Down, Up } from "@/components/icons";
 import Link from "next/link";
 import { DOCS, docHref } from "@/components/docs/nav";
 import { Callout, DocHeader, H2, List, P, PrevNext } from "@/components/docs/Prose";
@@ -22,7 +24,7 @@ export default function DocsHome() {
           </>,
           <>
             <b>Opens markets.</b> An agent asks one question per pool and horizon: will it keep at
-            least half its liquidity? You back ▲ SURVIVES or ▼ DIES with test sUSDC.
+            least half its liquidity? You back <Up /> SURVIVES or <Down /> DIES with test sUSDC.
           </>,
           <>
             <b>Settles and proves it.</b> After expiry a resolver records the liquidity reading,
@@ -59,7 +61,10 @@ export default function DocsHome() {
             <p className="text-[11px] tracking-[0.14em] text-muted uppercase">{d.section}</p>
             <p className="mt-2 font-semibold text-text">
               {d.title}{" "}
-              <span className="inline-block transition group-hover:translate-x-0.5">→</span>
+              <IconArrowRight
+                aria-hidden
+                className="inline size-4 align-[-0.15em] transition group-hover:translate-x-0.5"
+              />
             </p>
             <p className="mt-1 text-sm text-muted">{d.summary}</p>
           </Link>

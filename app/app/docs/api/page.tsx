@@ -1,3 +1,4 @@
+import { Down, Up } from "@/components/icons";
 import { C, Callout, Code, DocHeader, H2, P, PrevNext, Table } from "@/components/docs/Prose";
 
 export const metadata = { title: "API & Blinks" };
@@ -66,8 +67,8 @@ export default function Api() {
       <H2>Blinks</H2>
       <P>
         Every market is a Solana Action. Paste a market link into any Blink-aware client and it
-        unfurls into ▲ SURVIVES / ▼ DIES buttons with an amount field. <C>/actions.json</C> maps{" "}
-        <C>/market/*</C> to the action endpoint:
+        unfurls into <Up /> SURVIVES / <Down /> DIES buttons with an amount field.{" "}
+        <C>/actions.json</C> maps <C>/market/*</C> to the action endpoint:
       </P>
       <Code label="action endpoint">{`GET  /api/actions/bet/<marketPubkey>
 POST /api/actions/bet/<marketPubkey>?side=survives|dies&amount=<sUSDC>`}</Code>

@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 import {
   IconAlertTriangle,
   IconArrowLeft,
@@ -139,7 +140,7 @@ export function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][
             <tr key={i} className="border-b border-border/40 last:border-0">
               {r.map((c, j) => (
                 <td key={j} className="px-4 py-3 align-top text-text/85">
-                  {c}
+                  {typeof c === "string" ? g(c) : c}
                 </td>
               ))}
             </tr>

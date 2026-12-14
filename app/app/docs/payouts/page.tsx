@@ -1,3 +1,4 @@
+import { Down } from "@/components/icons";
 import { PayoutCalculator } from "@/components/docs/PayoutCalculator";
 import { Callout, Code, DocHeader, H2, List, P, PrevNext } from "@/components/docs/Prose";
 
@@ -40,9 +41,9 @@ payout = your_stake + profit × (1 − fee)`}</Code>
       <PayoutCalculator />
 
       <Callout title="Hedging an LP position">
-        If you provide liquidity to a pool you&apos;re unsure of, a ▼ DIES bet pays out exactly when
-        your position is hurt most. The <b>Hedge my LP</b> helper on each market page sizes it for
-        you.
+        If you provide liquidity to a pool you&apos;re unsure of, a <Down /> DIES bet pays out
+        exactly when your position is hurt most. The <b>Hedge my LP</b> helper on each market page
+        sizes it for you.
       </Callout>
       <Callout kind="warn" title="Estimates move">
         Every new bet changes the pots, so any payout shown before expiry is an estimate. The final

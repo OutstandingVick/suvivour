@@ -1,3 +1,5 @@
+import { IconCircleCheckFilled } from "@tabler/icons-react";
+import { Up } from "@/components/icons";
 import { C, Callout, Code, DocHeader, H2, List, P, PrevNext } from "@/components/docs/Prose";
 
 export const metadata = { title: "Resolution & receipts" };
@@ -16,7 +18,9 @@ export default function Resolution() {
         items={[
           <>The resolver checks every two minutes for expired markets.</>,
           <>It uses the first successful liquidity reading it stores at or after expiry.</>,
-          <>A reading exactly equal to the threshold counts as ▲ SURVIVES.</>,
+          <>
+            A reading exactly equal to the threshold counts as <Up /> SURVIVES.
+          </>,
           <>Late readings keep their real fetch time, so a delay is visible on the receipt.</>,
         ]}
       />
@@ -32,8 +36,11 @@ export default function Resolution() {
       <P>
         Each settled market has a page at <C>/receipts/&lt;market&gt;</C> with the outcome, the
         threshold, the observed liquidity, the resolve transaction and three hashes. The{" "}
-        <b>✓ Hash verified</b> badge is computed on the server by re-hashing the stored raw
-        CoinGecko response.
+        <b>
+          <IconCircleCheckFilled aria-hidden className="inline size-4 align-[-0.15em]" /> Hash
+          verified
+        </b>{" "}
+        badge is computed on the server by re-hashing the stored raw CoinGecko response.
       </P>
 
       <H2>Check it yourself</H2>

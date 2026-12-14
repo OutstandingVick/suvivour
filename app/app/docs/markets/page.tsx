@@ -1,3 +1,4 @@
+import { Down, Up } from "@/components/icons";
 import { Callout, DocHeader, H2, List, P, PrevNext, Table } from "@/components/docs/Prose";
 
 export const metadata = { title: "Markets" };
@@ -14,8 +15,8 @@ export default function Markets() {
       <H2>The question</H2>
       <P>
         The threshold is <b>half the pool&apos;s liquidity</b> at the moment the market opens,
-        rounded to the nearest cent. If the reading after expiry is at or above it, ▲ SURVIVES wins.
-        Below it, ▼ DIES wins.
+        rounded to the nearest cent. If the reading after expiry is at or above it, <Up /> SURVIVES
+        wins. Below it, <Down /> DIES wins.
       </P>
 
       <H2>Horizons</H2>
@@ -47,9 +48,9 @@ export default function Markets() {
       <H2>Seeding</H2>
       <P>
         Creating a market and placing the agent&apos;s two seed bets happen in one transaction. The
-        agent stakes <b>20 sUSDC</b> in total, split between ▲ and ▼ by the score&apos;s odds, so
-        the market opens at the agent&apos;s price. An on-chain cap limits how much the agent can
-        stake per market.
+        agent stakes <b>20 sUSDC</b> in total, split between <Up /> and <Down /> by the score&apos;s
+        odds, so the market opens at the agent&apos;s price. An on-chain cap limits how much the
+        agent can stake per market.
       </P>
       <Callout title="Opening odds vs crowd odds">
         Market pages show both: the agent&apos;s opening odds from its seed split, and the
