@@ -1,3 +1,4 @@
+import { Down, g, Up } from "@/components/icons";
 import { pct, susdc } from "@/lib/format";
 
 function Bar({ p }: { p: number | null }) {
@@ -26,17 +27,19 @@ function Column({
       <div className="num mt-2 flex items-baseline gap-3">
         <span className="text-3xl font-semibold text-survives-text">
           <span aria-hidden className="text-base">
-            ▲{" "}
+            <Up />{" "}
           </span>
           {pct(p)}
         </span>
         <span className="text-dies-text">
-          <span aria-hidden>▼ </span>
+          <span aria-hidden>
+            <Down />{" "}
+          </span>
           {p === null ? "—" : pct(1 - p)}
         </span>
       </div>
       <Bar p={p} />
-      <p className="mt-2 text-xs text-muted">{hint}</p>
+      <p className="mt-2 text-xs text-muted">{g(hint)}</p>
     </div>
   );
 }
