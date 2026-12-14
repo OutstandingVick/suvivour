@@ -11,7 +11,16 @@ const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 0 
 export function PortfolioMock({ markets }: { markets: LiveMarketRow[] }) {
   const total = markets.reduce((n, m) => n + m.survives + m.dies, 0);
   return (
-    <div className="px-5 pt-8 pb-7 text-center">
+    <div className="px-5 pt-5 pb-7 text-center">
+      <div className="flex items-center justify-between">
+        <span className="grid size-9 place-items-center rounded-full bg-surface-2 text-[13px] font-semibold">
+          LP
+        </span>
+        <span className="flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-[11px] font-semibold text-muted">
+          <span className="size-1.5 rounded-full bg-[var(--lime)]" />
+          devnet
+        </span>
+      </div>
       <p className="text-[11px] text-muted">In the biggest open pots · live</p>
       <p className="num mt-1 text-[34px] font-semibold tracking-tight">{fmt(total)} sUSDC</p>
       <div className="mt-5 grid grid-cols-2 gap-2 text-[13px] font-semibold">
