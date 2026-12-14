@@ -1,3 +1,4 @@
+import { Side } from "@/components/icons";
 import { pct, usd } from "@/lib/format";
 
 /** Floating glass row, the landing's take on the reference's transaction pill. */
@@ -31,7 +32,7 @@ export function OddsPill({
         <span
           className={`block text-sm font-semibold ${up ? "text-[var(--lime)]" : "text-[color-mix(in_srgb,var(--brown)_55%,white)]"}`}
         >
-          {up ? "▲" : "▼"} {pct(odds)}
+          <Side up={up} /> {pct(odds)}
         </span>
       </span>
     </div>
