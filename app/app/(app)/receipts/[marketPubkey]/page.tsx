@@ -1,3 +1,4 @@
+import { IconArrowLeft, IconCircleCheckFilled } from "@tabler/icons-react";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PublicKey } from "@solana/web3.js";
 import Link from "next/link";
@@ -50,7 +51,7 @@ export default async function ReceiptPage({ params }: Props) {
     <article className="mx-auto max-w-3xl space-y-6">
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link href={`/market/${marketPubkey}`} className="hover:text-text">
-          ← Back to market
+          <IconArrowLeft aria-hidden className="inline size-4 align-[-0.15em]" /> Back to market
         </Link>
       </nav>
       <header className="flex flex-wrap items-start justify-between gap-4">
@@ -69,7 +70,8 @@ export default async function ReceiptPage({ params }: Props) {
             role="status"
             className="rounded-full bg-surface px-3 py-1 text-sm font-semibold text-survives-text"
           >
-            ✓ Hash verified
+            <IconCircleCheckFilled aria-hidden className="inline size-4 align-[-0.15em]" /> Hash
+            verified
           </span>
         )}
         {verification.status === "mismatch" && (
