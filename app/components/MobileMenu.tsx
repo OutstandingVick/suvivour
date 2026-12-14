@@ -1,5 +1,6 @@
 "use client";
 
+import { IconArrowRight, IconMenu2, IconX } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -36,23 +37,11 @@ export function MobileMenu() {
         onClick={() => setOpen((o) => !o)}
         className="grid size-10 place-items-center rounded-full bg-text/10 text-text transition hover:bg-text/15"
       >
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden fill="none">
-          {open ? (
-            <path
-              d="M4 4l10 10M14 4L4 14"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          ) : (
-            <path
-              d="M2.5 5h13M2.5 9h13M2.5 13h13"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          )}
-        </svg>
+        {open ? (
+          <IconX aria-hidden className="size-[18px]" stroke={1.8} />
+        ) : (
+          <IconMenu2 aria-hidden className="size-[18px]" stroke={1.8} />
+        )}
       </button>
 
       {open && (
@@ -76,9 +65,10 @@ export function MobileMenu() {
                     }`}
                   >
                     {l.label}
-                    <span aria-hidden className={active ? "" : "text-muted"}>
-                      →
-                    </span>
+                    <IconArrowRight
+                      aria-hidden
+                      className={`size-4 ${active ? "" : "text-muted"}`}
+                    />
                   </Link>
                 </li>
               );
