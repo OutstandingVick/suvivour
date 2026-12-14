@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 import type { FeedRow } from "@/lib/server/data";
 
 /** Three quiet counts under the hero figure. */
@@ -13,7 +14,7 @@ export function FeedStats({ rows, openMarkets }: { rows: FeedRow[]; openMarkets:
     <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border/40 sm:grid-cols-4">
       {stats.map((s) => (
         <div key={s.label} className="bg-surface px-6 py-5">
-          <dt className="text-xs text-muted">{s.label}</dt>
+          <dt className="text-xs text-muted">{g(s.label)}</dt>
           <dd className={`num mt-1 text-xl ${s.tone}`}>{s.value}</dd>
         </div>
       ))}
