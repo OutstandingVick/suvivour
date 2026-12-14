@@ -1,3 +1,4 @@
+import { Up } from "@/components/icons";
 /** Back-phone screen when no market is featured: a test sUSDC card and the claim prompt. */
 export function PassMock() {
   return (
@@ -19,7 +20,9 @@ export function PassMock() {
       </div>
       <div className="mt-10 flex flex-col items-center text-center">
         <span className="grid size-14 place-items-center rounded-full ring-2 ring-[var(--lime)]">
-          <span className="text-xl text-[var(--lime)]">▲</span>
+          <span className="text-xl text-[var(--lime)]">
+            <Up />
+          </span>
         </span>
         <p className="mt-3 text-[15px] text-muted">Claim when you win</p>
       </div>

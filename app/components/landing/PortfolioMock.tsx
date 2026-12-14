@@ -1,3 +1,4 @@
+import { Side } from "@/components/icons";
 export interface LiveMarketRow {
   name: string;
   horizon: string;
@@ -56,7 +57,7 @@ export function PortfolioMock({ markets }: { markets: LiveMarketRow[] }) {
               <span
                 className={`num font-semibold ${up ? "text-[var(--survives-text)]" : "text-[var(--dies-text)]"}`}
               >
-                {up ? "▲" : "▼"} {fmt(m.survives + m.dies)}
+                <Side up={up} /> {fmt(m.survives + m.dies)}
               </span>
             </div>
           );

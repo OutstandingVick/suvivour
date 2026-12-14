@@ -1,5 +1,6 @@
 "use client";
 
+import { g } from "@/components/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FINAL, SHAPE_H, SHAPE_W, STAGES, samplePoints } from "./shapes";
 
@@ -213,7 +214,7 @@ export function Intro() {
           {current.hoursLeft === null ? "SETTLED" : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`}
         </p>
         <p className="mt-1 text-sm opacity-60">
-          {current.hoursLeft === null ? "▲ SURVIVES" : "left in the market"}
+          {g(current.hoursLeft === null ? "▲ SURVIVES" : "left in the market")}
         </p>
       </div>
 
