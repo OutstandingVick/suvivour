@@ -65,9 +65,9 @@ export function StatsSection({
             <PhoneFrame className="relative z-10">
               <PortfolioMock markets={liveMarkets} />
             </PhoneFrame>
-            <PhoneFrame className="absolute top-8 left-[58%] hidden brightness-75 sm:block">
-              {featured ? <MarketMock market={featured} /> : <PassMock />}
-            </PhoneFrame>
+            <div className="absolute top-8 left-[58%] hidden brightness-75 sm:block">
+              <PhoneFrame>{featured ? <MarketMock market={featured} /> : <PassMock />}</PhoneFrame>
+            </div>
           </div>
         </Reveal>
       </div>
