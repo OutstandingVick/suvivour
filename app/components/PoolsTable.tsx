@@ -1,5 +1,6 @@
 "use client";
 
+import { Side } from "@/components/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -174,7 +175,11 @@ export function PoolsTable({ rows, fetchedAt }: { rows: FeedRow[]; fetchedAt: nu
                           : "text-dies-text"
                     }`}
                   >
-                    {r.change24h !== null && (r.change24h >= 0 ? "▲ " : "▼ ")}
+                    {r.change24h !== null && (
+                      <>
+                        <Side up={r.change24h >= 0} />{" "}
+                      </>
+                    )}
                     {signedPct(r.change24h)}
                   </td>
                   <td className="hidden px-4 py-3 sm:table-cell">
