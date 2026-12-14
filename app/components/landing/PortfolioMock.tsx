@@ -21,8 +21,13 @@ export function PortfolioMock({ markets }: { markets: LiveMarketRow[] }) {
           devnet
         </span>
       </div>
-      <p className="text-[11px] text-muted">In the biggest open pots · live</p>
-      <p className="num mt-1 text-[34px] font-semibold tracking-tight">{fmt(total)} sUSDC</p>
+      <p className="mt-7 text-[13px] text-muted">In open pots · live</p>
+      <p className="num mt-1 text-[40px] leading-tight font-semibold tracking-tight">
+        {fmt(total)}
+      </p>
+      <p className="num mx-auto mt-2 w-fit rounded-full bg-surface px-3 py-1 text-[11px] text-muted">
+        sUSDC · {markets.length} {markets.length === 1 ? "market" : "markets"}
+      </p>
       <div className="mt-5 grid grid-cols-2 gap-2 text-[13px] font-semibold">
         <span className="rounded-full bg-[var(--ink)] py-2.5 text-[var(--lime)]">Back a side</span>
         <span className="rounded-full bg-surface-2 py-2.5">Receipts</span>
