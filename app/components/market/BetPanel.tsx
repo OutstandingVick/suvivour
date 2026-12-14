@@ -1,5 +1,6 @@
 "use client";
 
+import { g } from "@/components/icons";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { PublicKey } from "@solana/web3.js";
@@ -99,7 +100,7 @@ export function BetPanel({
               onClick={() => setSide(s)}
               className={`${base} ${style}`}
             >
-              {s === "survives" ? "▲ SURVIVES" : "▼ DIES"}
+              {g(s === "survives" ? "▲ SURVIVES" : "▼ DIES")}
             </button>
           );
         })}
@@ -163,7 +164,7 @@ export function BetPanel({
           disabled={disabled}
           className="mt-5 w-full rounded-full bg-survives px-4 py-3.5 font-semibold text-on-lime transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Place bet · {side === "survives" ? "▲ SURVIVES" : "▼ DIES"}
+          Place bet · {g(side === "survives" ? "▲ SURVIVES" : "▼ DIES")}
         </button>
       ) : (
         <button
