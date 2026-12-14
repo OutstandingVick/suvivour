@@ -1,3 +1,4 @@
+import { Side } from "@/components/icons";
 import Link from "next/link";
 import { pct, usd } from "@/lib/format";
 import type { FeedRow } from "@/lib/server/data";
@@ -49,7 +50,7 @@ export function RankedList({ rows, empty }: { rows: FeedRow[]; empty: string }) 
               <td
                 className={`num px-5 py-2.5 text-right font-semibold ${p >= 0.5 ? "text-survives-text" : "text-dies-text"}`}
               >
-                {p >= 0.5 ? "▲" : "▼"} {pct(p)}
+                <Side up={p >= 0.5} /> {pct(p)}
               </td>
             </tr>
           );
