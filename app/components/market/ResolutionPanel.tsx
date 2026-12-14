@@ -1,5 +1,6 @@
 "use client";
 
+import { IconArrowRight } from "@tabler/icons-react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { settledPayout } from "@suvivour/core/browser";
@@ -88,7 +89,8 @@ export function ResolutionPanel({
         <div className="flex flex-col items-start gap-2 sm:items-end">
           {hasReceipt && (
             <Link href={`/receipts/${marketPubkey}`} className="text-sm text-info underline">
-              View resolution receipt →
+              View resolution receipt{" "}
+              <IconArrowRight aria-hidden className="inline size-4 align-[-0.15em]" />
             </Link>
           )}
           {publicKey && position === null && (
