@@ -1,3 +1,4 @@
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { PublicKey } from "@solana/web3.js";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -116,7 +117,8 @@ export default async function MarketPage({ params }: Props) {
             rel="noopener noreferrer"
             className="rounded-full bg-surface px-3.5 py-1.5 text-text shadow-sm hover:bg-surface-2"
           >
-            Pool {shortAddress(market.pool_address)} ↗
+            Pool {shortAddress(market.pool_address)}{" "}
+            <IconArrowUpRight aria-hidden className="inline size-3.5 align-[-0.1em]" />
           </a>
           <a
             href={explorerAddress(marketPubkey)}
@@ -124,7 +126,8 @@ export default async function MarketPage({ params }: Props) {
             rel="noopener noreferrer"
             className="rounded-full bg-surface px-3.5 py-1.5 text-text shadow-sm hover:bg-surface-2"
           >
-            Market account ↗
+            Market account{" "}
+            <IconArrowUpRight aria-hidden className="inline size-3.5 align-[-0.1em]" />
           </a>
         </div>
       </header>
