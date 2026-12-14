@@ -1,3 +1,10 @@
+import {
+  IconAlertTriangle,
+  IconArrowLeft,
+  IconArrowRight,
+  IconCircleCheck,
+  IconLink,
+} from "@tabler/icons-react";
 import Link from "next/link";
 import { CopyButton } from "./CopyButton";
 import { DOCS, docHref } from "./nav";
@@ -40,9 +47,9 @@ export function H2({ children }: { children: string }) {
       <a
         href={`#${id}`}
         aria-label={`Link to ${children}`}
-        className="ml-2 text-muted opacity-0 transition group-hover:opacity-100"
+        className="ml-2 inline-flex align-middle text-muted opacity-0 transition group-hover:opacity-100"
       >
-        #
+        <IconLink aria-hidden className="size-4" />
       </a>
     </h2>
   );
@@ -100,8 +107,12 @@ export function Callout({
         kind === "warn" ? "border-[var(--brown)]" : "border-[var(--lime)]"
       }`}
     >
-      <p className="font-semibold text-text">
-        <span aria-hidden>{kind === "warn" ? "! " : "✓ "}</span>
+      <p className="flex items-center gap-1.5 font-semibold text-text">
+        {kind === "warn" ? (
+          <IconAlertTriangle aria-hidden className="size-4 text-[var(--brown)]" />
+        ) : (
+          <IconCircleCheck aria-hidden className="size-4" />
+        )}
         {title}
       </p>
       <div className="mt-1 text-sm leading-relaxed text-text/80">{children}</div>
@@ -154,7 +165,9 @@ export function PrevNext({ slug }: { slug: string }) {
           href={docHref(prev.slug)}
           className="rounded-2xl bg-surface p-5 transition hover:bg-surface-2"
         >
-          <span className="text-xs text-muted">← Previous</span>
+          <span className="inline-flex items-center gap-1 text-xs text-muted">
+            <IconArrowLeft aria-hidden className="size-3.5" /> Previous
+          </span>
           <span className="mt-1 block font-semibold text-text">{prev.title}</span>
         </Link>
       ) : (
@@ -165,7 +178,9 @@ export function PrevNext({ slug }: { slug: string }) {
           href={docHref(next.slug)}
           className="rounded-2xl bg-surface p-5 text-right transition hover:bg-surface-2"
         >
-          <span className="text-xs text-muted">Next →</span>
+          <span className="inline-flex items-center gap-1 text-xs text-muted">
+            Next <IconArrowRight aria-hidden className="size-3.5" />
+          </span>
           <span className="mt-1 block font-semibold text-text">{next.title}</span>
         </Link>
       )}
