@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DevnetBanner } from "./DevnetBanner";
 import { FaucetButton } from "./FaucetButton";
 import { HeaderShell } from "./HeaderShell";
 import { Logo } from "./Logo";
@@ -9,14 +10,12 @@ import { WalletButton } from "./WalletButton";
 export function Header() {
   return (
     <HeaderShell>
+      <DevnetBanner />
       <div className="page-width relative grid h-20 grid-cols-[1fr_auto] items-center gap-4 px-4 md:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Suvivour home">
             <Logo />
           </Link>
-          <span className="hidden rounded-full bg-text/10 px-2.5 py-0.5 text-[11px] text-text lg:inline">
-            Devnet · test sUSDC
-          </span>
         </div>
         <NavLinks className="hidden md:flex" />
         <div className="flex items-center justify-end gap-2">
