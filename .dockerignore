@@ -1,0 +1,10 @@
+.git
+node_modules
+**/node_modules
+app/.next
+program/target
+program/keys
+.env
+.env.*
+assets
+app/public

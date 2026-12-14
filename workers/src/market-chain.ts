@@ -40,9 +40,12 @@ export async function marketChain() {
 export type MarketChain = Awaited<ReturnType<typeof marketChain>>;
 
 export function roleSigner(role: "AGENT" | "RESOLVER"): Keypair {
+  // Hosted runs pass the secret-key JSON array directly; local runs point at a file.
+  const inline = process.env[`${role}_KEYPAIR`];
   const path = process.env[`${role}_KEYPAIR_PATH`];
-  if (!path) throw new Error(`${role}_KEYPAIR_PATH is required`);
-  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path, "utf8"))));
+  if (!inline && !path) throw new Error(`${role}_KEYPAIR or ${role}_KEYPAIR_PATH is required`);
+  const raw = inline ?? readFileSync(path!, "utf8");
+  return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(raw)));
 }
 
 export async function sendMarketTransaction(

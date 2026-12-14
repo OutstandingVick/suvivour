@@ -1,0 +1,10 @@
+# Background workers only: no public HTTP service. Secrets are set with `fly secrets set`.
+app = "suvivour-workers"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile.workers"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
