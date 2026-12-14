@@ -57,10 +57,15 @@ export function StatsSection({
         </div>
         <Reveal delay={200} className="flex justify-center lg:justify-start">
           <div className="relative">
+            {/* Soft lavender light behind the phones, like a desk lamp off to one side. */}
+            <div
+              aria-hidden
+              className="absolute -inset-16 -z-10 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--lavender)_14%,transparent),transparent)] blur-2xl"
+            />
             <PhoneFrame className="relative z-10">
               <PortfolioMock markets={liveMarkets} />
             </PhoneFrame>
-            <PhoneFrame className="absolute top-8 left-[58%] hidden sm:block">
+            <PhoneFrame className="absolute top-8 left-[58%] hidden brightness-75 sm:block">
               {featured ? <MarketMock market={featured} /> : <PassMock />}
             </PhoneFrame>
           </div>
