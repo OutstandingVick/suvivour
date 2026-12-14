@@ -1,5 +1,6 @@
 "use client";
 
+import { g } from "@/components/icons";
 import { useState } from "react";
 
 const num = (s: string) => Math.max(0, Number(s) || 0);
@@ -22,7 +23,7 @@ export function PayoutCalculator() {
 
   const field = (label: string, value: string, set: (v: string) => void, suffix: string) => (
     <label className="block">
-      <span className="text-xs text-muted">{label}</span>
+      <span className="text-xs text-muted">{g(label)}</span>
       <span className="mt-1 flex items-center rounded-xl bg-[var(--page)] px-3 py-2 ring-1 ring-border/70 focus-within:ring-[var(--ink)]/40">
         <input
           inputMode="decimal"
@@ -46,7 +47,7 @@ export function PayoutCalculator() {
             aria-pressed={side === k}
             className={`rounded-full py-2 transition ${side === k ? "bg-[var(--ink)] text-[var(--lime)]" : "text-muted"}`}
           >
-            {k === "survives" ? "▲ SURVIVES" : "▼ DIES"}
+            {g(k === "survives" ? "▲ SURVIVES" : "▼ DIES")}
           </button>
         ))}
       </div>
@@ -59,7 +60,7 @@ export function PayoutCalculator() {
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-border/60 pt-5">
         <div>
           <p className="text-xs text-muted">
-            If {side === "survives" ? "▲ SURVIVES" : "▼ DIES"} wins, you get back
+            If {g(side === "survives" ? "▲ SURVIVES" : "▼ DIES")} wins, you get back
           </p>
           <p className="num text-3xl font-semibold tracking-tight text-text sm:text-4xl">
             {fmt(net)} sUSDC
@@ -71,7 +72,7 @@ export function PayoutCalculator() {
             Crowd odds{" "}
             {odds === null
               ? "—"
-              : `▲ ${Math.round(odds * 100)}% · ▼ ${100 - Math.round(odds * 100)}%`}
+              : g(`▲ ${Math.round(odds * 100)}% · ▼ ${100 - Math.round(odds * 100)}%`)}
           </p>
         </div>
       </div>
