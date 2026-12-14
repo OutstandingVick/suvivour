@@ -1,3 +1,4 @@
+import { Side } from "@/components/icons";
 import Link from "next/link";
 import { pct } from "@/lib/format";
 import type { MarketTab } from "@/lib/server/data";
@@ -33,7 +34,7 @@ export function MarketTabs({ tabs, current }: { tabs: MarketTab[]; current: stri
               <span
                 className={`num text-xs ${t.opening_odds >= 0.5 ? "text-survives-text" : "text-dies-text"}`}
               >
-                {t.opening_odds >= 0.5 ? "▲" : "▼"} {pct(t.opening_odds)} survive
+                <Side up={t.opening_odds >= 0.5} /> {pct(t.opening_odds)} survive
               </span>
             </span>
           </Link>
