@@ -1,3 +1,4 @@
+import { Down, Up } from "@/components/icons";
 import { CoinGeckoAttribution } from "@/components/Attribution";
 import { FeedDashboard } from "@/components/feed/FeedDashboard";
 import { Eyebrow } from "@/components/Eyebrow";
@@ -32,7 +33,7 @@ export default async function PoolsFeed() {
         </h1>
         <p className="mx-auto mt-4 max-w-lg text-base text-muted">
           Odds for new Solana pools, scored from CoinGecko data. Check a pool before you add
-          liquidity, or hedge by backing ▼ DIES.
+          liquidity, or hedge by backing <Down /> DIES.
         </p>
         {!failure && rows.length > 0 && (
           <div className="mt-10">
@@ -41,7 +42,10 @@ export default async function PoolsFeed() {
               value={usd(liquidity, { compact: true })}
               sub={
                 <>
-                  <span className="text-survives-text">▲ {pct(avgSurvival)}</span> average survival
+                  <span className="text-survives-text">
+                    <Up /> {pct(avgSurvival)}
+                  </span>{" "}
+                  average survival
                 </>
               }
             />
