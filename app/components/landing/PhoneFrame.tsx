@@ -8,6 +8,19 @@ export function PhoneFrame({
 }) {
   return (
     <div className={`relative w-[290px] shrink-0 ${className}`}>
+      {/* Action button, volume up/down and side button, just proud of the metal edge. */}
+      {[
+        "-left-[2px] top-[108px] h-7",
+        "-left-[2px] top-[158px] h-12",
+        "-left-[2px] top-[218px] h-12",
+        "-right-[2px] top-[178px] h-20",
+      ].map((pos) => (
+        <span
+          key={pos}
+          aria-hidden
+          className={`absolute w-[4px] rounded-sm bg-[color-mix(in_srgb,var(--brown)_25%,#3a3a3a)] ${pos}`}
+        />
+      ))}
       <div className="rounded-[52px] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--brown)_30%,#555),color-mix(in_srgb,var(--brown)_15%,#111)_40%,color-mix(in_srgb,var(--brown)_20%,#2a2a2a)_70%,color-mix(in_srgb,var(--brown)_25%,#666))] p-[3px] shadow-[0_50px_100px_-30px_rgba(0,0,0,0.85)]">
         <div className="rounded-[49px] bg-black p-[9px]">
           <div className="relative h-[600px] overflow-hidden rounded-[40px] bg-[color-mix(in_srgb,var(--lavender)_55%,white)] text-[var(--page-text)]">
