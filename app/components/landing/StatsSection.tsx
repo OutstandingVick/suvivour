@@ -1,5 +1,6 @@
 import { CountUp } from "./CountUp";
 import { MarketMock, type MockMarket } from "./MarketMock";
+import { PassMock } from "./PassMock";
 import { PhoneFrame } from "./PhoneFrame";
 import { type LiveMarketRow, PortfolioMock } from "./PortfolioMock";
 import { Pill } from "./Pill";
@@ -59,11 +60,9 @@ export function StatsSection({
             <PhoneFrame className="relative z-10">
               <PortfolioMock markets={liveMarkets} />
             </PhoneFrame>
-            {featured && (
-              <PhoneFrame className="absolute top-8 left-[58%] hidden sm:block">
-                <MarketMock market={featured} />
-              </PhoneFrame>
-            )}
+            <PhoneFrame className="absolute top-8 left-[58%] hidden sm:block">
+              {featured ? <MarketMock market={featured} /> : <PassMock />}
+            </PhoneFrame>
           </div>
         </Reveal>
       </div>
