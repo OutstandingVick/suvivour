@@ -1,5 +1,6 @@
 "use client";
 
+import { Down, Up } from "@/components/icons";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { PublicKey } from "@solana/web3.js";
@@ -107,7 +108,9 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
   if (!publicKey)
     return (
       <EmptyState title="Connect a wallet to see your positions">
-        <p>Your ▲ SURVIVES and ▼ DIES bets, payouts and receipts show up here.</p>
+        <p>
+          Your <Up /> SURVIVES and <Down /> DIES bets, payouts and receipts show up here.
+        </p>
         <button
           type="button"
           onClick={() => setVisible(true)}
@@ -134,7 +137,7 @@ export function Positions({ viewAddress }: { viewAddress?: string }) {
         <Link href="/pools" className="text-info underline">
           feed
         </Link>{" "}
-        and back ▲ SURVIVES or ▼ DIES.
+        and back <Up /> SURVIVES or <Down /> DIES.
       </EmptyState>
     );
 
@@ -234,12 +237,12 @@ function Group({
                     <div className="num mt-0.5 flex flex-wrap gap-x-4 text-xs text-muted">
                       {r.position.survivesAmount.gtn(0) && (
                         <span className="text-survives-text">
-                          ▲ {susdc(BigInt(r.position.survivesAmount.toString()))}
+                          <Up /> {susdc(BigInt(r.position.survivesAmount.toString()))}
                         </span>
                       )}
                       {r.position.diesAmount.gtn(0) && (
                         <span className="text-dies-text">
-                          ▼ {susdc(BigInt(r.position.diesAmount.toString()))}
+                          <Down /> {susdc(BigInt(r.position.diesAmount.toString()))}
                         </span>
                       )}
                       {r.status === "resolved" && outcome && (
