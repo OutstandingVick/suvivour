@@ -1,5 +1,6 @@
 "use client";
 
+import { Side } from "@/components/icons";
 import {
   Area,
   AreaChart,
@@ -41,7 +42,7 @@ function TooltipCard({
       <div className="mt-1 flex justify-between gap-6">
         <span className="text-muted">vs threshold</span>
         <span className={above ? "text-survives-text" : "text-dies-text"}>
-          {above ? "▲" : "▼"} {(((point.usd - threshold) / threshold) * 100).toFixed(1)}%
+          <Side up={above} /> {(((point.usd - threshold) / threshold) * 100).toFixed(1)}%
         </span>
       </div>
     </div>
