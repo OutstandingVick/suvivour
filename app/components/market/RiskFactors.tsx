@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 import { factorLabels, renderFactorValue, type Factor } from "@suvivour/core";
 
 export function RiskFactors({ factors }: { factors: Factor[] }) {
@@ -21,7 +22,7 @@ export function RiskFactors({ factors }: { factors: Factor[] }) {
                 <span className="num flex items-center gap-4">
                   <span className="text-muted">{renderFactorValue(f)}</span>
                   <span className={`w-20 text-right ${tone}`}>
-                    <span aria-hidden>{points > 0 ? "▲ " : points < 0 ? "▼ " : "· "}</span>
+                    <span aria-hidden>{g(points > 0 ? "▲ " : points < 0 ? "▼ " : "· ")}</span>
                     {points > 0 ? "+" : ""}
                     {points.toFixed(1)} pts
                   </span>
