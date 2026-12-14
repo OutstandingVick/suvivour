@@ -54,15 +54,17 @@ export function StatsSection({
             <Pill href="/pools">Explore pools</Pill>
           </Reveal>
         </div>
-        <Reveal delay={200} className="flex items-start justify-center lg:justify-end">
-          <PhoneFrame className="mt-12 hidden scale-95 opacity-90 sm:block lg:rotate-[-5deg]">
-            <PortfolioMock markets={liveMarkets} />
-          </PhoneFrame>
-          {featured && (
-            <PhoneFrame className="z-10 sm:-ml-20 lg:rotate-[3deg]">
-              <MarketMock market={featured} />
+        <Reveal delay={200} className="flex justify-center lg:justify-start">
+          <div className="relative">
+            <PhoneFrame className="relative z-10">
+              <PortfolioMock markets={liveMarkets} />
             </PhoneFrame>
-          )}
+            {featured && (
+              <PhoneFrame className="absolute top-8 left-[58%] hidden sm:block">
+                <MarketMock market={featured} />
+              </PhoneFrame>
+            )}
+          </div>
         </Reveal>
       </div>
     </section>
