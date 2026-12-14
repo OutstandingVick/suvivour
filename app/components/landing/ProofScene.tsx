@@ -1,3 +1,5 @@
+import { IconCircleCheckFilled } from "@tabler/icons-react";
+import { Up } from "@/components/icons";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -27,10 +29,13 @@ export function ProofScene({ receiptHref }: { receiptHref: string | null }) {
               Resolution receipt <span className="font-normal opacity-60">· example</span>
             </span>
             <span className="rounded-full bg-[var(--ink)] px-3 py-1 text-xs text-[var(--lime)]">
-              ✓ Hash verified
+              <IconCircleCheckFilled aria-hidden className="inline size-4 align-[-0.15em]" /> Hash
+              verified
             </span>
           </div>
-          <p className="mt-8 font-display text-4xl">▲ SURVIVES</p>
+          <p className="mt-8 font-display text-4xl">
+            <Up /> SURVIVES
+          </p>
           <div className="num mt-8 space-y-3 text-xs">
             {[
               ["Observed liquidity", "$3,105.87"],

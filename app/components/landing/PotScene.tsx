@@ -1,3 +1,4 @@
+import { Down, Up } from "@/components/icons";
 import { CountUp } from "./CountUp";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
@@ -32,9 +33,13 @@ export function PotScene({ survives, dies }: { survives: number; dies: number })
               <CountUp to={total} /> <span className="text-2xl text-muted">sUSDC</span>
             </p>
             <p className="num mt-3 text-sm">
-              <span className="text-survives-text">▲ {Math.round(survives)}</span>
+              <span className="text-survives-text">
+                <Up /> {Math.round(survives)}
+              </span>
               <span className="text-muted"> · </span>
-              <span className="text-dies-text">▼ {Math.round(dies)}</span>
+              <span className="text-dies-text">
+                <Down /> {Math.round(dies)}
+              </span>
             </p>
           </div>
         </div>

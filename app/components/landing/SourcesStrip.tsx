@@ -40,7 +40,10 @@ export function SourcesStrip() {
   // Four copies fill wide screens; the track moves by half its width, so the loop is seamless.
   const loop = [...marks, ...marks, ...marks, ...marks];
   return (
-    <section aria-label="Built on" className="theme-dark border-y border-border py-6 [--logo-scale:0.7] sm:py-8 sm:[--logo-scale:1]">
+    <section
+      aria-label="Built on"
+      className="theme-dark border-y border-border py-6 [--logo-scale:0.7] sm:py-8 sm:[--logo-scale:1]"
+    >
       <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <ul className="logo-marquee flex w-max items-center gap-10 sm:gap-16 text-muted">
           {loop.map((m, i) => (

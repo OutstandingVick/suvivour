@@ -1,24 +1,25 @@
+import { IconArrowsDownUp, IconClock, IconHash, IconShieldCheck } from "@tabler/icons-react";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 const items = [
   {
-    icon: "◷",
+    icon: <IconClock className="size-5" />,
     title: "Scored every 15 min",
     body: "New pools get odds within one scoring run of being listed.",
   },
   {
-    icon: "▲▼",
+    icon: <IconArrowsDownUp className="size-5" />,
     title: "Two sides, one pot",
     body: "Back SURVIVES or DIES. Winners split the pot by stake.",
   },
   {
-    icon: "⛨",
+    icon: <IconShieldCheck className="size-5" />,
     title: "Hedge your LP",
     body: "Size a DIES bet against a position you already hold.",
   },
   {
-    icon: "#",
+    icon: <IconHash className="size-5" />,
     title: "Provable results",
     body: "Each outcome ships with the snapshot hash on-chain.",
   },

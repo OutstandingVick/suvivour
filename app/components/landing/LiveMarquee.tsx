@@ -1,3 +1,4 @@
+import { Side, Up } from "@/components/icons";
 import Link from "next/link";
 import { pct, usd } from "@/lib/format";
 import { Reveal } from "./Reveal";
@@ -16,7 +17,7 @@ function Card({ p }: { p: MarqueePool }) {
   const body = (
     <div className="w-72 shrink-0 rounded-[1.75rem] bg-surface p-6">
       <p className={`num text-3xl tracking-tight ${up ? "text-survives-text" : "text-dies-text"}`}>
-        {up ? "▲" : "▼"} {pct(p.odds)}
+        <Side up={up} /> {pct(p.odds)}
       </p>
       <p className="mt-1 text-sm text-muted">{up ? "survives" : "dies"} · agent odds</p>
       <p className="mt-6 truncate font-semibold text-text">{p.name}</p>
@@ -48,7 +49,10 @@ export function LiveMarquee({ pools, avg }: { pools: MarqueePool[]; avg: number 
         className="mt-6 flex items-center justify-center gap-3 text-sm text-muted"
       >
         <span className="num text-2xl tracking-tight text-text">{pools.length}</span> pools ·
-        <span className="num text-text">▲ {Math.round(avg * 100)}%</span> average survival
+        <span className="num text-text">
+          <Up /> {Math.round(avg * 100)}%
+        </span>{" "}
+        average survival
       </Reveal>
       <div className="relative mt-14 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         <div className="marquee flex w-max gap-4" aria-label="Recently scored pools">

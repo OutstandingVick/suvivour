@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -36,7 +37,7 @@ export function AgentChat({ memo }: { memo: { pool: string; text: string } | nul
                   key={i}
                   className="w-fit max-w-[85%] rounded-3xl rounded-bl-md bg-surface-2 px-4 py-3 text-text"
                 >
-                  {l}
+                  {g(l)}
                 </p>
               ))}
             </div>

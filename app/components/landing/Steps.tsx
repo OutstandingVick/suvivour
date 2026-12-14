@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -59,7 +60,7 @@ export function Steps() {
                     <span aria-hidden className="text-muted">
                       —
                     </span>
-                    {p}
+                    {g(p)}
                   </li>
                 ))}
               </ul>

@@ -1,3 +1,4 @@
+import { g } from "@/components/icons";
 /** Centred or left headline with an optional quiet accent line, like "Your money, / across every border". */
 export function SectionHeading({
   title,
@@ -22,7 +23,9 @@ export function SectionHeading({
           </>
         )}
       </h2>
-      {body && <p className={`lede mt-5 text-muted ${centre ? "mx-auto max-w-lg" : ""}`}>{body}</p>}
+      {body && (
+        <p className={`lede mt-5 text-muted ${centre ? "mx-auto max-w-lg" : ""}`}>{g(body)}</p>
+      )}
     </div>
   );
 }

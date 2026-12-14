@@ -1,3 +1,4 @@
+import { Down, g } from "@/components/icons";
 import { CountUp } from "./CountUp";
 import { Pill } from "./Pill";
 import { Reveal } from "./Reveal";
@@ -44,7 +45,7 @@ export function HedgeScene({ hedge }: { hedge: HedgeQuote | null }) {
                 Live · {hedge.pool} · {hedge.horizon} market
               </p>
               <p className="mt-6 text-sm text-muted">
-                Back ▼ DIES with {hedge.stake} sUSDC. If the pool dies, you get back
+                Back <Down /> DIES with {hedge.stake} sUSDC. If the pool dies, you get back
               </p>
               <p className="mt-1 text-6xl font-semibold tracking-tight text-text">
                 <CountUp to={hedge.payout} decimals={2} /> sUSDC
@@ -62,8 +63,8 @@ export function HedgeScene({ hedge }: { hedge: HedgeQuote | null }) {
                   ["Fee on profit (devnet)", `${hedge.feeBps / 100}%`],
                 ].map(([k, v]) => (
                   <div key={k} className="num flex justify-between border-t border-border/60 pt-3">
-                    <span className="text-muted">{k}</span>
-                    <span className="text-text">{v}</span>
+                    <span className="text-muted">{g(k ?? "")}</span>
+                    <span className="text-text">{g(v ?? "")}</span>
                   </div>
                 ))}
               </div>

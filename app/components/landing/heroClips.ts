@@ -6,7 +6,11 @@ export const HERO_CLIPS = [
   { src: "/hero/city-1.mp4", small: "/hero/city-1-sm.mp4", label: "City lights at dusk" },
   { src: "/hero/city-2.mp4", small: "/hero/city-2-sm.mp4", label: "Skyline at sunset" },
   { src: "/hero/city-3.mp4", small: "/hero/city-3-sm.mp4", label: "Harbour city skyline" },
-  { src: "/hero/city-4.mp4", small: "/hero/city-4-sm.mp4", label: "Aerial city under evening cloud" },
+  {
+    src: "/hero/city-4.mp4",
+    small: "/hero/city-4-sm.mp4",
+    label: "Aerial city under evening cloud",
+  },
 ] as const;
 
 export const HERO_POSTER = "/hero/poster.jpg";
