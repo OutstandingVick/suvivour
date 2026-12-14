@@ -1,5 +1,6 @@
 "use client";
 
+import { Down, Up } from "@/components/icons";
 import { fromUnits, hedgeAmount, toUnits, type Pools } from "@suvivour/core/browser";
 import { useState } from "react";
 import { susdc } from "@/lib/format";
@@ -36,14 +37,17 @@ export function HedgeHelper({
         <div className="mt-3 text-sm" aria-live="polite">
           {amount === null ? (
             <p className="text-dies-text">
-              The ▲ SURVIVES pool ({susdc(pools.survives)}) is too small to cover that loss. Hedge
-              part of it instead.
+              The <Up /> SURVIVES pool ({susdc(pools.survives)}) is too small to cover that loss.
+              Hedge part of it instead.
             </p>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p>
-                Bet <span className="num font-semibold text-dies-text">▼ {susdc(amount)}</span> on
-                DIES
+                Bet{" "}
+                <span className="num font-semibold text-dies-text">
+                  <Down /> {susdc(amount)}
+                </span>{" "}
+                on DIES
               </p>
               <button
                 type="button"
