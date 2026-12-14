@@ -23,7 +23,7 @@ export function PhoneFrame({
       ))}
       <div className="rounded-[52px] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--brown)_30%,#555),color-mix(in_srgb,var(--brown)_15%,#111)_40%,color-mix(in_srgb,var(--brown)_20%,#2a2a2a)_70%,color-mix(in_srgb,var(--brown)_25%,#666))] p-[3px] shadow-[0_50px_100px_-30px_rgba(0,0,0,0.85)]">
         <div className="rounded-[49px] bg-black p-[9px]">
-          <div className="relative h-[600px] overflow-hidden rounded-[40px] bg-[color-mix(in_srgb,var(--lavender)_55%,white)] text-[var(--page-text)]">
+          <div className="relative h-[600px] overflow-hidden rounded-[40px] theme-dark bg-[color-mix(in_srgb,var(--ink)_88%,var(--lavender))] text-text">
             {/* Dynamic Island with its camera lens. */}
             <div
               aria-hidden
@@ -65,6 +65,11 @@ export function PhoneFrame({
               </span>
             </div>
             {children}
+            {/* The screen fades into the page, as if the phone runs on below the fold. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--ink)] to-transparent"
+            />
           </div>
         </div>
       </div>
