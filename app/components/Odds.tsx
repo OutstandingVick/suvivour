@@ -1,3 +1,4 @@
+import { Down, Side, Up } from "@/components/icons";
 import { pct } from "@/lib/format";
 
 /** Survival odds, always paired with an arrow and label, never colour alone. */
@@ -18,7 +19,7 @@ export function Odds({
       className={`num inline-flex items-baseline gap-1.5 ${survives ? "text-survives-text" : "text-dies-text"}`}
     >
       <span aria-hidden className="text-[0.7em]">
-        {survives ? "▲" : "▼"}
+        <Side up={survives} />
       </span>
       <span className={`${text} font-semibold`}>{pct(p)}</span>
       {label && <span className="text-xs tracking-wide text-muted">survive</span>}
@@ -28,8 +29,12 @@ export function Odds({
 
 export function SideTag({ side }: { side: "survives" | "dies" }) {
   return side === "survives" ? (
-    <span className="font-semibold text-survives-text">▲ SURVIVES</span>
+    <span className="font-semibold text-survives-text">
+      <Up /> SURVIVES
+    </span>
   ) : (
-    <span className="font-semibold text-dies-text">▼ DIES</span>
+    <span className="font-semibold text-dies-text">
+      <Down /> DIES
+    </span>
   );
 }
