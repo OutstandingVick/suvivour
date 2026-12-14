@@ -42,8 +42,7 @@ export function SourcesStrip() {
   const loop = [...marks, ...marks, ...marks, ...marks];
   return (
     <section aria-label="Built on" className="theme-dark border-y border-border py-6 [--logo-scale:0.7] sm:py-8 sm:[--logo-scale:1]">
-      <p className="text-center text-xs tracking-wide text-muted/70">Built on</p>
-      <div className="mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] sm:mt-6 sm:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] sm:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <ul className="logo-marquee flex w-max items-center gap-10 sm:gap-16 text-muted">
           {loop.map((m, i) => (
             <Mark key={i} m={m} hidden={i >= marks.length} />
