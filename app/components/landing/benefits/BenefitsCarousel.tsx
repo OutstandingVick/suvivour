@@ -27,7 +27,7 @@ export function BenefitsCarousel({ heading }: { heading: ReactNode }) {
             if (e.key === "ArrowRight") goTo(index + 1);
             if (e.key === "ArrowLeft") goTo(index - 1);
           }}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,black_80%,transparent)] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brown)] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,black_92%,transparent)] lg:[mask-image:linear-gradient(to_right,black_80%,transparent)] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brown)] [&::-webkit-scrollbar]:hidden"
         >
           {benefits.map((b) => (
             <BenefitCard key={b.id} item={b} />
