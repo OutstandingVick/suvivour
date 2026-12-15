@@ -5,6 +5,7 @@ const columns = (receiptHref: string | null) => [
     title: "Product",
     links: [
       { label: "Pools", href: "/pools" },
+      { label: "Insights", href: "/insights" },
       { label: "Portfolio", href: "/portfolio" },
       { label: "How it works", href: "/#how" },
       { label: "FAQ", href: "/#faq" },
