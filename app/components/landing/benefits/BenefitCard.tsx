@@ -1,18 +1,23 @@
+import Image from "next/image";
 import type { Benefit } from "./items";
 import { toneClass } from "./tones";
-import { BenefitVisual } from "./visuals";
 
-/** Tall rounded card: title top-left, illustration filling the rest. */
+/** Tall photo card: serif title over the image top, benefit line at the foot. */
 export function BenefitCard({ item }: { item: Benefit }) {
   return (
     <article
-      className={`group relative flex aspect-[3/4] w-[78vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl p-6 sm:w-72 ${toneClass[item.tone]}`}
+      className={`group relative flex aspect-[3/4] w-[78vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl p-6 text-white sm:w-72 ${toneClass[item.tone]}`}
     >
-      <h3 className="font-display text-2xl leading-tight tracking-[-0.01em]">{item.title}</h3>
-      <div className="mx-auto my-auto w-4/5 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none">
-        <BenefitVisual id={item.id} />
-      </div>
-      <p className="text-sm leading-snug opacity-80">{item.body}</p>
+      <Image
+        src={item.image}
+        alt={item.alt}
+        fill
+        sizes="(min-width: 640px) 18rem, 78vw"
+        className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+      />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_35%,transparent_60%,rgb(0_0_0/0.6))]" />
+      <h3 className="relative font-display text-2xl leading-tight tracking-[-0.01em]">{item.title}</h3>
+      <p className="relative mt-auto text-sm leading-snug text-white/90">{item.body}</p>
     </article>
   );
 }
