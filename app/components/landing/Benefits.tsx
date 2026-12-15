@@ -3,7 +3,7 @@ import { BenefitsCarousel } from "./benefits/BenefitsCarousel";
 /** Split section: headline left, a horizontal carousel of benefit cards right. */
 export function Benefits() {
   return (
-    <section className="overflow-hidden px-6 py-28">
+    <section className="overflow-hidden bg-[color-mix(in_srgb,var(--lavender)_22%,white)] px-6 py-28">
       <BenefitsCarousel
         heading={
           <>
