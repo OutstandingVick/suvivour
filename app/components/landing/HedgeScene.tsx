@@ -23,7 +23,7 @@ export function HedgeScene({ hedge }: { hedge: HedgeQuote | null }) {
       ? hedge.survives / (hedge.survives + hedge.dies)
       : null;
   return (
-    <section className="px-6 py-32">
+    <section className="px-3 py-32 sm:px-6">
       <div className="mx-auto grid max-w-[81rem] items-center gap-16 lg:grid-cols-2">
         <Reveal>
           <SectionHeading
