@@ -8,8 +8,10 @@ import { useCarousel } from "./useCarousel";
 export function BenefitsCarousel() {
   const { track, index, goTo } = useCarousel(benefits.length);
   return (
-    <div>
-      <div ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
+    <div className="min-w-0">
+      <div
+        ref={track}         className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,black_80%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {benefits.map((b) => (
           <BenefitCard key={b.id} item={b} />
         ))}
