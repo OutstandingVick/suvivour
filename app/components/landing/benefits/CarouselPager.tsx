@@ -12,7 +12,7 @@ export function CarouselPager({
   onGo: (i: number) => void;
 }) {
   return (
-    <div className="inline-flex items-center gap-3 rounded-full bg-white/70 px-3 py-2 shadow-sm ring-1 ring-black/5">
+    <div className="inline-flex items-center gap-3 rounded-full bg-white/10 px-3 py-2 ring-1 ring-white/10">
       <button type="button" aria-label="Previous card" onClick={() => onGo(index - 1)} disabled={index === 0} className="text-text disabled:opacity-30">
         <IconPlayerPlayFilled className="size-3 rotate-180" />
       </button>
