@@ -12,8 +12,8 @@ export function AgentChat({ memo }: { memo: { pool: string; text: string } | nul
     .filter(Boolean)
     .slice(0, 3);
   return (
-    <section className="px-3 sm:px-6 py-32">
-      <div className="mx-auto grid max-w-[81rem] items-center gap-16 lg:grid-cols-2">
+    <section className="px-3 sm:px-[5vw] py-32">
+      <div className="mx-auto grid max-w-none items-center gap-16 lg:grid-cols-2">
         <Reveal>
           <SectionHeading
             align="left"

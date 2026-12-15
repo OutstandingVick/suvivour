@@ -33,8 +33,8 @@ export function StatsSection({
     },
   ];
   return (
-    <section id="stats" className="theme-dark scroll-mt-20 overflow-hidden px-3 sm:px-6 py-28">
-      <div className="mx-auto grid max-w-[81rem] items-center gap-16 lg:grid-cols-2">
+    <section id="stats" className="theme-dark scroll-mt-20 overflow-hidden px-3 sm:px-[5vw] py-28">
+      <div className="mx-auto grid max-w-none items-center gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
             <h2 className="display-lg text-text">

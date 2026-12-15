@@ -9,7 +9,7 @@ import { useCarousel } from "./useCarousel";
 export function BenefitsCarousel({ heading }: { heading: ReactNode }) {
   const { track, index, goTo } = useCarousel(benefits.length);
   return (
-    <div className="mx-auto grid max-w-[81rem] items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-12">
+    <div className="mx-auto grid max-w-none items-center gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-12">
       <div>
         {heading}
         <div className="mt-8">

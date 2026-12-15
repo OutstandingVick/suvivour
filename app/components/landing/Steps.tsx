@@ -40,14 +40,14 @@ const steps = [
 /** "Choose the membership" equivalent: three quiet cards, one per step. */
 export function Steps() {
   return (
-    <section id="how" className="scroll-mt-24 px-3 sm:px-6 py-32">
+    <section id="how" className="scroll-mt-24 px-3 sm:px-[5vw] py-32">
       <Reveal>
         <SectionHeading
           title="How it works"
           body="Three steps, all on Solana devnet with test tokens."
         />
       </Reveal>
-      <div className="mx-auto mt-16 grid max-w-[81rem] gap-4 md:grid-cols-3">
+      <div className="mx-auto mt-16 grid max-w-none gap-4 md:grid-cols-3">
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={120 * i}>
             <article className="flex h-full flex-col rounded-[2rem] bg-surface p-8">
