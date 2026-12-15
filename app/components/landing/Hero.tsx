@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 /** Full-bleed dark opener: one question, one line of context, two pills. */
 export function Hero() {
   return (
-    <section className="theme-dark relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pt-28 pb-20">
+    <section className="theme-dark relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-3 sm:px-[5vw] pt-28 pb-20">
       <HeroVideo />
       <div className="relative mx-auto max-w-3xl text-center">
         <Reveal>

@@ -7,7 +7,7 @@ import { SectionHeading } from "./SectionHeading";
 /** Dark scene with a receipt card rising, like the metal card coming out of the reader. */
 export function ProofScene({ receiptHref }: { receiptHref: string | null }) {
   return (
-    <section className="theme-dark overflow-hidden bg-gradient-to-b from-[var(--ink)] to-[color-mix(in_srgb,var(--brown)_35%,black)] px-6 pt-32">
+    <section className="theme-dark overflow-hidden bg-gradient-to-b from-[var(--ink)] to-[color-mix(in_srgb,var(--brown)_35%,black)] px-3 sm:px-[5vw] pt-32">
       <Reveal>
         <SectionHeading
           title="Every outcome,"

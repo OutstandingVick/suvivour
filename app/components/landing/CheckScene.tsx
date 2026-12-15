@@ -12,7 +12,7 @@ export interface ScenePool {
 /** Dark-to-lavender fade with live pools floating up, like the cashback scene. */
 export function CheckScene({ pools, scored }: { pools: ScenePool[]; scored: number }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[var(--ink)] via-[color-mix(in_srgb,var(--ink)_55%,var(--lavender))] to-[var(--page)] px-6 pt-32 pb-36">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[var(--ink)] via-[color-mix(in_srgb,var(--ink)_55%,var(--lavender))] to-[var(--page)] px-3 sm:px-[5vw] pt-32 pb-36">
       <div className="theme-dark bg-transparent! [background:none]">
         <Reveal>
           <SectionHeading
