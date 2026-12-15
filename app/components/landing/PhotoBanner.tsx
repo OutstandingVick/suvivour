@@ -5,8 +5,8 @@ import { Reveal } from "./Reveal";
 /** "Plasma Business" equivalent: an ink card framing a city still, with one line and one pill. */
 export function PhotoBanner() {
   return (
-    <section className="px-4 pb-32 sm:px-6">
-      <Reveal className="theme-dark mx-auto max-w-6xl overflow-hidden rounded-[2.5rem]">
+    <section className="px-2 pb-32 sm:px-6">
+      <Reveal className="theme-dark mx-auto max-w-[81rem] overflow-hidden rounded-[2.5rem]">
         <div className="px-8 pt-14 text-center sm:px-14">
           <p className="text-sm text-muted">For liquidity providers</p>
           <h2 className="display-lg mt-4 text-text">

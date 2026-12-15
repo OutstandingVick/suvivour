@@ -30,8 +30,8 @@ const faqs = [
 /** Quiet accordion; native details so it works without JavaScript. */
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-24 px-6 py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.4fr]">
+    <section id="faq" className="scroll-mt-24 px-3 sm:px-6 py-28">
+      <div className="mx-auto grid max-w-[81rem] gap-12 lg:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <h2 className="display-lg text-text">
             A few useful
