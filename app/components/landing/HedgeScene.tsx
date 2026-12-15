@@ -24,7 +24,7 @@ export function HedgeScene({ hedge }: { hedge: HedgeQuote | null }) {
       : null;
   return (
     <section className="px-6 py-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-[81rem] items-center gap-16 lg:grid-cols-2">
         <Reveal>
           <SectionHeading
             align="left"
