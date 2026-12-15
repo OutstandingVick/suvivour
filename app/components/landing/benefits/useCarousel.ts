@@ -24,7 +24,8 @@ export function useCarousel(count: number) {
       const el = track.current;
       const card = el?.children[Math.max(0, Math.min(count - 1, i))] as HTMLElement | undefined;
       if (!el || !card) return;
-      el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: reduce ? "auto" : "smooth" });
     },
     [count],
   );
