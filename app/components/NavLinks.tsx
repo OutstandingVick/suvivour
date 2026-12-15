@@ -9,6 +9,7 @@ export const links = [
     label: "Pools",
     active: (p: string) => p.startsWith("/pools") || p.startsWith("/market"),
   },
+  { href: "/insights", label: "Insights", active: (p: string) => p.startsWith("/insights") },
   { href: "/portfolio", label: "Portfolio", active: (p: string) => p.startsWith("/portfolio") },
   { href: "/docs", label: "Docs", active: (p: string) => p.startsWith("/docs") },
 ];
