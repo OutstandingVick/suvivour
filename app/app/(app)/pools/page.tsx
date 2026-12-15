@@ -5,6 +5,9 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { HeroNumber } from "@/components/HeroNumber";
 import { ErrorState } from "@/components/States";
 import { pct, usd } from "@/lib/format";
+import { SurvivalInsights } from "@/components/insights/SurvivalInsights";
+import { getSurvivalInsight } from "@/lib/server/insights";
+import type { SurvivalInsight } from "@/lib/insights/types";
 import { getFeed, listOpenMarkets, type FeedRow, type OpenMarketRow } from "@/lib/server/data";
 
 export const dynamic = "force-dynamic";
@@ -12,9 +15,14 @@ export const dynamic = "force-dynamic";
 export default async function PoolsFeed() {
   let rows: FeedRow[] = [];
   let markets: OpenMarketRow[] = [];
+  let insight: SurvivalInsight | null = null;
   let failure: string | null = null;
   try {
-    [rows, markets] = await Promise.all([getFeed(), listOpenMarkets().catch(() => [])]);
+    [rows, markets, insight] = await Promise.all([
+      getFeed(),
+      listOpenMarkets().catch(() => []),
+      getSurvivalInsight().catch(() => null),
+    ]);
   } catch (error) {
     failure = (error as Error).message;
   }
@@ -57,6 +65,11 @@ export default async function PoolsFeed() {
         <ErrorState message={failure} />
       ) : (
         <FeedDashboard rows={rows} markets={markets} fetchedAt={Date.now()} />
+      )}
+      {insight && (
+        <div className="mt-16">
+          <SurvivalInsights insight={insight} />
+        </div>
       )}
     </>
   );

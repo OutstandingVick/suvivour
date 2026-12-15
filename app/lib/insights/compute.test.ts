@@ -12,15 +12,15 @@ describe("computeSurvival", () => {
     const ps = pools("pad", 12, 0);
     const readings = ps.map((p, i) => ({ pool: p.address, t: 24 * H, usd: i < 3 ? 50 : 500 }));
     const out = computeSurvival(ps, readings, now);
-    const h24 = out.launchpads[0].horizons[24];
+    const h24 = out.launchpads[0]!.horizons[24];
     expect(h24).toMatchObject({ n: 12, alive: 9, rate: 0.75 });
-    expect(out.launchpads[0].horizons[1]).toMatchObject({ n: 0, rate: null });
+    expect(out.launchpads[0]!.horizons[1]).toMatchObject({ n: 0, rate: null });
   });
 
   it("skips pools too young for the whole window", () => {
     const ps = pools("pad", 10, now - 30 * H);
     const readings = ps.map((p) => ({ pool: p.address, t: p.firstSeenAt + 24 * H, usd: 500 }));
-    expect(computeSurvival(ps, readings, now).launchpads[0].horizons[24].n).toBe(0);
+    expect(computeSurvival(ps, readings, now).launchpads[0]!.horizons[24].n).toBe(0);
   });
 
   it("lists launchpads under 10 pools as too small", () => {

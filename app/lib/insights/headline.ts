@@ -15,8 +15,7 @@ export interface Headline {
 export function buildHeadline(insight: SurvivalInsight): Headline | null {
   for (const h of [...HORIZONS].reverse()) {
     const rows = insight.launchpads
-      .map((l) => l.horizons[h])
-      .map((s, i) => ({ s, dex: insight.launchpads[i].dex }))
+      .map((l) => ({ s: l.horizons[h], dex: l.dex }))
       .filter(({ s }) => s.rate !== null);
     if (rows.length === 0) continue;
     const worst = rows.reduce((a, b) => ((b.s.rate as number) < (a.s.rate as number) ? b : a));
