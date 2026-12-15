@@ -13,7 +13,7 @@ export async function Footer() {
   }));
   return (
     <footer className="relative">
-      <div className="page-width px-4 pt-16 sm:px-6 sm:pt-28">
+      <div className="page-width px-3 pt-16 sm:px-6 sm:pt-28">
         <div className="grid gap-10 sm:gap-14 lg:grid-cols-[1.1fr_2fr]">
           <FooterBrand />
           <FooterColumns receiptHref={receiptHref} />

@@ -8,7 +8,7 @@ export function PotScene({ survives, dies }: { survives: number; dies: number })
   const total = survives + dies;
   const bars = Array.from({ length: 12 }, (_, i) => 18 + ((i * 37) % 60) + i * 4);
   return (
-    <section className="px-2 pb-32 sm:px-[5vw]">
+    <section className="px-3 pb-32 sm:px-[5vw]">
       <Reveal className="theme-dark mx-auto max-w-none overflow-hidden rounded-[2.5rem]">
         <div className="grid gap-10 p-8 sm:p-14 lg:grid-cols-2">
           <div>
