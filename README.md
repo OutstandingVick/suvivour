@@ -3,7 +3,7 @@
 A Solana pool survival prediction market — bet on which long-tail pools survive. Built for the CoinGecko x Superteam "Long Tail" hackathon (Trading & Financial Markets track).
 
 - **Live app (Solana devnet):** https://suvivour.cfd
-- **Demo video:** _add link before submitting_
+- **Demo video:** https://youtu.be/vOMooP2PRIQ
 
 ## How CoinGecko API is used
 
