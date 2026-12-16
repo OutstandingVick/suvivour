@@ -1,6 +1,36 @@
 # Suvivour
 
-A Solana pool survival prediction market — bet on which long-tail pools survive. Built for the CoinGecko x Superteam "Long Tail" hackathon.
+A Solana pool survival prediction market — bet on which long-tail pools survive. Built for the CoinGecko x Superteam "Long Tail" hackathon (Trading & Financial Markets track).
+
+- **Live app (Solana devnet):** https://suvivour.cfd
+- **Demo video:** _add link before submitting_
+
+## How CoinGecko API is used
+
+CoinGecko onchain data is the only market data source. Everything Suvivour shows, scores and settles comes from it.
+
+| Endpoint | Used for |
+| --- | --- |
+| `/onchain/networks/solana/new_pools` | Discovering new Solana pools every 15 minutes |
+| `/onchain/networks/solana/pools/{address}` | Liquidity, volume and price snapshots: the score inputs and the settlement reading |
+| `/onchain/networks/solana/pools/{address}/trades` | Buy/sell activity in the score |
+| `/onchain/networks/solana/tokens/{address}/info` | Mint and freeze authorities, GT score |
+| `/onchain/networks/solana/tokens/{address}/top_holders` | Holder concentration in the score |
+
+Every raw response is stored in Supabase with the SHA-256 of its exact bytes, so any score or settlement can be traced back to the CoinGecko payload behind it. A shared daily budget keeps the workers under the plan's request limit. CoinGecko is credited wherever its data appears.
+
+## How Solana is used
+
+- **Anchor program on devnet** (`program/`): creates one parimutuel market per pool (▲ SURVIVES / ▼ DIES), takes bets, resolves, pays claims, and can void a market.
+- **Test token:** bets use sUSDC, a devnet SPL token with an in-app faucet. Nothing has real value.
+- **Wallets:** users connect a Solana wallet and sign `place_bet` and `claim` themselves.
+- **Settlement receipts:** the resolver writes the outcome on-chain with the SHA-256 of the deciding CoinGecko snapshot; `/receipts/<market>` lets anyone recompute it.
+- **Solana Actions / Blinks:** `/api/actions/bet` lets people bet from a Blink.
+- **Onchain data:** the pools themselves are Solana DEX and launchpad pools read through CoinGecko's Solana network.
+
+## Built during the hackathon
+
+The whole project was started on 9 December 2026 and built during the hackathon.
 
 ## Folder map
 
@@ -142,7 +172,13 @@ Deploying: see [docs/deploy-vercel.md](docs/deploy-vercel.md) for project settin
 
 ## Routes
 
-`/` is the landing page. The app lives at `/pools` (feed), `/market/[pubkey]`, `/portfolio` and `/receipts/[pubkey]`. User docs live at `/docs`: quickstart, scoring, markets, payouts (with a calculator), resolution, API & Blinks, and FAQ.
+`/` is the landing page. The app lives at `/pools` (feed), `/insights` (survival by launchpad), `/market/[pubkey]`, `/portfolio` and `/receipts/[pubkey]`. User docs live at `/docs`: quickstart, scoring, markets, payouts (with a calculator), resolution, API & Blinks, and FAQ.
+
+## Survival by launchpad (`/insights`)
+
+For every launchpad with at least 10 tracked pools, the share of pools still above $100 liquidity 1h, 6h and 24h after first seen, from the stored CoinGecko snapshots. Each horizon uses the reading closest to that time (within ±50% of it) and only counts pools old enough for the whole window. Horizons with fewer than 10 readings show "not enough data".
+
+Known limitation: the ingestor snapshots higher-liquidity pools more often, so pools that drain early are under-sampled at 6h and 24h, and later-horizon survival is likely overstated. The page says so in its method note.
 
 ## Design
 
