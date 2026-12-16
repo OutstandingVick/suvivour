@@ -1,8 +1,8 @@
 import { IconCheck, IconExclamationMark } from "@tabler/icons-react";
-/** Status pill from the scorer's last write: live within 30 minutes (two scoring runs), else delayed. */
+/** Status pill from the scorer's last write: live within 40 minutes (two scoring runs, allowing for a slow run), else delayed. */
 export function ServiceStatus({ lastScoreAt }: { lastScoreAt: string | null }) {
   const age = lastScoreAt ? Date.now() - Date.parse(lastScoreAt) : Infinity;
-  const live = age < 30 * 60_000;
+  const live = age < 40 * 60_000;
   const mins = Number.isFinite(age) ? Math.max(1, Math.round(age / 60_000)) : null;
   return (
     <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-text">
